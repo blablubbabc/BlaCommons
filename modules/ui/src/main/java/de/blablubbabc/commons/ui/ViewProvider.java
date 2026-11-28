@@ -18,10 +18,10 @@ import de.blablubbabc.commons.util.java.Validate;
  */
 public abstract class ViewProvider {
 
-	private final AbstractUIType uiType;
+	private final UIType uiType;
 	private final ViewContext viewContext;
 
-	protected ViewProvider(AbstractUIType uiType, ViewContext viewContext) {
+	protected ViewProvider(UIType uiType, ViewContext viewContext) {
 		Validate.notNull(uiType, "uiType is null");
 		Validate.notNull(viewContext, "viewContext is null");
 		this.uiType = uiType;
@@ -33,7 +33,7 @@ public abstract class ViewProvider {
 	 * 
 	 * @return the UI type, not <code>null</code>
 	 */
-	public final AbstractUIType getUIType() {
+	public final UIType getUIType() {
 		return uiType;
 	}
 

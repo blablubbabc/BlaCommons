@@ -89,7 +89,7 @@ public abstract class View {
 	 * 
 	 * @return the UI type, not <code>null</code>
 	 */
-	public final AbstractUIType getUIType() {
+	public final UIType getUIType() {
 		return provider.getUIType();
 	}
 
