@@ -1,13 +1,13 @@
 package de.blablubbabc.commons.data.path;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.data.container.DataContainer;
-import de.blablubbabc.commons.util.java.CollectionUtils;
 import de.blablubbabc.commons.util.java.ConversionUtils;
 import de.blablubbabc.commons.util.java.Unsafe;
 import de.blablubbabc.commons.util.java.Validate;
@@ -25,6 +25,12 @@ import de.blablubbabc.commons.util.java.Validate;
  * {@link DataPath#resolve(Object)} supports branching for {@link DataContainer}s and {@link List}s
  * and uses the element key or the String representation of the list index for the respective
  * element lookup.
+ * <p>
+ * Implementation note: A {@link DataPath} consists of its {@link #getParentPath() parent path} and
+ * its {@link #getLastSegment() last segment}. Paths share their parent paths: Appending a segment
+ * and getting the parent path are cheap operations that do not copy any segments. Operations that
+ * access the path from its start, such as {@link #getFirstSegment()} or {@link #getChildPath()},
+ * have to traverse the path.
  */
 public final class DataPath {
 
@@ -34,121 +40,171 @@ public final class DataPath {
 	// types ('queries') that can only be resolved against specific types of data objects?
 
 	/**
-	 * An empty {@link DataPath}.
+	 * The empty {@link DataPath}.
+	 * <p>
+	 * All other {@link DataPath}s have this path as their root parent.
 	 */
 	public static final DataPath EMPTY = new DataPath();
 
-	private final List<? extends String> segments; // Not null, can be empty, immutable
-
-	private DataPath() {
-		this(Collections.emptyList(), true);
-	}
-
 	/**
-	 * Creates a new {@link DataPath} with a single segment.
-	 * 
-	 * @param segment
-	 *            the segment, not <code>null</code> or empty
-	 */
-	public DataPath(String segment) {
-		this(
-				Collections.singletonList(Validate.notEmpty(segment, "segment is null or empty")),
-				true
-		);
-	}
-
-	/**
-	 * Creates a new {@link DataPath} that consists of the given segments.
+	 * Gets a {@link DataPath} that consists of the given segments.
 	 * <p>
-	 * Each segment needs to be not <code>null</code> or empty.
+	 * Each segment must not be <code>null</code> or empty.
+	 * <p>
+	 * Complexity: O(n). Allocation: One path per segment.
 	 * 
 	 * @param segments
 	 *            the segments, not <code>null</code>
+	 * @return the path, not <code>null</code>, {@link #EMPTY} if no segments are given
 	 */
-	public DataPath(List<? extends String> segments) {
-		this(segments, false);
-	}
-
-	private DataPath(List<? extends String> segments, boolean assumeSafe) {
-		if (assumeSafe) {
-			this.segments = segments;
-		} else {
-			Validate.notNull(segments, "segments is null");
-			segments.forEach(segment -> {
-				Validate.notEmpty(segment, "one of the segments is null or empty");
-			});
-			this.segments = Collections.unmodifiableList(new ArrayList<>(segments));
-		}
+	public static DataPath of(@NonNull String... segments) {
+		Validate.notNull(segments, "segments is null");
+		return of(Arrays.asList(segments));
 	}
 
 	/**
-	 * Gets the immutable list of segments.
+	 * Gets a {@link DataPath} that consists of the given segments.
+	 * <p>
+	 * Each segment must not be <code>null</code> or empty.
+	 * <p>
+	 * Complexity: O(n). Allocation: One path per segment.
+	 * 
+	 * @param segments
+	 *            the segments, not <code>null</code>
+	 * @return the path, not <code>null</code>, {@link #EMPTY} if the given list is empty
+	 */
+	public static DataPath of(List<? extends String> segments) {
+		Validate.notNull(segments, "segments is null");
+		DataPath path = EMPTY;
+		for (String segment : segments) {
+			path = path.append(segment);
+		}
+		return path;
+	}
+
+	// Null only for the empty path:
+	private final @Nullable DataPath parent;
+	// Empty only for the empty path:
+	private final String segment;
+	private final int length;
+	private final int hash;
+
+	private DataPath() {
+		this.parent = null;
+		this.segment = "";
+		this.length = 0;
+		this.hash = 1;
+	}
+
+	private DataPath(DataPath parent, String segment) {
+		assert parent != null;
+		assert segment != null && !segment.isEmpty();
+		this.parent = parent;
+		this.segment = segment;
+		this.length = parent.length + 1;
+		this.hash = 31 * parent.hash + segment.hashCode();
+	}
+
+	/**
+	 * Gets an immutable list of the path segments.
+	 * <p>
+	 * Complexity: O(n). Allocation: A new list, unless this path is empty.
 	 * 
 	 * @return the segments, not <code>null</code>, can be empty
 	 */
 	public List<? extends String> getSegments() {
-		return segments;
+		if (this.isEmpty()) {
+			return Collections.emptyList();
+		}
+
+		// Completely filled below:
+		@NonNull String[] segments = Unsafe.castNonNull(new String[length]);
+		DataPath path = this;
+		for (int index = length - 1; index >= 0; index--) {
+			segments[index] = path.segment;
+			path = Unsafe.assertNonNull(path.parent);
+		}
+		return Collections.unmodifiableList(Arrays.asList(segments));
 	}
 
 	/**
 	 * Gets the number of segments in this path.
+	 * <p>
+	 * Complexity: O(1)
 	 * 
 	 * @return the number of segments
 	 */
 	public int getLength() {
-		return segments.size();
+		return length;
 	}
 
 	/**
 	 * Checks if this path is empty, i.e. has a length of {@code 0}.
+	 * <p>
+	 * Complexity: O(1)
 	 * 
 	 * @return <code>true</code> if this path is empty
 	 */
 	public boolean isEmpty() {
-		return (this.getLength() == 0);
+		return (length == 0);
 	}
 
 	/**
 	 * Gets the first segment of this path.
+	 * <p>
+	 * Complexity: O(n)
 	 * 
 	 * @return the first segment, or <code>null</code> if this path is empty
 	 */
 	public @Nullable String getFirstSegment() {
-		return this.isEmpty() ? null : segments.get(0);
+		if (this.isEmpty()) {
+			return null;
+		}
+
+		return this.getAncestorOfLength(1).segment;
 	}
 
 	/**
 	 * Gets the last segment of this path.
+	 * <p>
+	 * Complexity: O(1)
 	 * 
 	 * @return the last segment, or <code>null</code> if this path is empty
 	 */
 	public @Nullable String getLastSegment() {
-		return this.isEmpty() ? null : segments.get(segments.size() - 1);
+		return this.isEmpty() ? null : segment;
 	}
 
 	/**
-	 * Gets a new path that consists of the segments of this path with the last segment removed.
+	 * Gets the parent path.
+	 * <p>
+	 * Complexity: O(1)
 	 * 
 	 * @return the parent path, or <code>null</code> if this path is empty
 	 */
 	public @Nullable DataPath getParentPath() {
-		return this.isEmpty() ? null : this.getSubPath(0, segments.size() - 1);
+		return parent;
 	}
 
 	/**
-	 * Gets a new path that consists of the segments of this path with the first segment removed.
+	 * Gets a path that consists of the segments of this path with the first segment removed.
+	 * <p>
+	 * Complexity: O(n). Allocation: One path per segment of the child path.
 	 * 
 	 * @return the child path, or <code>null</code> if this path is empty
 	 */
 	public @Nullable DataPath getChildPath() {
-		return this.isEmpty() ? null : this.getSubPath(1, segments.size());
+		return this.isEmpty() ? null : this.getSubPath(1, length);
 	}
 
 	/**
-	 * Gets a new path that consists of the segments between the specified {@code fromIndex}
-	 * (inclusive) and {@code toIndex} (exclusive).
+	 * Gets a path that consists of the segments between the specified {@code fromIndex} (inclusive)
+	 * and {@code toIndex} (exclusive).
 	 * <p>
 	 * If {@code fromIndex} and {@code toIndex} are equal, the returned path is empty.
+	 * <p>
+	 * Complexity: O(n). Allocation: One path per segment of the sub path, unless {@code fromIndex}
+	 * is {@code 0} or equal to {@code toIndex}.
 	 * 
 	 * @param fromIndex
 	 *            the index of the first segment, inclusive
@@ -160,11 +216,42 @@ public final class DataPath {
 	 *             {@code (fromIndex > toIndex)}
 	 */
 	public DataPath getSubPath(int fromIndex, int toIndex) {
-		return new DataPath(segments.subList(fromIndex, toIndex), true);
+		if (fromIndex < 0 || toIndex > length || fromIndex > toIndex) {
+			throw new IndexOutOfBoundsException("fromIndex: " + fromIndex + ", toIndex: " + toIndex
+					+ ", length: " + length);
+		}
+
+		return this.getAncestorOfLength(toIndex).withoutFirstSegments(fromIndex);
+	}
+
+	// Gets the parent path (or this path itself) with the given length.
+	private DataPath getAncestorOfLength(int ancestorLength) {
+		assert ancestorLength >= 0 && ancestorLength <= length;
+		DataPath path = this;
+		while (path.length > ancestorLength) {
+			path = Unsafe.assertNonNull(path.parent);
+		}
+		return path;
+	}
+
+	private DataPath withoutFirstSegments(int count) {
+		assert count >= 0 && count <= length;
+		if (count == 0) {
+			return this;
+		}
+
+		if (count == length) {
+			return EMPTY;
+		}
+
+		DataPath parent = Unsafe.assertNonNull(this.parent);
+		return new DataPath(parent.withoutFirstSegments(count), segment);
 	}
 
 	/**
-	 * Gets a new path that combines the segments of this path with the given segment.
+	 * Gets a path that combines the segments of this path with the given segment.
+	 * <p>
+	 * Complexity: O(1). Allocation: One path.
 	 * 
 	 * @param segment
 	 *            the segment to append, not <code>null</code> or empty
@@ -172,27 +259,31 @@ public final class DataPath {
 	 */
 	public DataPath append(String segment) {
 		Validate.notEmpty(segment, "segment is null or empty");
-		List<? extends String> newSegments = CollectionUtils.unmodifiableCopyAndAdd(
-				segments, segment
-		);
-		return new DataPath(newSegments, true);
+		return new DataPath(this, segment);
 	}
 
 	/**
-	 * Gets a new path that combines the segments of both this and the given path.
+	 * Gets a path that combines the segments of both this and the given path.
+	 * <p>
+	 * Complexity: O(m), with m being the length of the given path. Allocation: One path per segment
+	 * of the given path, unless one of the paths is empty.
 	 * 
 	 * @param path
 	 *            the path to append, not <code>null</code>
-	 * @return the new path, not <code>null</code>
+	 * @return the combined path, not <code>null</code>
 	 */
 	public DataPath append(DataPath path) {
 		Validate.notNull(path, "path is null");
-		if (this.isEmpty()) return path;
-		if (path.isEmpty()) return this;
-		List<? extends String> newSegments = CollectionUtils.unmodifiableCopyAndAddAll(
-				segments, path.getSegments()
-		);
-		return new DataPath(newSegments, true);
+		if (path.isEmpty()) {
+			return this;
+		}
+
+		if (this.isEmpty()) {
+			return path;
+		}
+
+		DataPath parent = Unsafe.assertNonNull(path.parent);
+		return new DataPath(this.append(parent), path.segment);
 	}
 
 	/**
@@ -200,6 +291,8 @@ public final class DataPath {
 	 * <p>
 	 * This returns the object pointed to by this path relative to the given object by traversing
 	 * the hierarchical structure of the given object as specified by this path.
+	 * <p>
+	 * Complexity: O(n)
 	 * 
 	 * @param dataObject
 	 *            the data object to resolve this path against, can be <code>null</code>
@@ -207,39 +300,76 @@ public final class DataPath {
 	 */
 	public @Nullable Object resolve(@Nullable Object dataObject) {
 		if (dataObject == null) return null;
-		if (this.isEmpty()) return dataObject;
+		if (this.isEmpty()) {
+			return dataObject;
+		}
 
-		String nextSegment = Unsafe.assertNonNull(this.getFirstSegment());
-		Object nextElement = null;
+		DataPath parent = Unsafe.assertNonNull(this.parent);
+		Object parentElement = parent.resolve(dataObject);
+		if (parentElement == null) {
+			return null;
+		}
 
-		DataContainer dataContainer = DataContainer.of(dataObject);
+		DataContainer dataContainer = DataContainer.of(parentElement);
 		if (dataContainer != null) {
-			nextElement = dataContainer.get(nextSegment);
-		} else if (dataObject instanceof List) {
-			List<?> list = (List<?>) dataObject;
-			Integer index = ConversionUtils.parseInt(nextSegment);
+			return dataContainer.get(segment);
+		} else if (parentElement instanceof List list) {
+			Integer index = ConversionUtils.parseInt(segment);
 			if (index != null) {
-				nextElement = list.get(index.intValue());
+				return list.get(index.intValue());
 			}
+			return null;
 		} else {
 			// TODO Allow the registration of DataPath resolvers for custom types of data objects?
 			return null;
 		}
+	}
 
-		if (nextElement != null) {
-			DataPath childPath = Unsafe.assertNonNull(this.getChildPath());
-			return childPath.resolve(nextElement);
-		} else {
-			return null;
+	/**
+	 * Gets a string representation of this path for display purposes, with segments joined by
+	 * <code>'.'</code>.
+	 * <p>
+	 * Since segments may themselves contain <code>'.'</code>, different paths can have the same
+	 * display string. It is therefore not suitable for identifying or parsing paths.
+	 * <p>
+	 * Complexity: O(n). Allocation: The display string.
+	 * 
+	 * @return the display string, not <code>null</code>, empty if this path is empty
+	 */
+	public String toDisplayString() {
+		if (this.isEmpty()) {
+			return "";
 		}
+
+		StringBuilder builder = new StringBuilder();
+		this.appendSegments(builder, ".");
+		return builder.toString();
+	}
+
+	private void appendSegments(StringBuilder builder, String separator) {
+		if (this.isEmpty()) {
+			return;
+		}
+
+		DataPath parent = Unsafe.assertNonNull(this.parent);
+		if (!parent.isEmpty()) {
+			parent.appendSegments(builder, separator);
+			builder.append(separator);
+		}
+
+		builder.append(segment);
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder builder = new StringBuilder("[");
+		this.appendSegments(builder, ", ");
+		return builder.append(']').toString();
 	}
 
 	@Override
 	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + segments.hashCode();
-		return result;
+		return hash;
 	}
 
 	@Override
@@ -247,12 +377,15 @@ public final class DataPath {
 		if (this == obj) return true;
 		if (!(obj instanceof DataPath)) return false;
 		DataPath other = (DataPath) obj;
-		if (!segments.equals(other.segments)) return false;
-		return true;
-	}
+		if (length != other.length || hash != other.hash) return false;
 
-	@Override
-	public String toString() {
-		return segments.toString();
+		// Paths of the same length reach the shared empty path at the same time:
+		DataPath path = this;
+		while (path != other) {
+			if (!path.segment.equals(other.segment)) return false;
+			path = Unsafe.assertNonNull(path.parent);
+			other = Unsafe.assertNonNull(other.parent);
+		}
+		return true;
 	}
 }
