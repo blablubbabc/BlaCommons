@@ -49,6 +49,7 @@ This is a multi-module Gradle project (Java). It is a library that is meant to b
 - Start sentences in upper-case. Also use upper-case after colons `:`!
 - Only describe the particular component/code element itself. Do not mention internal implementation details of other referenced code or implicitly coupled components!
 - In Javadoc comments, format empty lines as `" * "` (asterisk followed by a single trailing space). Do not strip that trailing space.
+- Refer to an argument as "the given ..." if it is the object itself, and as "the specified ..." if it only identifies the object (e.g. an id or name).
 
 ## Minecraft/Bukkit Updates
 

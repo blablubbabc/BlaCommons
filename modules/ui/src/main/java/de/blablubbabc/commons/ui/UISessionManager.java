@@ -10,14 +10,22 @@ import java.util.UUID;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import de.blablubbabc.commons.bootstrap.BlaCommons;
 import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
 import de.blablubbabc.commons.util.java.Unsafe;
 import de.blablubbabc.commons.util.java.Validate;
 
+/**
+ * Keeps track of the active UI sessions of all players.
+ * <p>
+ * Each UI session is represented by the {@link View} that is currently open for a player.
+ * <p>
+ * The host plugin can optionally {@link #setSessionHandler(SessionHandler) set} a custom
+ * {@link SessionHandler}.
+ */
 public final class UISessionManager {
 
 	/**
@@ -92,45 +100,63 @@ public final class UISessionManager {
 		}
 	}
 
-	private static @Nullable UISessionManager instance;
+	private static final UISessionManager INSTANCE = new UISessionManager();
 
+	/**
+	 * Gets the {@link UISessionManager} instance.
+	 * 
+	 * @return the instance, not <code>null</code>
+	 */
 	public static UISessionManager getInstance() {
-		return Validate.State.notNull(instance, "Not yet initialized!");
+		return INSTANCE;
 	}
 
-	// Note: We allow subsequent re-initialization. Although not currently expected, this allows
-	// handling cases in which the plugin instance is re-created multiple times, potentially leading
-	// to multiple initializations of the UISessionManager.
-	public static void initialize(Plugin plugin, SessionHandler sessionHandler) {
-		if (instance != null) {
-			// Has no effect if already disabled:
-			instance.onDisable();
-		}
-
-		instance = new UISessionManager(plugin, sessionHandler);
-	}
-
-	private final Plugin plugin;
-	private final SessionHandler sessionHandler;
-	private final UIListener uiListener;
+	private final UIListener uiListener = new UIListener(Unsafe.initialized(this));
+	private SessionHandler sessionHandler = SessionHandler.DEFAULT;
 
 	// Player id -> View
 	private final Map<UUID, View> uiSessions = new HashMap<>();
 	private final Collection<? extends View> uiSessionsView
 			= Collections.unmodifiableCollection(uiSessions.values());
 
-	private UISessionManager(Plugin plugin, SessionHandler sessionHandler) {
-		Validate.notNull(plugin, "plugin is null");
-		Validate.notNull(sessionHandler, "sessionHandler is null");
-		this.plugin = plugin;
-		this.sessionHandler = sessionHandler;
-		this.uiListener = new UIListener(plugin, Unsafe.initialized(this));
+	private UISessionManager() {
 	}
 
+	/**
+	 * Sets the {@link SessionHandler}.
+	 * <p>
+	 * By default, the {@link SessionHandler#DEFAULT default session handler} is used.
+	 * <p>
+	 * This is expected to be called before any UI sessions are started, e.g. during the host
+	 * plugin's <code>onLoad</code>. Any active UI sessions are {@link #abortUISessions() aborted}
+	 * before the session handler is replaced.
+	 * <p>
+	 * This is not safe to call during UI / inventory events!
+	 * 
+	 * @param sessionHandler
+	 *            the session handler, not <code>null</code>
+	 */
+	public void setSessionHandler(SessionHandler sessionHandler) {
+		Validate.notNull(sessionHandler, "sessionHandler is null");
+		// End all active UI sessions with the previous session handler:
+		this.abortUISessions();
+		this.sessionHandler = sessionHandler;
+	}
+
+	/**
+	 * Checks whether the verification that the inventory view a player interacts with matches the
+	 * view's expected inventory view is disabled.
+	 * 
+	 * @return <code>true</code> if the verification is disabled
+	 * @see SessionHandler#isInventoryVerificationDisabled()
+	 */
 	public boolean isInventoryVerificationDisabled() {
 		return sessionHandler.isInventoryVerificationDisabled();
 	}
 
+	/**
+	 * Enables the {@link UISessionManager}.
+	 */
 	public void onEnable() {
 		uiListener.onEnable();
 	}
@@ -138,24 +164,81 @@ public final class UISessionManager {
 	// Note: This method may also be called even when onEnabled has not been called yet, e.g.
 	// because the plugin is being shut down during enabling.
 	// Note: Further calls to abort UI sessions are allowed even after disabling.
+	/**
+	 * Disables the {@link UISessionManager} and {@link View#abort() aborts} all UI sessions.
+	 */
 	public void onDisable() {
 		// Close all open views:
 		this.abortUISessions();
 		uiListener.onDisable();
 	}
 
+	/**
+	 * Requests to open the UI of the given {@link ViewProvider} for the given player.
+	 * 
+	 * @param viewProvider
+	 *            the view provider, not <code>null</code>
+	 * @param player
+	 *            the player, not <code>null</code>
+	 * @return <code>true</code> if the UI was successfully opened
+	 * @see #requestUI(ViewProvider, Player, boolean, UIState)
+	 */
 	public boolean requestUI(ViewProvider viewProvider, Player player) {
 		return this.requestUI(viewProvider, player, false, UIState.EMPTY);
 	}
 
+	/**
+	 * Requests to open the UI of the given {@link ViewProvider} for the given player.
+	 * 
+	 * @param viewProvider
+	 *            the view provider, not <code>null</code>
+	 * @param player
+	 *            the player, not <code>null</code>
+	 * @param uiState
+	 *            the UI state to restore, not <code>null</code>
+	 * @return <code>true</code> if the UI was successfully opened
+	 * @see #requestUI(ViewProvider, Player, boolean, UIState)
+	 */
 	public boolean requestUI(ViewProvider viewProvider, Player player, UIState uiState) {
 		return this.requestUI(viewProvider, player, false, uiState);
 	}
 
+	/**
+	 * Requests to open the UI of the given {@link ViewProvider} for the given player.
+	 * 
+	 * @param viewProvider
+	 *            the view provider, not <code>null</code>
+	 * @param player
+	 *            the player, not <code>null</code>
+	 * @param silentRequest
+	 *            <code>true</code> to not inform the player if they cannot open the UI currently
+	 * @return <code>true</code> if the UI was successfully opened
+	 * @see #requestUI(ViewProvider, Player, boolean, UIState)
+	 */
 	public boolean requestUI(ViewProvider viewProvider, Player player, boolean silentRequest) {
 		return this.requestUI(viewProvider, player, silentRequest, UIState.EMPTY);
 	}
 
+	/**
+	 * Requests to open the UI of the given {@link ViewProvider} for the given player.
+	 * <p>
+	 * The UI is not opened if the player is not online, if the view provider
+	 * {@link ViewProvider#canOpen(Player, boolean) denies} the opening, if the player already has
+	 * an active UI session for the same view provider, or if the {@link SessionHandler} cancels the
+	 * {@link SessionHandler#canOpenUI(ViewProvider, Player, boolean, UIState) request}. Otherwise,
+	 * any previous UI session of the player is ended and a new UI session is started for the newly
+	 * created {@link View}.
+	 * 
+	 * @param viewProvider
+	 *            the view provider, not <code>null</code>
+	 * @param player
+	 *            the player, not <code>null</code>
+	 * @param silentRequest
+	 *            <code>true</code> to not inform the player if they cannot open the UI currently
+	 * @param uiState
+	 *            the UI state to restore, not <code>null</code>
+	 * @return <code>true</code> if the UI was successfully opened
+	 */
 	public boolean requestUI(
 			ViewProvider viewProvider,
 			Player player,
@@ -230,10 +313,23 @@ public final class UISessionManager {
 		return true;
 	}
 
+	/**
+	 * Gets all currently active UI sessions.
+	 * 
+	 * @return an unmodifiable view on the current {@link View}s
+	 */
 	public Collection<? extends View> getUISessions() {
 		return uiSessionsView;
 	}
 
+	/**
+	 * Gets all currently active UI sessions whose {@link ViewContext#getObject() context object} is
+	 * the given object.
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 * @return the matching {@link View}s, not <code>null</code>
+	 */
 	public Collection<? extends View> getUISessionsForContext(Object contextObject) {
 		Validate.notNull(contextObject, "contextObject is null");
 		List<View> sessions = new ArrayList<>();
@@ -245,6 +341,16 @@ public final class UISessionManager {
 		return sessions;
 	}
 
+	/**
+	 * Gets all currently active UI sessions of the given {@link UIType} whose
+	 * {@link ViewContext#getObject() context object} is the given object.
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 * @param uiType
+	 *            the UI type, not <code>null</code>
+	 * @return the matching {@link View}s, not <code>null</code>
+	 */
 	public Collection<? extends View> getUISessionsForContext(Object contextObject, UIType uiType) {
 		Validate.notNull(contextObject, "contextObject is null");
 		Validate.notNull(uiType, "uiType is null");
@@ -258,6 +364,13 @@ public final class UISessionManager {
 		return sessions;
 	}
 
+	/**
+	 * Gets all currently active UI sessions of the given {@link UIType}.
+	 * 
+	 * @param uiType
+	 *            the UI type, not <code>null</code>
+	 * @return the matching {@link View}s, not <code>null</code>
+	 */
 	public Collection<? extends View> getUISessions(UIType uiType) {
 		Validate.notNull(uiType, "uiType is null");
 		List<View> sessions = new ArrayList<>();
@@ -269,6 +382,13 @@ public final class UISessionManager {
 		return sessions;
 	}
 
+	/**
+	 * Gets the currently active UI session of the given player.
+	 * 
+	 * @param player
+	 *            the player, not <code>null</code>
+	 * @return the active {@link View}, or <code>null</code> if there is none
+	 */
 	public @Nullable View getUISession(Player player) {
 		Validate.notNull(player, "player is null");
 		return uiSessions.get(player.getUniqueId());
@@ -323,33 +443,76 @@ public final class UISessionManager {
 		player.closeInventory();
 	}
 
+	/**
+	 * {@link View#abort() Aborts} all UI sessions.
+	 * <p>
+	 * This is not safe to call during UI / inventory events!
+	 */
 	public void abortUISessions() {
 		// Copy to prevent concurrent modifications:
 		new ArrayList<>(this.getUISessions()).forEach(View::abort);
 		assert uiSessions.isEmpty();
 	}
 
+	/**
+	 * {@link View#abort() Aborts} all UI sessions whose {@link ViewContext#getObject() context
+	 * object} is the given object.
+	 * <p>
+	 * This is not safe to call during UI / inventory events!
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 */
 	public void abortUISessionsForContext(Object contextObject) {
 		// Note: The returned collection is already a copy.
 		this.getUISessionsForContext(contextObject).forEach(View::abort);
 	}
 
+	/**
+	 * {@link View#abort() Aborts} all UI sessions of the given {@link UIType} whose
+	 * {@link ViewContext#getObject() context object} is the given object.
+	 * <p>
+	 * This is not safe to call during UI / inventory events!
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 * @param uiType
+	 *            the UI type, not <code>null</code>
+	 */
 	public void abortUISessionsForContext(Object contextObject, UIType uiType) {
 		// Note: The returned collection is already a copy.
 		this.getUISessionsForContext(contextObject, uiType).forEach(View::abort);
 	}
 
+	/**
+	 * {@link View#deactivateUI() Deactivates} all UIs whose {@link ViewContext#getObject() context
+	 * object} is the given object and {@link View#abort() aborts} the UI sessions after a short
+	 * delay (within the next tick).
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 */
 	public void abortUISessionsForContextDelayed(Object contextObject) {
 		Validate.notNull(contextObject, "context is null");
 
 		// Deactivate currently active UIs for this subject:
 		this.deactivateUIsForContext(contextObject);
 
-		SchedulerUtils.runTaskOrOmit(plugin, () -> {
+		SchedulerUtils.runTaskOrOmit(BlaCommons.getPlugin(), () -> {
 			this.abortUISessionsForContext(contextObject);
 		});
 	}
 
+	/**
+	 * {@link View#deactivateUI() Deactivates} all UIs of the given {@link UIType} whose
+	 * {@link ViewContext#getObject() context object} is the given object and {@link View#abort()
+	 * aborts} the UI sessions after a short delay (within the next tick).
+	 * 
+	 * @param contextObject
+	 *            the context object, not <code>null</code>
+	 * @param uiType
+	 *            the UI type, not <code>null</code>
+	 */
 	public void abortUISessionsForContextDelayed(Object contextObject, UIType uiType) {
 		Validate.notNull(contextObject, "context is null");
 		Validate.notNull(uiType, "uiType is null");
@@ -357,7 +520,7 @@ public final class UISessionManager {
 		// Deactivate currently active UIs for this subject:
 		this.deactivateUIsForContext(contextObject, uiType);
 
-		SchedulerUtils.runTaskOrOmit(plugin, () -> {
+		SchedulerUtils.runTaskOrOmit(BlaCommons.getPlugin(), () -> {
 			this.abortUISessionsForContext(contextObject, uiType);
 		});
 	}

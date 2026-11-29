@@ -22,9 +22,9 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import de.blablubbabc.commons.bootstrap.BlaCommons;
 import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.util.bukkit.EventUtils;
 import de.blablubbabc.commons.util.interaction.TestPlayerInteractEvent;
@@ -48,7 +48,6 @@ class UIListener implements Listener {
 	// inventory event.
 	private static final Object NO_VIEW = new Object();
 
-	private final Plugin plugin;
 	private final UISessionManager uiSessionManager;
 	private final Set<Class<? extends Event>> handledEventTypes = new HashSet<>();
 
@@ -64,15 +63,13 @@ class UIListener implements Listener {
 	// API note, we check if the view is still valid and skip the late event handling if it is not.
 	private final Deque<Object> eventHandlerStack = new ArrayDeque<>();
 
-	UIListener(Plugin plugin, UISessionManager uiSessionManager) {
-		Validate.notNull(plugin, "plugin is null");
+	UIListener(UISessionManager uiSessionManager) {
 		Validate.notNull(uiSessionManager, "uiSessionManager is null");
-		this.plugin = plugin;
 		this.uiSessionManager = uiSessionManager;
 	}
 
 	void onEnable() {
-		Bukkit.getPluginManager().registerEvents(this, plugin);
+		Bukkit.getPluginManager().registerEvents(this, BlaCommons.getPlugin());
 		DEFAULT_INVENTORY_EVENTS.forEach(this::registerEventType);
 	}
 
@@ -107,7 +104,7 @@ class UIListener implements Listener {
 				this,
 				EventPriority.LOW,
 				EventUtils.eventExecutor(InventoryEvent.class, this::onInventoryEventEarly),
-				plugin,
+				BlaCommons.getPlugin(),
 				false
 		);
 
@@ -118,7 +115,7 @@ class UIListener implements Listener {
 				this,
 				EventPriority.HIGH,
 				EventUtils.eventExecutor(InventoryEvent.class, this::onInventoryEventLate),
-				plugin,
+				BlaCommons.getPlugin(),
 				false
 		);
 	}
