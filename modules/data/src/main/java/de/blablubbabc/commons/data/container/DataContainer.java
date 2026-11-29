@@ -10,6 +10,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.data.container.value.DataValue;
+import de.blablubbabc.commons.data.path.DataPath;
 import de.blablubbabc.commons.data.serialization.DataLoader;
 import de.blablubbabc.commons.data.serialization.DataSaver;
 import de.blablubbabc.commons.data.serialization.InvalidDataException;
@@ -167,6 +168,20 @@ public interface DataContainer {
 	}
 
 	/**
+	 * Checks if there is a value at the given path.
+	 * <p>
+	 * See {@link #get(DataPath)} for how the path is resolved.
+	 * 
+	 * @param path
+	 *            the path, not <code>null</code>
+	 * @return <code>true</code> if there is a value at the given path, always <code>true</code> if
+	 *         the given path is empty
+	 */
+	public default boolean contains(DataPath path) {
+		return (this.get(path) != null);
+	}
+
+	/**
 	 * Gets a {@link DataValue} view on the value for the given key.
 	 * <p>
 	 * The returned {@link DataValue} reads and writes through to the entry of this data container
@@ -188,6 +203,21 @@ public interface DataContainer {
 	 */
 	public default @Nullable Object get(String key) {
 		return this.getOrDefault(key, null);
+	}
+
+	/**
+	 * Gets the value at the given path.
+	 * <p>
+	 * See {@link DataPath#resolve(Object)} for how the path is resolved.
+	 * 
+	 * @param path
+	 *            the path, not <code>null</code>
+	 * @return the value, or <code>null</code> if there is no value at the given path, or this data
+	 *         container itself if the given path is empty
+	 */
+	public default @Nullable Object get(DataPath path) {
+		Validate.notNull(path, "path is null");
+		return path.resolve(this);
 	}
 
 	/**
@@ -517,6 +547,21 @@ public interface DataContainer {
 	 */
 	public default @Nullable DataContainer getContainer(String key) {
 		Object value = this.get(key);
+		return DataContainer.of(value);
+	}
+
+	/**
+	 * Gets the value at the given path {@link #of(Object) converted} to a {@link DataContainer}.
+	 * <p>
+	 * See {@link #get(DataPath)} for how the path is resolved.
+	 * 
+	 * @param path
+	 *            the path, not <code>null</code>
+	 * @return the data container, or <code>null</code> if the value cannot be converted to a data
+	 *         container, or this data container itself if the given path is empty
+	 */
+	public default @Nullable DataContainer getContainer(DataPath path) {
+		Object value = this.get(path);
 		return DataContainer.of(value);
 	}
 
