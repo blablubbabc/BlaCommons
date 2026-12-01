@@ -10,7 +10,12 @@ import java.lang.annotation.Target;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@interface WithValueTypeProviders {
+public @interface WithValueTypeProviders {
 
-	WithValueTypeProvider[] value();
+	/**
+	 * The {@link WithValueTypeProvider} annotations.
+	 * 
+	 * @return the annotations
+	 */
+	public WithValueTypeProvider[] value();
 }

@@ -4,10 +4,13 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.MissingResourceException;
+import java.util.NoSuchElementException;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -15,7 +18,6 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
-
 
 public final class ClassUtils {
 
@@ -111,6 +113,19 @@ public final class ClassUtils {
 	}
 
 	/**
+	 * Gets the qualified name of the given field, consisting of the {@link Class#getName()
+	 * qualified name} of its declaring class and its field name, separated by <code>'.'</code>.
+	 * 
+	 * @param field
+	 *            the field, not <code>null</code>
+	 * @return the qualified field name, not <code>null</code>
+	 */
+	public static String getQualifiedFieldName(Field field) {
+		Validate.notNull(field, "field is null");
+		return field.getDeclaringClass().getName() + "." + field.getName();
+	}
+
+	/**
 	 * Loads all classes from the given jar file.
 	 * 
 	 * @param jarFile
@@ -191,6 +206,39 @@ public final class ClassUtils {
 		} catch (ClassNotFoundException e) {
 			return null;
 		}
+	}
+
+	/**
+	 * Gets an {@link Iterable} over the given class and then each of its superclasses, up to and
+	 * including {@link Object}.
+	 * <p>
+	 * The superclasses are lazily determined during the iteration.
+	 * 
+	 * @param clazz
+	 *            the class to start with, not <code>null</code>
+	 * @return the iterable over the class hierarchy, not <code>null</code>
+	 */
+	public static Iterable<Class<?>> walkClassHierarchy(Class<?> clazz) {
+		Validate.notNull(clazz, "clazz is null");
+		return () -> new Iterator<Class<?>>() {
+			private @Nullable Class<?> next = clazz;
+
+			@Override
+			public boolean hasNext() {
+				return next != null;
+			}
+
+			@Override
+			public Class<?> next() {
+				Class<?> current = next;
+				if (current == null) {
+					throw new NoSuchElementException();
+				}
+
+				next = current.getSuperclass();
+				return current;
+			}
+		};
 	}
 
 	private ClassUtils() {

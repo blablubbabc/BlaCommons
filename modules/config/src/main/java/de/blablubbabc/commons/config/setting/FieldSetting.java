@@ -1,12 +1,14 @@
 package de.blablubbabc.commons.config.setting;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.config.Config;
 import de.blablubbabc.commons.config.value.ValueLoadException;
 import de.blablubbabc.commons.config.value.ValueType;
+import de.blablubbabc.commons.data.path.DataPath;
 import de.blablubbabc.commons.util.java.ClassUtils;
 import de.blablubbabc.commons.util.java.Validate;
 
@@ -22,17 +24,45 @@ public class FieldSetting<T> implements Setting<T> {
 
 	private final Config config;
 	private final Field field;
-	private final String configKey;
+	private final @Nullable Object instance;
+	private final DataPath path;
 	private final ValueType<T> valueType;
 
-	public FieldSetting(Config config, Field field, String configKey, ValueType<T> valueType) {
+	/**
+	 * Creates a new {@link FieldSetting}.
+	 * 
+	 * @param config
+	 *            the config, not <code>null</code>
+	 * @param field
+	 *            the field, not <code>null</code>
+	 * @param instance
+	 *            the object instance whose field is accessed, either the {@code config} itself, a
+	 *            nested config section object, or <code>null</code> if the field is static
+	 * @param path
+	 *            the config path, consisting of the config section path and the config key, not
+	 *            <code>null</code> or empty
+	 * @param valueType
+	 *            the value type, not <code>null</code>
+	 */
+	public FieldSetting(
+			Config config,
+			Field field,
+			@Nullable Object instance,
+			DataPath path,
+			ValueType<T> valueType
+	) {
 		Validate.notNull(config, "config is null");
 		Validate.notNull(field, "field is null");
-		Validate.notEmpty(configKey, "configKey is null or empty");
+		boolean isStatic = Modifier.isStatic(field.getModifiers());
+		Validate.isTrue(instance != null || isStatic, "instance is null, but field is not static");
+		Validate.isTrue(instance == null || !isStatic, "instance is not null, but field is static");
+		Validate.notNull(path, "path is null");
+		Validate.isTrue(!path.isEmpty(), "path is empty");
 		Validate.notNull(valueType, "valueType is null");
 		this.config = config;
 		this.field = field;
-		this.configKey = configKey;
+		this.instance = instance;
+		this.path = path;
 		this.valueType = valueType;
 
 		// Make the field accessible (it is inaccessible by default):
@@ -54,9 +84,18 @@ public class FieldSetting<T> implements Setting<T> {
 		return field;
 	}
 
+	/**
+	 * Gets the object whose field is accessed.
+	 * 
+	 * @return the object, or <code>null</code> if the field is static
+	 */
+	public @Nullable Object getInstance() {
+		return instance;
+	}
+
 	@Override
-	public String getConfigKey() {
-		return configKey;
+	public DataPath getPath() {
+		return path;
 	}
 
 	@Override
@@ -68,8 +107,8 @@ public class FieldSetting<T> implements Setting<T> {
 	@Override
 	public @Nullable T getValue() {
 		try {
-			// Note: The config instance is ignored if the field is static.
-			return (@Nullable T) field.get(config);
+			// Note: The instance is ignored if the field is static.
+			return (@Nullable T) field.get(instance);
 		} catch (IllegalArgumentException | IllegalAccessException e) {
 			throw new RuntimeException("Could not get the value from the setting's field!", e);
 		}
@@ -85,8 +124,8 @@ public class FieldSetting<T> implements Setting<T> {
 		}
 
 		try {
-			// Note: The config instance is ignored if the field is static.
-			field.set(config, value);
+			// Note: The instance is ignored if the field is static.
+			field.set(instance, value);
 		} catch (Exception e) {
 			throw new ValueLoadException("Could not set the value of the setting's field!", e);
 		}

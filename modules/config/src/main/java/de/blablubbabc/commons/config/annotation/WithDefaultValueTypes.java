@@ -10,7 +10,12 @@ import java.lang.annotation.Target;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@interface WithDefaultValueTypes {
+public @interface WithDefaultValueTypes {
 
-	WithDefaultValueType[] value();
+	/**
+	 * The {@link WithDefaultValueType} annotations.
+	 * 
+	 * @return the annotations
+	 */
+	public WithDefaultValueType[] value();
 }

@@ -26,14 +26,14 @@ public abstract class BukkitConfig extends Config {
 	}
 
 	@Override
-	protected <T> ValueType<T> setupValueType(Field field) {
+	protected <T> ValueType<T> setupValueType(Field field, Class<?> sectionType) {
 		ValueType<T> valueType = this.getValueTypeByColoredAnnotation(field);
 		if (valueType != null) return valueType;
 
 		valueType = this.getValueTypeByUncoloredAnnotation(field);
 		if (valueType != null) return valueType;
 
-		return super.setupValueType(field);
+		return super.setupValueType(field, sectionType);
 	}
 
 	@SuppressWarnings("unchecked")
