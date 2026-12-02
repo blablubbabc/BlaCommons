@@ -1,0 +1,10 @@
+class io/netty/handler/codec/http/HttpResponseStatus
+BAD_REQUEST
+ Lio/netty/handler/codec/http/HttpResponseStatus;
+ L1io/netty/handler/codec/http/HttpResponseStatus;
+METHOD_NOT_ALLOWED
+ Lio/netty/handler/codec/http/HttpResponseStatus;
+ L1io/netty/handler/codec/http/HttpResponseStatus;
+NOT_FOUND
+ Lio/netty/handler/codec/http/HttpResponseStatus;
+ L1io/netty/handler/codec/http/HttpResponseStatus;

@@ -1,0 +1,10 @@
+class io/netty/channel/ChannelInboundHandlerAdapter
+channelRead
+ (Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Object;)V
+ (L1io/netty/channel/ChannelHandlerContext;L1java/lang/Object;)V
+exceptionCaught
+ (Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Throwable;)V
+ (L1io/netty/channel/ChannelHandlerContext;L1java/lang/Throwable;)V
+userEventTriggered
+ (Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Object;)V
+ (L1io/netty/channel/ChannelHandlerContext;L1java/lang/Object;)V

@@ -1,0 +1,4 @@
+class java/awt/image/BufferedImage
+getSubimage
+ (IIII)Ljava/awt/image/BufferedImage;
+ (IIII)L1java/awt/image/BufferedImage;

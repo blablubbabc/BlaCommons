@@ -1,0 +1,4 @@
+class io/netty/channel/ChannelFuture
+channel
+ ()Lio/netty/channel/Channel;
+ ()L1io/netty/channel/Channel;

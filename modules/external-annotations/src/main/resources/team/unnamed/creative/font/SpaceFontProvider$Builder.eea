@@ -1,0 +1,7 @@
+class team/unnamed/creative/font/SpaceFontProvider$Builder
+advances
+ (Ljava/util/Map<Ljava/lang/String;Ljava/lang/Integer;>;)Lteam/unnamed/creative/font/SpaceFontProvider$Builder;
+ (L1java/util/Map<L1java/lang/String;L1java/lang/Integer;>;)L1team/unnamed/creative/font/SpaceFontProvider$Builder;
+build
+ ()Lteam/unnamed/creative/font/SpaceFontProvider;
+ ()L1team/unnamed/creative/font/SpaceFontProvider;

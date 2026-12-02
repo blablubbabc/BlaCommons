@@ -1,0 +1,7 @@
+class org/joml/Quaternionfc
+mul
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+transform
+ (Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3f;)L1org/joml/Vector3f;

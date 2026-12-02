@@ -1,0 +1,184 @@
+class org/joml/Quaternionf
+conjugate
+ ()Lorg/joml/Quaternionf;
+ ()L1org/joml/Quaternionf;
+conjugate
+ (Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+identity
+ ()Lorg/joml/Quaternionf;
+ ()L1org/joml/Quaternionf;
+invert
+ (Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+invert
+ ()Lorg/joml/Quaternionf;
+ ()L1org/joml/Quaternionf;
+mul
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Quaternionf;
+mul
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+mul
+ (FFFF)Lorg/joml/Quaternionf;
+ (FFFF)L1org/joml/Quaternionf;
+mul
+ (FFFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+mul
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+mul
+ (FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+nlerp
+ (Lorg/joml/Quaternionfc;F)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;F)L1org/joml/Quaternionf;
+nlerp
+ (Lorg/joml/Quaternionfc;FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+normalize
+ ()Lorg/joml/Quaternionf;
+ ()L1org/joml/Quaternionf;
+normalize
+ (Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+premul
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Quaternionf;
+premul
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+premul
+ (FFFF)Lorg/joml/Quaternionf;
+ (FFFF)L1org/joml/Quaternionf;
+premul
+ (FFFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateAxis
+ (FFFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateAxis
+ (FLorg/joml/Vector3fc;Lorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Vector3fc;Lorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateAxis
+ (FLorg/joml/Vector3fc;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Vector3fc;)L1org/joml/Quaternionf;
+rotateAxis
+ (FFFF)Lorg/joml/Quaternionf;
+ (FFFF)L1org/joml/Quaternionf;
+rotateX
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotateX
+ (FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateXYZ
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+rotateXYZ
+ (FFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateY
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotateY
+ (FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateYXZ
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+rotateYXZ
+ (FFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateZ
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotateZ
+ (FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotateZYX
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+rotateZYX
+ (FFFLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FFFLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+rotationAxis
+ (Lorg/joml/AxisAngle4f;)Lorg/joml/Quaternionf;
+ (Lorg/joml/AxisAngle4f;)L1org/joml/Quaternionf;
+rotationAxis
+ (FFFF)Lorg/joml/Quaternionf;
+ (FFFF)L1org/joml/Quaternionf;
+rotationAxis
+ (FLorg/joml/Vector3fc;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Vector3fc;)L1org/joml/Quaternionf;
+rotationTo
+ (FFFFFF)Lorg/joml/Quaternionf;
+ (FFFFFF)L1org/joml/Quaternionf;
+rotationTo
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Quaternionf;
+rotationX
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotationXYZ
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+rotationY
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotationYXZ
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+rotationZ
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+rotationZYX
+ (FFF)Lorg/joml/Quaternionf;
+ (FFF)L1org/joml/Quaternionf;
+scale
+ (F)Lorg/joml/Quaternionf;
+ (F)L1org/joml/Quaternionf;
+scale
+ (FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+set
+ (FFFF)Lorg/joml/Quaternionf;
+ (FFFF)L1org/joml/Quaternionf;
+set
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Quaternionf;
+set
+ (Lorg/joml/Quaterniondc;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaterniondc;)L1org/joml/Quaternionf;
+set
+ (Lorg/joml/AxisAngle4f;)Lorg/joml/Quaternionf;
+ (Lorg/joml/AxisAngle4f;)L1org/joml/Quaternionf;
+set
+ (Lorg/joml/AxisAngle4d;)Lorg/joml/Quaternionf;
+ (Lorg/joml/AxisAngle4d;)L1org/joml/Quaternionf;
+slerp
+ (Lorg/joml/Quaternionfc;F)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;F)L1org/joml/Quaternionf;
+slerp
+ (Lorg/joml/Quaternionfc;FLorg/joml/Quaternionf;)Lorg/joml/Quaternionf;
+ (Lorg/joml/Quaternionfc;FLorg/joml/Quaternionf;)L1org/joml/Quaternionf;
+transform
+ (Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3f;)L1org/joml/Vector3f;
+transform
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3f;)L1org/joml/Vector3f;
+transform
+ (FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (FFFLorg/joml/Vector3f;)L1org/joml/Vector3f;
+transformInverse
+ (Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3f;)L1org/joml/Vector3f;
+transformInverse
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3f;)L1org/joml/Vector3f;
+transformInverse
+ (FFFLorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (FFFLorg/joml/Vector3f;)L1org/joml/Vector3f;

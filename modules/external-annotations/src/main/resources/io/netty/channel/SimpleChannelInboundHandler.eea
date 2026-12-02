@@ -1,0 +1,4 @@
+class io/netty/channel/SimpleChannelInboundHandler
+channelRead0
+ (Lio/netty/channel/ChannelHandlerContext;TI;)V
+ (L1io/netty/channel/ChannelHandlerContext;T1I;)V

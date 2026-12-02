@@ -1,0 +1,4 @@
+class io/netty/handler/codec/ByteToMessageDecoder
+decode
+ (Lio/netty/channel/ChannelHandlerContext;Lio/netty/buffer/ByteBuf;Ljava/util/List<Ljava/lang/Object;>;)V
+ (L1io/netty/channel/ChannelHandlerContext;L1io/netty/buffer/ByteBuf;L1java/util/List<L1java/lang/Object;>;)V
