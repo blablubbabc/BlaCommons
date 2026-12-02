@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIMessages;
 import de.blablubbabc.commons.ui.UIState;
 import de.blablubbabc.commons.ui.View;
 import de.blablubbabc.commons.ui.ViewProvider;
@@ -56,7 +57,7 @@ public class ConfirmationView extends View {
 		ItemStack confirmItem = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
 		confirmItem = ItemUtils.setDisplayNameAndLore(
 				confirmItem,
-				ConfirmationMessages.confirmationUiConfirm,
+				UIMessages.confirmationUiConfirm,
 				config.getConfirmationLore()
 		);
 		inventory.setItem(SLOT_CONFIRM, confirmItem);
@@ -64,8 +65,8 @@ public class ConfirmationView extends View {
 		ItemStack cancelItem = new ItemStack(Material.RED_STAINED_GLASS_PANE);
 		cancelItem = ItemUtils.setDisplayNameAndLore(
 				cancelItem,
-				ConfirmationMessages.confirmationUiCancel,
-				ConfirmationMessages.confirmationUiCancelLore
+				UIMessages.confirmationUiCancel,
+				UIMessages.confirmationUiCancelLore
 		);
 		inventory.setItem(SLOT_CANCEL, cancelItem);
 	}
@@ -105,7 +106,7 @@ public class ConfirmationView extends View {
 	protected void onInventoryClose(@Nullable InventoryCloseEvent closeEvent) {
 		if (!playerDecided) {
 			Player player = this.getPlayer();
-			TextHelpers.sendMessage(player, ConfirmationMessages.confirmationUiAborted);
+			TextHelpers.sendMessage(player, UIMessages.confirmationUiAborted);
 		}
 	}
 }
