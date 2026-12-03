@@ -5,6 +5,8 @@ Date format: (YYYY-MM-DD)
 ### Lowest supported MC version: 1.21.5
 
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
+* Core:
+  * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
 
 ## v1.0.0 (2026-12-02)
 ### Lowest supported MC version: 1.21.5

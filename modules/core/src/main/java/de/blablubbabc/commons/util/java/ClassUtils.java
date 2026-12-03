@@ -151,6 +151,10 @@ public final class ClassUtils {
 				String entryName = entry.getName();
 				if (!entryName.endsWith(CLASS_FILE_EXTENSION)) continue;
 
+				// Skip module descriptors: Not loadable as normal classes.
+				if (entryName.startsWith("META-INF/")) continue;
+				if (entryName.endsWith("module-info" + CLASS_FILE_EXTENSION)) continue;
+
 				// Check filter:
 				String className = entryName.substring(
 						0,
