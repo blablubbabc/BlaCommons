@@ -1,6 +1,7 @@
 package de.blablubbabc.commons.util.java;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Reader;
@@ -414,6 +415,68 @@ public final class FileUtils {
 		}
 
 		return basePath.relativize(path);
+	}
+
+	/**
+	 * Gets the path string of the given path relative to the given base path, with forward slashes,
+	 * e.g. {@code data/backups/config.yml}.
+	 * <p>
+	 * The path does not need to be located inside the base path: Paths outside the base path
+	 * result in leading {@code ..} segments.
+	 * 
+	 * @param basePath
+	 *            the base path
+	 * @param path
+	 *            the path
+	 * @return the relative path string, or an empty string if both paths are equal
+	 * @throws IllegalArgumentException
+	 *             if the path cannot be relativized against the base path, e.g. if only one of
+	 *             them is absolute
+	 */
+	public static String getRelativePath(Path basePath, Path path) {
+		return basePath.relativize(path).toString().replace(File.separatorChar, '/');
+	}
+
+	/**
+	 * Gets the path string of the directory of the given file relative to the given directory, with
+	 * forward slashes and a trailing slash, e.g. {@code data/backups/}.
+	 * 
+	 * @param directory
+	 *            the directory
+	 * @param file
+	 *            the file inside the directory or its sub directories
+	 * @return the relative directory path string, or an empty string if the file is directly
+	 *         inside the directory
+	 */
+	public static String getRelativeDirectoryPath(Path directory, Path file) {
+		var parent = file.getParent();
+		if (parent == null) {
+			return "";
+		}
+
+		var relativeDirectory = getRelativePath(directory, parent);
+		return relativeDirectory.isEmpty() ? "" : relativeDirectory + "/";
+	}
+
+	/**
+	 * Gets the given file name without its file extension, i.e. without the part starting at the
+	 * last dot.
+	 * <p>
+	 * A leading dot also counts as the start of the extension: For example, {@code .config}
+	 * results in an empty string.
+	 * 
+	 * @param fileName
+	 *            the file name, not <code>null</code>
+	 * @return the file name without its extension, or the given file name if it contains no dot
+	 */
+	public static String getFileNameWithoutExtension(String fileName) {
+		Validate.notNull(fileName, "fileName is null");
+		var lastDotIndex = fileName.lastIndexOf('.');
+		if (lastDotIndex < 0) {
+			return fileName;
+		}
+
+		return fileName.substring(0, lastDotIndex);
 	}
 
 	/**

@@ -177,6 +177,60 @@ public final class MathUtils {
 	}
 
 	/**
+	 * Clamps the value to the specified range, returning the closest bound if the value is outside
+	 * the range.
+	 * 
+	 * @param value
+	 *            the value
+	 * @param min
+	 *            the lower bound (inclusive)
+	 * @param max
+	 *            the upper bound (inclusive)
+	 * @return the value clamped to the specified range
+	 */
+	public static double clamp(double value, double min, double max) {
+		if (value <= min) return min;
+		if (value >= max) return max;
+		return value;
+	}
+
+	/**
+	 * Linearly interpolates between the given start and end values using the given factor.
+	 * 
+	 * @param start
+	 *            the start value, inclusive
+	 * @param end
+	 *            the end value, inclusive
+	 * @param t
+	 *            the interpolation factor, clamped to the range of <code>0.0</code> and
+	 *            <code>1.0</code>
+	 * @return the interpolated value
+	 */
+	public static double lerp(double start, double end, double t) {
+		t = clamp(t, 0.0, 1.0);
+		return start + t * (end - start);
+	}
+
+	/**
+	 * Calculates an index between {@code 0} and {@code end} (exclusive) by linear interpolation.
+	 * 
+	 * @param end
+	 *            the end value, exclusive
+	 * @param t
+	 *            the interpolation factor, clamped to the range of <code>0.0</code> and
+	 *            <code>1.0</code>
+	 * @return the interpolated value, or {@code 0} if {@code end} is not positive
+	 */
+	public static int lerpIndex(int end, double t) {
+		if (end <= 0) {
+			return 0;
+		}
+
+		int index = (int) lerp(0, end, t);
+		return index == end ? index - 1 : index;
+	}
+
+	/**
 	 * Calculates the value in the middle of the specified range, rounded to the nearest integer
 	 * towards zero.
 	 * 

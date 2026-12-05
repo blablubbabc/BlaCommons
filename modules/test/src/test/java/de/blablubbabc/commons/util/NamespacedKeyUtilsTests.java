@@ -67,4 +67,63 @@ public class NamespacedKeyUtilsTests {
 				Unsafe.nullableAsNonNull(parsed)
 		);
 	}
+
+	private static void assertValidKey(String expected, String string) {
+		var key = NamespacedKeyUtils.toValidKey(string);
+		Assert.assertEquals("Unexpected key for '" + string + "'!", expected, key);
+		Assert.assertNotNull("Invalid key for '" + string + "'!",
+				NamespacedKey.fromString(NamespacedKeyUtils.format("test", key))
+		);
+	}
+
+	@Test
+	public void testToValidKeyValidKeysUnchanged() {
+		assertValidKey("already_ok-1.2/x", "already_ok-1.2/x");
+		assertValidKey("foo_", "foo_");
+		assertValidKey("_foo", "_foo");
+		assertValidKey("a__b", "a__b");
+	}
+
+	@Test
+	public void testToValidKeyLowerCase() {
+		assertValidKey("my_item_v2", "My_Item_V2");
+	}
+
+	@Test
+	public void testToValidKeyInvalidCharactersReplaced() {
+		assertValidKey("a_b", "a+b");
+		assertValidKey("x_y", "x y");
+		assertValidKey("a_-b", "a+-b");
+		assertValidKey("a_.b", "a+.b");
+	}
+
+	@Test
+	public void testToValidKeyNonAsciiCharacters() {
+		assertValidKey("pfel", "Äpfel");
+		assertValidKey("gr_e", "Grüße");
+	}
+
+	@Test
+	public void testToValidKeyInvalidCharacterRunsMerged() {
+		assertValidKey("x_y", "x  y");
+		assertValidKey("a_b", "a+(~b");
+		assertValidKey("a_b", "a_+_b");
+		assertValidKey("a_b", "a__+__b");
+	}
+
+	@Test
+	public void testToValidKeyInvalidCharactersAtBoundariesRemoved() {
+		assertValidKey("item_v2", "item+(v2)");
+		assertValidKey("v2_item", "(v2)item");
+		assertValidKey("foo", "foo_+");
+		assertValidKey("foo", "+_foo");
+		assertValidKey("foo", " foo ");
+	}
+
+	@Test
+	public void testToValidKeyNoValidCharacters() {
+		assertValidKey("_", "");
+		assertValidKey("_", "+++");
+		assertValidKey("_", "_+_");
+	}
 }

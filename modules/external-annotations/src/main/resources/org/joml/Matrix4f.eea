@@ -1,0 +1,1453 @@
+class org/joml/Matrix4f
+add
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+add
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+add4x3
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+add4x3
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+affineSpan
+ (Lorg/joml/Vector3f;Lorg/joml/Vector3f;Lorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3f;Lorg/joml/Vector3f;Lorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+arcball
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+arcball
+ (FLorg/joml/Vector3fc;FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Vector3fc;FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+arcball
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+arcball
+ (FLorg/joml/Vector3fc;FF)Lorg/joml/Matrix4f;
+ (FLorg/joml/Vector3fc;FF)L1org/joml/Matrix4f;
+assume
+ (I)Lorg/joml/Matrix4f;
+ (I)L1org/joml/Matrix4f;
+billboardCylindrical
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+billboardSpherical
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+billboardSpherical
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+cofactor3x3
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+cofactor3x3
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+determineProperties
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+fma4x3
+ (Lorg/joml/Matrix4fc;F)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;F)L1org/joml/Matrix4f;
+fma4x3
+ (Lorg/joml/Matrix4fc;FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+frustum
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+frustum
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+frustum
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+frustum
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+frustumAabb
+ (Lorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+frustumLH
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+frustumLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+frustumLH
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+frustumLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+get
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+identity
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invert
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invert
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invertAffine
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invertAffine
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invertFrustum
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invertFrustum
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invertOrtho
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invertOrtho
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invertPerspective
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invertPerspective
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+invertPerspectiveView
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+invertPerspectiveView
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lerp
+ (Lorg/joml/Matrix4fc;F)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;F)L1org/joml/Matrix4f;
+lerp
+ (Lorg/joml/Matrix4fc;FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAlong
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+lookAlong
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAlong
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAlong
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+lookAt
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAt
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+lookAt
+ (FFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAt
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+lookAtLH
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAtLH
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+lookAtLH
+ (FFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAtLH
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+lookAtPerspective
+ (FFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+lookAtPerspectiveLH
+ (FFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+m00
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m01
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m02
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m03
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m10
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m11
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m12
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m13
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m20
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m21
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m22
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m23
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m30
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m31
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m32
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+m33
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+mapXZY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapXZY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapXZnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapXZnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapXnYnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapXnYnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapXnZY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapXnZY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapXnZnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapXnZnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYXZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYXZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYXnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYXnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYZX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYZX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYZnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYZnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYnXZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYnXZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYnXnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYnXnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYnZX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYnZX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapYnZnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapYnZnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZXY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZXY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZXnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZXnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZYX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZYX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZYnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZYnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZnXY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZnXY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZnXnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZnXnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZnYX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZnYX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapZnYnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapZnYnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXYnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXYnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXZY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXZY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXZnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXZnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXnYZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXnYZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXnYnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXnYnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXnZY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXnZY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnXnZnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnXnZnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYXZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYXZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYXnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYXnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYZX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYZX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYZnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYZnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYnXZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYnXZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYnXnZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYnXnZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYnZX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYnZX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnYnZnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnYnZnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZXY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZXY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZXnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZXnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZYX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZYX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZYnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZYnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZnXY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZnXY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZnXnY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZnXnY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZnYX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZnYX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mapnZnYnX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+mapnZnYnX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul
+ (FFFFFFFFFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFFFFFFFFF)L1org/joml/Matrix4f;
+mul
+ (FFFFFFFFFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix4x3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix3x2fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix3x2fc;)L1org/joml/Matrix4f;
+mul
+ (Lorg/joml/Matrix3x2fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix3x2fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul0
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mul0
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul3x3
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+mul3x3
+ (FFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mul4x3ComponentWise
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mul4x3ComponentWise
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulAffine
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulAffine
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulAffineR
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulAffineR
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulComponentWise
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulComponentWise
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulLocal
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulLocal
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulLocalAffine
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulLocalAffine
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulOrthoAffine
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulOrthoAffine
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulPerspectiveAffine
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+mulPerspectiveAffine
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulPerspectiveAffine
+ (Lorg/joml/Matrix4x3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;)L1org/joml/Matrix4f;
+mulPerspectiveAffine
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+mulTranslationAffine
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+negateX
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+negateX
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+negateY
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+negateY
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+negateZ
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+negateZ
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+normal
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+normal
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+normalize3x3
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+normalize3x3
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+obliqueZ
+ (FF)Lorg/joml/Matrix4f;
+ (FF)L1org/joml/Matrix4f;
+obliqueZ
+ (FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+ortho
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+ortho
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+ortho
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+ortho
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+ortho2D
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+ortho2D
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+ortho2DLH
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+ortho2DLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+orthoCrop
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoLH
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoLH
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+orthoLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+orthoSymmetric
+ (FFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoSymmetric
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoSymmetric
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+orthoSymmetric
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+orthoSymmetricLH
+ (FFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoSymmetricLH
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+orthoSymmetricLH
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+orthoSymmetricLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+perspective
+ (FFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspective
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspective
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+perspective
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+perspectiveFrustumSlice
+ (FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveLH
+ (FFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveLH
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+perspectiveLH
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+perspectiveOffCenter
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveOffCenter
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveOffCenter
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+perspectiveOffCenter
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+perspectiveOffCenterFov
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+perspectiveOffCenterFov
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveOffCenterFov
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+perspectiveOffCenterFov
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveOffCenterFovLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+perspectiveOffCenterFovLH
+ (FFFFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveOffCenterFovLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+perspectiveOffCenterFovLH
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveRect
+ (FFFFZLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFZLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveRect
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+perspectiveRect
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+perspectiveRect
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+pick
+ (FFFF[ILorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFF[ILorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+pick
+ (FFFF[I)Lorg/joml/Matrix4f;
+ (FFFF[I)L1org/joml/Matrix4f;
+projectedGridRange
+ (Lorg/joml/Matrix4fc;FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+reflect
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+reflect
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+reflect
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+reflect
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+reflect
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+reflect
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+reflect
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+reflect
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+reflection
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+reflection
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+reflection
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+reflection
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotate
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotate
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+rotate
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotate
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+rotate
+ (Lorg/joml/AxisAngle4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/AxisAngle4f;)L1org/joml/Matrix4f;
+rotate
+ (Lorg/joml/AxisAngle4f;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/AxisAngle4f;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotate
+ (FLorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotate
+ (FLorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAffine
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAffine
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+rotateAffine
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAffine
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+rotateAffineXYZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateAffineXYZ
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAffineYXZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateAffineYXZ
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAffineZYX
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateAffineZYX
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAround
+ (Lorg/joml/Quaternionfc;FFF)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFF)L1org/joml/Matrix4f;
+rotateAround
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAroundAffine
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAroundLocal
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateAroundLocal
+ (Lorg/joml/Quaternionfc;FFF)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFF)L1org/joml/Matrix4f;
+rotateLocal
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateLocal
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+rotateLocal
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateLocal
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+rotateLocalX
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateLocalX
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateLocalY
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateLocalY
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateLocalZ
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateLocalZ
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateTowards
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateTowards
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotateTowards
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+rotateTowards
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateTowardsXY
+ (FF)Lorg/joml/Matrix4f;
+ (FF)L1org/joml/Matrix4f;
+rotateTowardsXY
+ (FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateTranslation
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateTranslation
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateX
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateX
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateXYZ
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotateXYZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateXYZ
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateY
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateY
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateYXZ
+ (Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+rotateYXZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateYXZ
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateZ
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotateZ
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotateZYX
+ (Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+rotateZYX
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotateZYX
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+rotation
+ (FLorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotation
+ (Lorg/joml/AxisAngle4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/AxisAngle4f;)L1org/joml/Matrix4f;
+rotation
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+rotation
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+rotationAround
+ (Lorg/joml/Quaternionfc;FFF)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;FFF)L1org/joml/Matrix4f;
+rotationTowards
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+rotationTowards
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+rotationTowardsXY
+ (FF)Lorg/joml/Matrix4f;
+ (FF)L1org/joml/Matrix4f;
+rotationX
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotationXYZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotationY
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotationYXZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+rotationZ
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+rotationZYX
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+scale
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scale
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+scale
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scale
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+scale
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scale
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+scaleAround
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleAround
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+scaleAround
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+scaleAround
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleAroundLocal
+ (FFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleAroundLocal
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+scaleAroundLocal
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+scaleAroundLocal
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleLocal
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleLocal
+ (FLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleLocal
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+scaleLocal
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+scaleXY
+ (FFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+scaleXY
+ (FF)Lorg/joml/Matrix4f;
+ (FF)L1org/joml/Matrix4f;
+scaling
+ (F)Lorg/joml/Matrix4f;
+ (F)L1org/joml/Matrix4f;
+scaling
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+scaling
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Matrix4x3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Matrix4dc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4dc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Matrix3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix3fc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/AxisAngle4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/AxisAngle4f;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/AxisAngle4d;)Lorg/joml/Matrix4f;
+ (Lorg/joml/AxisAngle4d;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Quaterniondc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Quaterniondc;)L1org/joml/Matrix4f;
+set
+ (FFFFFFFFFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFFFFFFFFF)L1org/joml/Matrix4f;
+set
+ ([FI)Lorg/joml/Matrix4f;
+ ([FI)L1org/joml/Matrix4f;
+set
+ ([F)Lorg/joml/Matrix4f;
+ ([F)L1org/joml/Matrix4f;
+set
+ (Ljava/nio/FloatBuffer;)Lorg/joml/Matrix4f;
+ (Ljava/nio/FloatBuffer;)L1org/joml/Matrix4f;
+set
+ (Ljava/nio/ByteBuffer;)Lorg/joml/Matrix4f;
+ (Ljava/nio/ByteBuffer;)L1org/joml/Matrix4f;
+set
+ (ILjava/nio/FloatBuffer;)Lorg/joml/Matrix4f;
+ (ILjava/nio/FloatBuffer;)L1org/joml/Matrix4f;
+set
+ (ILjava/nio/ByteBuffer;)Lorg/joml/Matrix4f;
+ (ILjava/nio/ByteBuffer;)L1org/joml/Matrix4f;
+set
+ (Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector4fc;)L1org/joml/Matrix4f;
+set
+ (IIF)Lorg/joml/Matrix4f;
+ (IIF)L1org/joml/Matrix4f;
+set3x3
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+set3x3
+ (Lorg/joml/Matrix3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix3fc;)L1org/joml/Matrix4f;
+set4x3
+ (Lorg/joml/Matrix4x3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4x3fc;)L1org/joml/Matrix4f;
+set4x3
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+setColumn
+ (ILorg/joml/Vector4fc;)Lorg/joml/Matrix4f;
+ (ILorg/joml/Vector4fc;)L1org/joml/Matrix4f;
+setFromAddress
+ (J)Lorg/joml/Matrix4f;
+ (J)L1org/joml/Matrix4f;
+setFromIntrinsic
+ (FFFFFIIFF)Lorg/joml/Matrix4f;
+ (FFFFFIIFF)L1org/joml/Matrix4f;
+setFrustum
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setFrustum
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setFrustumLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setFrustumLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setLookAlong
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+setLookAlong
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setLookAt
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+setLookAt
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+setLookAtLH
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+setLookAtLH
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+setOrtho
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setOrtho
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setOrtho2D
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setOrtho2DLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setOrthoLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setOrthoLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setOrthoSymmetric
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+setOrthoSymmetric
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setOrthoSymmetricLH
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+setOrthoSymmetricLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setPerspective
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+setPerspective
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setPerspectiveLH
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+setPerspectiveLH
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setPerspectiveOffCenter
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setPerspectiveOffCenter
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setPerspectiveOffCenterFov
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setPerspectiveOffCenterFov
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setPerspectiveOffCenterFovLH
+ (FFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFF)L1org/joml/Matrix4f;
+setPerspectiveOffCenterFovLH
+ (FFFFFFZ)Lorg/joml/Matrix4f;
+ (FFFFFFZ)L1org/joml/Matrix4f;
+setPerspectiveRect
+ (FFFFZ)Lorg/joml/Matrix4f;
+ (FFFFZ)L1org/joml/Matrix4f;
+setPerspectiveRect
+ (FFFF)Lorg/joml/Matrix4f;
+ (FFFF)L1org/joml/Matrix4f;
+setRotationXYZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+setRotationYXZ
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+setRotationZYX
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+setRow
+ (ILorg/joml/Vector4fc;)Lorg/joml/Matrix4f;
+ (ILorg/joml/Vector4fc;)L1org/joml/Matrix4f;
+setRowColumn
+ (IIF)Lorg/joml/Matrix4f;
+ (IIF)L1org/joml/Matrix4f;
+setTranslation
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+setTranslation
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+setTransposed
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+setTransposed
+ ([FI)Lorg/joml/Matrix4f;
+ ([FI)L1org/joml/Matrix4f;
+setTransposed
+ ([F)Lorg/joml/Matrix4f;
+ ([F)L1org/joml/Matrix4f;
+setTransposed
+ (Ljava/nio/FloatBuffer;)Lorg/joml/Matrix4f;
+ (Ljava/nio/FloatBuffer;)L1org/joml/Matrix4f;
+setTransposed
+ (Ljava/nio/ByteBuffer;)Lorg/joml/Matrix4f;
+ (Ljava/nio/ByteBuffer;)L1org/joml/Matrix4f;
+setTransposedFromAddress
+ (J)Lorg/joml/Matrix4f;
+ (J)L1org/joml/Matrix4f;
+shadow
+ (Lorg/joml/Vector4f;FFFF)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector4f;FFFF)L1org/joml/Matrix4f;
+shadow
+ (Lorg/joml/Vector4f;FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector4f;FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+shadow
+ (FFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFF)L1org/joml/Matrix4f;
+shadow
+ (FFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+shadow
+ (Lorg/joml/Vector4f;Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector4f;Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+shadow
+ (Lorg/joml/Vector4f;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector4f;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+shadow
+ (FFFFLorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+shadow
+ (FFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+sub
+ (Lorg/joml/Matrix4fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;)L1org/joml/Matrix4f;
+sub
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+sub4x3
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+sub4x3
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+swap
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+tile
+ (IIII)Lorg/joml/Matrix4f;
+ (IIII)L1org/joml/Matrix4f;
+tile
+ (IIIILorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (IIIILorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+transformAab
+ (FFFFFFLorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (FFFFFFLorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+transformAab
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+translate
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translate
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translate
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translate
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+translateLocal
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translateLocal
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translateLocal
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translateLocal
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+translation
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+translation
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translationRotate
+ (FFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFF)L1org/joml/Matrix4f;
+translationRotate
+ (FFFLorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+translationRotate
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+translationRotateInvert
+ (FFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFF)L1org/joml/Matrix4f;
+translationRotateInvert
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;)L1org/joml/Matrix4f;
+translationRotateScale
+ (FFFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFFF)L1org/joml/Matrix4f;
+translationRotateScale
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translationRotateScale
+ (FFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFF)L1org/joml/Matrix4f;
+translationRotateScale
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;F)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;F)L1org/joml/Matrix4f;
+translationRotateScaleInvert
+ (FFFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFFF)L1org/joml/Matrix4f;
+translationRotateScaleInvert
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translationRotateScaleInvert
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;F)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;F)L1org/joml/Matrix4f;
+translationRotateScaleMulAffine
+ (FFFFFFFFFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFFFFFFFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translationRotateScaleMulAffine
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+translationRotateTowards
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+translationRotateTowards
+ (FFFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFFF)L1org/joml/Matrix4f;
+transpose
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+transpose
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+transpose3x3
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;
+transpose3x3
+ (Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+trapezoidCrop
+ (FFFFFFFF)Lorg/joml/Matrix4f;
+ (FFFFFFFF)L1org/joml/Matrix4f;
+unprojectInvRay
+ (Lorg/joml/Vector2fc;[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector2fc;[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+unprojectInvRay
+ (FF[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (FF[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+unprojectRay
+ (FF[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (FF[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+unprojectRay
+ (Lorg/joml/Vector2fc;[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector2fc;[ILorg/joml/Vector3f;Lorg/joml/Vector3f;)L1org/joml/Matrix4f;
+withLookAtUp
+ (Lorg/joml/Vector3fc;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;)L1org/joml/Matrix4f;
+withLookAtUp
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (Lorg/joml/Vector3fc;Lorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+withLookAtUp
+ (FFF)Lorg/joml/Matrix4f;
+ (FFF)L1org/joml/Matrix4f;
+withLookAtUp
+ (FFFLorg/joml/Matrix4f;)Lorg/joml/Matrix4f;
+ (FFFLorg/joml/Matrix4f;)L1org/joml/Matrix4f;
+zero
+ ()Lorg/joml/Matrix4f;
+ ()L1org/joml/Matrix4f;

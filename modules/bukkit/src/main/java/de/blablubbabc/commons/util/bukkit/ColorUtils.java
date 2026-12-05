@@ -1,6 +1,13 @@
 package de.blablubbabc.commons.util.bukkit;
 
+import org.bukkit.Color;
+
 public final class ColorUtils {
+
+	/**
+	 * A fully transparent color.
+	 */
+	public static final Color TRANSPARENT = Color.fromARGB(0);
 
 	/**
 	 * Converts the given HSB color to RGB.

@@ -29,4 +29,17 @@ public class MathUtilsTests {
 		double nan = 0.0D / 0.0D;
 		Assert.assertTrue(MathUtils.fuzzyEquals(Double.NaN, nan));
 	}
+
+	@Test
+	public void testLerpIndex() {
+		Assert.assertEquals(0, MathUtils.lerpIndex(4, 0.0D));
+		Assert.assertEquals(2, MathUtils.lerpIndex(4, 0.5D));
+		Assert.assertEquals(3, MathUtils.lerpIndex(4, 1.0D));
+		// Clamped:
+		Assert.assertEquals(0, MathUtils.lerpIndex(4, -1.0D));
+		Assert.assertEquals(3, MathUtils.lerpIndex(4, 2.0D));
+		// No valid index:
+		Assert.assertEquals(0, MathUtils.lerpIndex(0, 0.5D));
+		Assert.assertEquals(0, MathUtils.lerpIndex(-1, 0.5D));
+	}
 }

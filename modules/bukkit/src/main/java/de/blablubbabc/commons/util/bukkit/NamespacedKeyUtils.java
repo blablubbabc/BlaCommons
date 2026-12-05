@@ -1,6 +1,7 @@
 package de.blablubbabc.commons.util.bukkit;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import org.bukkit.NamespacedKey;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -14,6 +15,9 @@ public final class NamespacedKeyUtils {
 	public static final String NAMESPACED_KEY_SEPARATOR = String.valueOf(NAMESPACED_KEY_SEPARATOR_CHAR);
 
 	public static final String MINECRAFT_NAMESPACE_PREFIX = NamespacedKey.MINECRAFT + NAMESPACED_KEY_SEPARATOR;
+
+	// Runs of invalid characters, including adjacent underscores:
+	private static final Pattern INVALID_KEY_PATTERN = Pattern.compile("_*[^a-z0-9/._-]+_*");
 
 	/**
 	 * Creates a new {@link NamespacedKey}.
@@ -42,7 +46,7 @@ public final class NamespacedKeyUtils {
 	 * dashes in the key are converted to underscores, because this is what Minecraft uses for its
 	 * keys (see {@link #normalizeMinecraftNamespacedKey(String)}). For any other namespace, they
 	 * are kept as is, because they might be valid keys.
-	 *
+	 * 
 	 * @param input
 	 *            the input String
 	 * @return the parsed {@link NamespacedKey}, or <code>null</code> if the input is invalid
@@ -144,6 +148,50 @@ public final class NamespacedKeyUtils {
 		// Minecraft's namespaced keys use underscores:
 		normalized = normalized.replace('-', '_');
 		return normalized;
+	}
+
+	/**
+	 * Converts the given string into a valid key (without namespace).
+	 * <p>
+	 * Converts the given string to lower case and replaces each run of invalid key characters,
+	 * including adjacent underscores, with a single underscore. Such runs at the start or end of
+	 * the string are removed instead. Other underscores are preserved, including at the start or
+	 * end of the string. If no valid characters remain, the returned key is a single underscore.
+	 * <p>
+	 * Examples:
+	 * <ul>
+	 * <li>{@code My Key (v2)} becomes {@code my_key_v2}
+	 * <li>{@code _foo} stays {@code _foo}
+	 * <li>{@code foo_} stays {@code foo_}
+	 * <li>{@code foo__bar} stays {@code foo__bar}
+	 * </ul>
+	 * 
+	 * @param string
+	 *            the string, not <code>null</code>
+	 * @return the key, not empty
+	 */
+	public static String toValidKey(String string) {
+		Validate.notNull(string, "string is null");
+		var key = string.toLowerCase(Locale.ROOT);
+		var validKey = INVALID_KEY_PATTERN.matcher(key).replaceAll(match -> {
+			var atBoundary = match.start() == 0 || match.end() == key.length();
+			return atBoundary ? "" : "_";
+		});
+		return validKey.isEmpty() ? "_" : validKey;
+	}
+
+	/**
+	 * Formats the given namespace and key like a {@link NamespacedKey}, even if they are not valid,
+	 * e.g. contain invalid characters.
+	 * 
+	 * @param namespace
+	 *            the namespace, potentially not valid
+	 * @param key
+	 *            the key, potentially not valid
+	 * @return the formatted namespaced key
+	 */
+	public static String format(String namespace, String key) {
+		return namespace + NAMESPACED_KEY_SEPARATOR_CHAR + key;
 	}
 
 	private NamespacedKeyUtils() {
