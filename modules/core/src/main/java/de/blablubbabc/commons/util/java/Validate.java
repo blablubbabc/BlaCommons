@@ -13,22 +13,12 @@ public final class Validate {
 
 	// ARGUMENTS
 
-	public static void error(String errorMessage) {
-		throw illegalArgumentException(errorMessage);
-	}
-
-	public static void error(Supplier<String> errorMessageSupplier) {
-		throw illegalArgumentException(errorMessageSupplier);
-	}
-
-	private static IllegalArgumentException illegalArgumentException(String errorMessage) {
+	public static IllegalArgumentException error(String errorMessage) {
 		return new IllegalArgumentException(errorMessage);
 	}
 
 	// Note: Throws a NPE if the supplier is null, similar to how Logger throws a NPE.
-	private static IllegalArgumentException illegalArgumentException(
-			Supplier<String> errorMessageSupplier
-	) {
+	public static IllegalArgumentException error(Supplier<String> errorMessageSupplier) {
 		return new IllegalArgumentException(errorMessageSupplier.get());
 	}
 
@@ -43,7 +33,7 @@ public final class Validate {
 			String errorMessage
 	) {
 		if (object == null) {
-			throw illegalArgumentException(errorMessage);
+			throw error(errorMessage);
 		} else {
 			return Unsafe.initialized(object);
 		}
@@ -55,7 +45,7 @@ public final class Validate {
 			Supplier<String> errorMessageSupplier
 	) {
 		if (object == null) {
-			throw illegalArgumentException(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return Unsafe.initialized(object);
 	}
@@ -68,7 +58,7 @@ public final class Validate {
 	@EnsuresNonNull("#1")
 	public static String notEmpty(@Nullable String string, String errorMessage) {
 		if (string == null || string.isEmpty()) {
-			throw illegalArgumentException(errorMessage);
+			throw error(errorMessage);
 		}
 		return string;
 	}
@@ -76,7 +66,7 @@ public final class Validate {
 	@EnsuresNonNull("#1")
 	public static String notEmpty(@Nullable String string, Supplier<String> errorMessageSupplier) {
 		if (string == null || string.isEmpty()) {
-			throw illegalArgumentException(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return string;
 	}
@@ -87,14 +77,14 @@ public final class Validate {
 
 	public static boolean isTrue(boolean expression, String errorMessage) {
 		if (!expression) {
-			throw illegalArgumentException(errorMessage);
+			throw error(errorMessage);
 		}
 		return expression;
 	}
 
 	public static boolean isTrue(boolean expression, Supplier<String> errorMessageSupplier) {
 		if (!expression) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return expression;
 	}
@@ -105,7 +95,7 @@ public final class Validate {
 
 	public static <@Nullable T> T isTrue(T value, Predicate<T> predicate, String errorMessage) {
 		if (!predicate.test(value)) {
-			error(errorMessage);
+			throw error(errorMessage);
 		}
 		return value;
 	}
@@ -116,7 +106,7 @@ public final class Validate {
 			Supplier<String> errorMessageSupplier
 	) {
 		if (!predicate.test(value)) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return value;
 	}
@@ -127,14 +117,14 @@ public final class Validate {
 
 	public static double isFinite(double value, String errorMessage) {
 		if (!Double.isFinite(value)) {
-			error(errorMessage);
+			throw error(errorMessage);
 		}
 		return value;
 	}
 
 	public static double isFinite(double value, Supplier<String> errorMessageSupplier) {
 		if (!Double.isFinite(value)) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return value;
 	}
@@ -145,14 +135,14 @@ public final class Validate {
 
 	public static double notNaN(double value, String errorMessage) {
 		if (Double.isNaN(value)) {
-			error(errorMessage);
+			throw error(errorMessage);
 		}
 		return value;
 	}
 
 	public static double notNaN(double value, Supplier<String> errorMessageSupplier) {
 		if (Double.isNaN(value)) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return value;
 	}
@@ -163,14 +153,14 @@ public final class Validate {
 
 	public static float isFinite(float value, String errorMessage) {
 		if (!Float.isFinite(value)) {
-			error(errorMessage);
+			throw error(errorMessage);
 		}
 		return value;
 	}
 
 	public static float isFinite(float value, Supplier<String> errorMessageSupplier) {
 		if (!Float.isFinite(value)) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return value;
 	}
@@ -181,14 +171,14 @@ public final class Validate {
 
 	public static float notNaN(float value, String errorMessage) {
 		if (Float.isNaN(value)) {
-			error(errorMessage);
+			throw error(errorMessage);
 		}
 		return value;
 	}
 
 	public static float notNaN(float value, Supplier<String> errorMessageSupplier) {
 		if (Float.isNaN(value)) {
-			error(errorMessageSupplier);
+			throw error(errorMessageSupplier);
 		}
 		return value;
 	}
@@ -225,7 +215,7 @@ public final class Validate {
 
 		// Note: Throws a NPE if the supplier is null, similar to how Logger throws a NPE.
 		public static IllegalStateException error(Supplier<String> errorMessageSupplier) {
-			throw new IllegalStateException(errorMessageSupplier.get());
+			return new IllegalStateException(errorMessageSupplier.get());
 		}
 
 		@EnsuresNonNull("#1")

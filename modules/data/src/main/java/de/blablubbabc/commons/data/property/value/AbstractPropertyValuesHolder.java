@@ -38,7 +38,7 @@ public abstract class AbstractPropertyValuesHolder implements PropertyValuesHold
 		String propertyName = propertyValue.getProperty().getName();
 		for (PropertyValue<?> otherPropertyValue : propertyValuesView) {
 			if (propertyName.equalsIgnoreCase(otherPropertyValue.getProperty().getName())) {
-				Validate.error(
+				throw Validate.error(
 						"Another PropertyValue with the same property name has already been added: "
 								+ propertyName
 				);

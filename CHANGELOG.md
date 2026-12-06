@@ -1,7 +1,7 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v1.0.1 (TBA)
+## v2.0.0 (TBA)
 ### Lowest supported MC version: 1.21.5
 
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
@@ -10,12 +10,13 @@ Date format: (YYYY-MM-DD)
   * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath` and `getRelativeDirectoryPath`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
+  * API break: `Validate.error` and `Validate.State.error` consistently return the exception now instead of throwing it. Callers need to throw it themselves: `throw Validate.error(..)`.
 * Bukkit:
   * Add `TransformationUtils`, `ImmutableTransformation`, `VectorUtils`, `DisplayUtils` and `PluginJarUtils`.
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
   * `NamespacedKeyUtils`: Add `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
-  * `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
+  * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 
 ## v1.0.0 (2026-12-02)
 ### Lowest supported MC version: 1.21.5
