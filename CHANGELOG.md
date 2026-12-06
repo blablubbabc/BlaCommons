@@ -15,6 +15,7 @@ Date format: (YYYY-MM-DD)
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
   * `NamespacedKeyUtils`: Add `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
+  * `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 
 ## v1.0.0 (2026-12-02)
 ### Lowest supported MC version: 1.21.5

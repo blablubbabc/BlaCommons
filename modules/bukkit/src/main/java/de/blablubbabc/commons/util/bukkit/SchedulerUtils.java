@@ -1,6 +1,8 @@
 package de.blablubbabc.commons.util.bukkit;
 
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
@@ -25,26 +27,62 @@ public final class SchedulerUtils {
 	 * <p>
 	 * If the thread registering the task is already the server's main thread, the task is run
 	 * immediately. Otherwise, it is scheduled using the {@link BukkitScheduler}. If the plugin is
-	 * not enabled at the time of task registration, the task is omitted.
+	 * not enabled at the time of task registration, the task is rejected with a
+	 * {@link RejectedExecutionException}.
 	 * 
 	 * @param plugin
 	 *            the plugin
 	 * @return the executor
+	 * @see #isRejectedDueToDisabledPlugin(Plugin, Throwable)
 	 */
 	public static Executor createSyncExecutor(Plugin plugin) {
-		return (runnable) -> runOnMainThreadOrOmit(plugin, runnable);
+		return (runnable) -> {
+			if (!runOnMainThreadOrOmit(plugin, runnable)) {
+				throw new RejectedExecutionException("Plugin is not enabled: " + plugin.getName());
+			}
+		};
 	}
 
 	/**
 	 * Creates an {@link Executor} that executes tasks using
 	 * {@link #runAsyncTaskOrOmit(Plugin, Runnable)}.
+	 * <p>
+	 * If the plugin is not enabled at the time of task registration, the task is rejected with a
+	 * {@link RejectedExecutionException}.
 	 * 
 	 * @param plugin
 	 *            the plugin
 	 * @return the executor
+	 * @see #isRejectedDueToDisabledPlugin(Plugin, Throwable)
 	 */
 	public static Executor createAsyncExecutor(Plugin plugin) {
-		return (runnable) -> runAsyncTaskOrOmit(plugin, runnable);
+		return (runnable) -> {
+			if (runAsyncTaskOrOmit(plugin, runnable) == null) {
+				throw new RejectedExecutionException("Plugin is not enabled: " + plugin.getName());
+			}
+		};
+	}
+
+	/**
+	 * Checks if the given throwable indicates that a task was rejected because the given plugin is
+	 * not enabled, e.g. by the executors of {@link #createSyncExecutor(Plugin)} and
+	 * {@link #createAsyncExecutor(Plugin)}.
+	 * <p>
+	 * This can be used to ignore such rejections, e.g. during plugin shutdown. A
+	 * {@link CompletionException} is unwrapped first.
+	 * 
+	 * @param plugin
+	 *            the plugin, not <code>null</code>
+	 * @param throwable
+	 *            the throwable, not <code>null</code>
+	 * @return <code>true</code> if the throwable is a {@link RejectedExecutionException} and the
+	 *         plugin is not enabled
+	 */
+	public static boolean isRejectedDueToDisabledPlugin(Plugin plugin, Throwable throwable) {
+		Validate.notNull(plugin, "plugin is null");
+		Validate.notNull(throwable, "throwable is null");
+		var cause = (throwable instanceof CompletionException) ? throwable.getCause() : throwable;
+		return (cause instanceof RejectedExecutionException) && !plugin.isEnabled();
 	}
 
 	public static int getActiveAsyncTasks(Plugin plugin) {
