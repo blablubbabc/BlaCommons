@@ -1,0 +1,7 @@
+class java/util/concurrent/FutureTask
+exceptionNow
+ ()Ljava/lang/Throwable;
+ ()L1java/lang/Throwable;
+state
+ ()Ljava/util/concurrent/Future$State;
+ ()L1java/util/concurrent/Future$State;

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.Executor;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.logging.Logger;
 
@@ -144,5 +145,44 @@ public class SequentialExecutorTests {
 		executor.execute(() -> order.add(2));
 		manualExecutor.runAll();
 		Assert.assertEquals(List.of(2), order);
+	}
+
+	@Test
+	public void testShutdownCancelsDroppedFutureTasks() {
+		var manualExecutor = new ManualExecutor();
+		var executor = new SequentialExecutor(manualExecutor);
+		var task = new CompletableFutureTask<>(() -> "result");
+		executor.execute(task);
+
+		executor.shutdown();
+		Assert.assertTrue(task.getCompletableFuture().isCancelled());
+	}
+
+	@Test
+	public void testRejectionCancelsDroppedFutureTasks() {
+		var manualExecutor = new ManualExecutor(1);
+		var executor = new SequentialExecutor(manualExecutor);
+		var task = new CompletableFutureTask<>(() -> "result");
+		Assert.assertThrows(RejectedExecutionException.class, () -> executor.execute(task));
+		Assert.assertTrue(task.getCompletableFuture().isCancelled());
+	}
+
+	@Test
+	public void testFailedCancellationDoesNotStopTheCancellationOfLaterTasks() {
+		var manualExecutor = new ManualExecutor();
+		var executor = new SequentialExecutor(manualExecutor);
+		// The failure is logged:
+		Log.setLogger(Logger.getLogger(SequentialExecutorTests.class.getName()));
+		executor.execute(new FutureTask<>(() -> "result") {
+			@Override
+			public boolean cancel(boolean mayInterruptIfRunning) {
+				throw new IllegalStateException("failed");
+			}
+		});
+		var task = new CompletableFutureTask<>(() -> "result");
+		executor.execute(task);
+
+		executor.shutdown();
+		Assert.assertTrue(task.getCompletableFuture().isCancelled());
 	}
 }

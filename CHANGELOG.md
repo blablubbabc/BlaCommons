@@ -6,7 +6,7 @@ Date format: (YYYY-MM-DD)
 
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
 * Core:
-  * Add `SequentialExecutor`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
+  * Add `SequentialExecutor`, `CompletableFutureTask`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
   * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
