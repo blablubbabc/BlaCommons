@@ -68,6 +68,31 @@ public class NamespacedKeyUtilsTests {
 		);
 	}
 
+	@Test
+	public void testOf() {
+		Assert.assertEquals(NamespacedKeyUtils.create("custom", "bla_blubb"),
+				NamespacedKeyUtils.of("custom", "bla_blubb"));
+		Assert.assertNull(NamespacedKeyUtils.of("", "bla"));
+		Assert.assertNull(NamespacedKeyUtils.of("custom", ""));
+		Assert.assertNull(NamespacedKeyUtils.of("custom", "Bla"));
+		Assert.assertNull(NamespacedKeyUtils.of("cus tom", "bla"));
+	}
+
+	@Test
+	public void testFromString() {
+		var expected = NamespacedKeyUtils.create("custom", "bla");
+		Assert.assertEquals(expected, NamespacedKeyUtils.fromString("custom:bla", null));
+		Assert.assertEquals(expected, NamespacedKeyUtils.fromString("custom:bla", "other"));
+		Assert.assertEquals(expected, NamespacedKeyUtils.fromString("bla", "custom"));
+		Assert.assertEquals(expected, NamespacedKeyUtils.fromString(":bla", "custom"));
+		Assert.assertNull(NamespacedKeyUtils.fromString("bla", null));
+		Assert.assertNull(NamespacedKeyUtils.fromString("custom:", null));
+		Assert.assertNull(NamespacedKeyUtils.fromString("custom:bla:blubb", null));
+		// Not normalized:
+		Assert.assertNull(NamespacedKeyUtils.fromString("custom:Bla", null));
+		Assert.assertNull(NamespacedKeyUtils.fromString(" custom:bla", null));
+	}
+
 	private static void assertValidKey(String expected, String string) {
 		var key = NamespacedKeyUtils.toValidKey(string);
 		Assert.assertEquals("Unexpected key for '" + string + "'!", expected, key);

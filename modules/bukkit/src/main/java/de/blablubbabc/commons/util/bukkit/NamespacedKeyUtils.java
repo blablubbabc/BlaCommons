@@ -9,12 +9,15 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import de.blablubbabc.commons.util.java.StringUtils;
 import de.blablubbabc.commons.util.java.Validate;
 
+/**
+ * Utilities related to {@link NamespacedKey}s.
+ */
 public final class NamespacedKeyUtils {
 
-	public static final char NAMESPACED_KEY_SEPARATOR_CHAR = ':';
-	public static final String NAMESPACED_KEY_SEPARATOR = String.valueOf(NAMESPACED_KEY_SEPARATOR_CHAR);
+	public static final char SEPARATOR_CHAR = ':';
+	public static final String SEPARATOR = String.valueOf(SEPARATOR_CHAR);
 
-	public static final String MINECRAFT_NAMESPACE_PREFIX = NamespacedKey.MINECRAFT + NAMESPACED_KEY_SEPARATOR;
+	public static final String MINECRAFT_NAMESPACE_PREFIX = NamespacedKey.MINECRAFT + SEPARATOR;
 
 	// Runs of invalid characters, including adjacent underscores:
 	private static final Pattern INVALID_KEY_PATTERN = Pattern.compile("_*[^a-z0-9/._-]+_*");
@@ -32,6 +35,61 @@ public final class NamespacedKeyUtils {
 	 */
 	public static NamespacedKey create(String namespace, String key) {
 		return new NamespacedKey(namespace, key);
+	}
+
+	/**
+	 * Creates a {@link NamespacedKey}, or returns <code>null</code> if the namespace or key is
+	 * invalid.
+	 * <p>
+	 * Unlike {@link #create(String, String)}, this does not throw an exception for an invalid
+	 * namespace or key.
+	 * 
+	 * @param namespace
+	 *            the namespace, not <code>null</code>
+	 * @param key
+	 *            the key, not <code>null</code>
+	 * @return the namespaced key, or <code>null</code> if the namespace or key is invalid
+	 */
+	public static @Nullable NamespacedKey of(String namespace, String key) {
+		Validate.notNull(namespace, "namespace is null");
+		Validate.notNull(key, "key is null");
+		if (namespace.isEmpty() || key.isEmpty()) {
+			return null;
+		}
+
+		return NamespacedKey.fromString(namespace + SEPARATOR_CHAR + key);
+	}
+
+	/**
+	 * Gets the {@link NamespacedKey} for the given string in the format
+	 * {@code [<namespace>:]<key>}.
+	 * <p>
+	 * Unlike {@link #parse(String)}, which is meant for user input, this does not normalize the
+	 * given string, e.g. it is not trimmed or converted to lower case, and the default namespace is
+	 * specified by the caller.
+	 * 
+	 * @param string
+	 *            the string, not <code>null</code>
+	 * @param defaultNamespace
+	 *            the namespace to use if the string does not specify a namespace, or
+	 *            <code>null</code> to require the string to specify the namespace
+	 * @return the namespaced key, or <code>null</code> if the string is not a valid namespaced key
+	 */
+	public static @Nullable NamespacedKey fromString(
+			String string,
+			@Nullable String defaultNamespace
+	) {
+		Validate.notNull(string, "string is null");
+		var separatorIndex = string.indexOf(SEPARATOR_CHAR);
+		if (separatorIndex <= 0) {
+			if (defaultNamespace == null) {
+				return null;
+			}
+
+			return of(defaultNamespace, string.substring(separatorIndex + 1));
+		}
+
+		return NamespacedKey.fromString(string);
 	}
 
 	/**
@@ -59,7 +117,7 @@ public final class NamespacedKeyUtils {
 		String normalizedInput = normalizeNamespacedKey(input);
 
 		// Split at separator:
-		String[] components = normalizedInput.split(NAMESPACED_KEY_SEPARATOR, 3);
+		String[] components = normalizedInput.split(SEPARATOR, 3);
 		// We expect at most two components (namespace and key):
 		if (components.length > 2) {
 			return null;
@@ -191,7 +249,7 @@ public final class NamespacedKeyUtils {
 	 * @return the formatted namespaced key
 	 */
 	public static String format(String namespace, String key) {
-		return namespace + NAMESPACED_KEY_SEPARATOR_CHAR + key;
+		return namespace + SEPARATOR_CHAR + key;
 	}
 
 	private NamespacedKeyUtils() {

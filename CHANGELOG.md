@@ -14,7 +14,7 @@ Date format: (YYYY-MM-DD)
 * Bukkit:
   * Add `TransformationUtils`, `ImmutableTransformation`, `VectorUtils`, `DisplayUtils` and `PluginJarUtils`.
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
-  * `NamespacedKeyUtils`: Add `toValidKey` and `format`.
+  * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 
