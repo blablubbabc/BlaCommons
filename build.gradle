@@ -259,6 +259,20 @@ subprojects {
 									entry.entryAttributes.put("annotationpath", "/blacommons-external-annotations/src/main/resources")
 								}
 							}
+
+							// For classes annotated both by our external annotations and by no-npe,
+							// the first annotation file found on the build path is used: Move our
+							// external annotations before no-npe, like on the Gradle classpath.
+							def ownAnnotations = classpath.entries.find { entry ->
+								entry.kind == 'lib' && entry.path.replace('\\', '/').endsWith('external-annotations/src/main/resources')
+							}
+							def noNpeIndex = classpath.entries.findIndexOf { entry ->
+								entry.kind == 'lib' && entry.path.contains('no-npe-eea')
+							}
+							if (ownAnnotations != null && noNpeIndex >= 0) {
+								classpath.entries.remove(ownAnnotations)
+								classpath.entries.add(noNpeIndex, ownAnnotations)
+							}
 						}
 					}
 				}
