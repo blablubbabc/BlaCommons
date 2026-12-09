@@ -8,7 +8,7 @@ Date format: (YYYY-MM-DD)
 * Core:
   * Add `SequentialExecutor`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
   * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
-  * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath` and `getRelativeDirectoryPath`.
+  * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
   * API break: `Validate.error` and `Validate.State.error` consistently return the exception now instead of throwing it. Callers need to throw it themselves: `throw Validate.error(..)`.
 * Bukkit:

@@ -24,28 +24,52 @@ public final class HashUtils {
 
 	/**
 	 * Gets the SHA-1 hash of the specified file as a hexadecimal formatted string.
-	 * <p>
-	 * Logs a warning if the file exists but the hash cannot be determined.
 	 * 
 	 * @param file
-	 *            the file to hash
+	 *            the file to hash, not <code>null</code>
+	 * @return the SHA-1 hash of the file content
+	 * @throws IOException
+	 *             if the file cannot be read, e.g. because it does not exist
+	 */
+	public static String getSha1HashHex(Path file) throws IOException {
+		Validate.notNull(file, "file is null");
+		MessageDigest digest;
+		try {
+			digest = MessageDigest.getInstance("SHA-1");
+		} catch (NoSuchAlgorithmException e) {
+			// Every Java platform is expected to support SHA-1:
+			throw new IllegalStateException("SHA-1 is not supported!", e);
+		}
+
+		// Streamed to avoid loading large files into memory:
+		try (var input = new DigestInputStream(Files.newInputStream(file), digest)) {
+			input.transferTo(OutputStream.nullOutputStream());
+		}
+
+		return HexFormat.of().formatHex(digest.digest());
+	}
+
+	/**
+	 * Gets the SHA-1 hash of the specified file as a hexadecimal formatted string, and logs a
+	 * warning via {@link Log} if the file exists but cannot be read.
+	 * <p>
+	 * Unlike {@link #getSha1HashHex(Path)}, this does not throw an exception if the hash cannot be
+	 * determined.
+	 * 
+	 * @param file
+	 *            the file to hash, not <code>null</code>
 	 * @return the SHA-1 hash of the file content, or <code>null</code> if the hash cannot be
 	 *         determined, e.g. if the file does not exist or cannot be read
 	 */
-	public static @Nullable String getSha1HashHex(Path file) {
+	public static @Nullable String tryGetSha1HashHex(Path file) {
+		Validate.notNull(file, "file is null");
+		if (!Files.isRegularFile(file)) {
+			return null; // No warning logged
+		}
+
 		try {
-			if (!Files.isRegularFile(file)) {
-				return null; // No warning logged
-			}
-
-			var digest = MessageDigest.getInstance("SHA-1");
-			// Streamed to avoid loading large files into memory:
-			try (var input = new DigestInputStream(Files.newInputStream(file), digest)) {
-				input.transferTo(OutputStream.nullOutputStream());
-			}
-
-			return HexFormat.of().formatHex(digest.digest());
-		} catch (IOException | NoSuchAlgorithmException e) {
+			return getSha1HashHex(file);
+		} catch (IOException e) {
 			Log.warning("Failed to hash file: " + file, e);
 			return null;
 		}

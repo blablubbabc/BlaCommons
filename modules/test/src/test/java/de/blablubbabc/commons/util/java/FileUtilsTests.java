@@ -1,13 +1,20 @@
 package de.blablubbabc.commons.util.java;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.junit.Assert;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 public class FileUtilsTests {
 
 	private static final Path DIRECTORY = Path.of("base");
+
+	@Rule
+	public final TemporaryFolder temporaryFolder = new TemporaryFolder();
 
 	@Test
 	public void testGetRelativePath() {
@@ -44,5 +51,34 @@ public class FileUtilsTests {
 				"",
 				FileUtils.getRelativeDirectoryPath(Path.of(""), Path.of("file.txt"))
 		);
+	}
+
+	@Test
+	public void testTryDeleteIfExists() throws IOException {
+		var file = temporaryFolder.newFile("file.txt").toPath();
+		Assert.assertTrue(FileUtils.tryDeleteIfExists(file));
+		Assert.assertFalse(Files.exists(file));
+		Assert.assertFalse(FileUtils.tryDeleteIfExists(file));
+	}
+
+	@Test
+	public void testTryDeleteEmptyDirectory() throws IOException {
+		var directory = temporaryFolder.newFolder("directory").toPath();
+		var file = Files.createFile(directory.resolve("file.txt"));
+
+		// Not empty:
+		Assert.assertFalse(FileUtils.tryDeleteEmptyDirectory(directory));
+		Assert.assertTrue(Files.exists(file));
+
+		// Not a directory:
+		Assert.assertFalse(FileUtils.tryDeleteEmptyDirectory(file));
+		Assert.assertTrue(Files.exists(file));
+
+		Files.delete(file);
+		Assert.assertTrue(FileUtils.tryDeleteEmptyDirectory(directory));
+		Assert.assertFalse(Files.exists(directory));
+
+		// Does not exist:
+		Assert.assertFalse(FileUtils.tryDeleteEmptyDirectory(directory));
 	}
 }

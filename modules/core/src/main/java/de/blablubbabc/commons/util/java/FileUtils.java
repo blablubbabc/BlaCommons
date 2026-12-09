@@ -11,6 +11,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.CopyOption;
+import java.nio.file.DirectoryNotEmptyException;
 import java.nio.file.Files;
 import java.nio.file.OpenOption;
 import java.nio.file.Path;
@@ -21,6 +22,7 @@ import java.util.logging.Logger;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.logging.NullLogger;
 
 /**
@@ -179,7 +181,7 @@ public final class FileUtils {
 	}
 
 	/**
-	 * Deletes the specified file.
+	 * Deletes the specified file or directory.
 	 * 
 	 * @param path
 	 *            the file path
@@ -197,7 +199,7 @@ public final class FileUtils {
 	}
 
 	/**
-	 * Deletes the specified file if it exists.
+	 * Deletes the specified file or directory if it exists.
 	 * 
 	 * @param path
 	 *            the file path
@@ -213,6 +215,55 @@ public final class FileUtils {
 		} catch (IOException e) {
 			throw new IOException("Could not delete file '" + path + "': "
 					+ ThrowableUtils.getDescription(e), e);
+		}
+	}
+
+	/**
+	 * Deletes the specified file or directory if it exists, and logs a warning via {@link Log} if
+	 * this fails.
+	 * <p>
+	 * Unlike {@link #deleteIfExists(Path)}, this does not throw an exception if the file cannot be
+	 * deleted.
+	 * 
+	 * @param path
+	 *            the file path, not <code>null</code>
+	 * @return <code>true</code> if the file existed and has been removed, <code>false</code> if it
+	 *         did not exist or could not be deleted
+	 */
+	public static boolean tryDeleteIfExists(Path path) {
+		Validate.notNull(path, "path is null");
+		try {
+			return Files.deleteIfExists(path);
+		} catch (IOException e) {
+			Log.warning("Could not delete file: " + path, e);
+			return false;
+		}
+	}
+
+	/**
+	 * Deletes the specified directory if it exists and is empty, and logs a warning via
+	 * {@link Log} if this fails for any other reason.
+	 * <p>
+	 * Does nothing if the path does not exist, is not a directory, or is a directory that is not
+	 * empty.
+	 * 
+	 * @param directory
+	 *            the directory path, not <code>null</code>
+	 * @return <code>true</code> if the directory has been removed
+	 */
+	public static boolean tryDeleteEmptyDirectory(Path directory) {
+		Validate.notNull(directory, "directory is null");
+		if (!Files.isDirectory(directory)) {
+			return false;
+		}
+
+		try {
+			return Files.deleteIfExists(directory);
+		} catch (DirectoryNotEmptyException e) {
+			return false;
+		} catch (IOException e) {
+			Log.warning("Could not delete directory: " + directory, e);
+			return false;
 		}
 	}
 

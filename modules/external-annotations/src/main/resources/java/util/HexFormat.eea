@@ -1,0 +1,13 @@
+class java/util/HexFormat
+formatHex
+ ([B)Ljava/lang/String;
+ ([B)L1java/lang/String;
+formatHex
+ ([BII)Ljava/lang/String;
+ ([BII)L1java/lang/String;
+of
+ ()Ljava/util/HexFormat;
+ ()L1java/util/HexFormat;
+ofDelimiter
+ (Ljava/lang/String;)Ljava/util/HexFormat;
+ (Ljava/lang/String;)L1java/util/HexFormat;
