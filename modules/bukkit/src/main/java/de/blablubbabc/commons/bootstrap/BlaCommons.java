@@ -15,6 +15,7 @@ import de.blablubbabc.commons.compat.CompatProvider;
 import de.blablubbabc.commons.debug.BukkitDebugOptions;
 import de.blablubbabc.commons.debug.DebugOptions;
 import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
 import de.blablubbabc.commons.util.java.Validate;
 
 /**
@@ -102,6 +103,8 @@ public final class BlaCommons {
 		for (int i = modules.size() - 1; i >= 0; i--) {
 			modules.get(i).onDisable();
 		}
+
+		ConfigUtils.removeIdleErrorDetectionFilters();
 	}
 
 	/**

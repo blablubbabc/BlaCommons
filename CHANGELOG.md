@@ -18,6 +18,7 @@ Date format: (YYYY-MM-DD)
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
   * Fix: `SoundEffect.equals` returned inverted results.
+  * Fix: `ConfigUtils.loadConfigSafely` was not thread-safe, also across plugins that shade this library. Concurrent calls are supported now, and log messages of other threads are no longer suppressed while a config is loaded.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 * Data:
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.

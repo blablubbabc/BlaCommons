@@ -2,7 +2,7 @@ package de.blablubbabc.commons.util.bukkit;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.logging.Handler;
+import java.util.logging.Filter;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
@@ -29,10 +29,18 @@ public final class ConfigUtils {
 			ConfigUtils::newYamlConfig
 	);
 
-	private static final LogDetectionHandler ERROR_DETECTION_HANDLER = new LogDetectionHandler();
-	static {
-		ERROR_DETECTION_HANDLER.setLevel(Level.SEVERE);
-	}
+	// The logger that is used during the deserialization of ConfigurationSerializables:
+	// The JDK only weakly references loggers. This strong reference prevents that the logger, and
+	// thereby our filter, is garbage collected and replaced by a new logger instance.
+	private static final Logger CONFIG_SERIALIZATION_LOGGER = Logger.getLogger(
+			ConfigurationSerialization.class.getName()
+	);
+	// The error detection handler of the current thread while it executes loadConfigSafely:
+	private static final ThreadLocal<@Nullable LogDetectionHandler> ERROR_DETECTION_HANDLER
+			= new ThreadLocal<>();
+	// Guarded by CONFIG_SERIALIZATION_LOGGER, which is also shared with other plugins that shade
+	// this library:
+	private static int activeSafeLoads = 0;
 
 	/**
 	 * Creates a new {@link YamlConfiguration} with some common default setup applied.
@@ -229,45 +237,114 @@ public final class ConfigUtils {
 	// does not throw exceptions in those cases, but instead only logs an error and then
 	// deserializes the value as null.
 	// When an error is detected, we wrap it into an InvalidConfigurationException.
+	// The log records of the calling thread are captured via a temporarily installed logger filter.
+	// The log records of other threads are logged as usual.
 	public static void loadConfigSafely(
 			FileConfiguration config,
 			String contents
 	) throws InvalidConfigurationException {
 		Validate.notNull(config, "config is null");
-		// Get the logger that is used during the deserialization of ConfigurationSerializables:
-		Logger configSerializationLogger = Logger.getLogger(ConfigurationSerialization.class.getName());
-
-		// Capture the current logger state:
-		@NonNull Handler[] handlers = configSerializationLogger.getHandlers();
-		boolean useParent = configSerializationLogger.getUseParentHandlers();
+		LogDetectionHandler errorDetectionHandler = new LogDetectionHandler();
+		errorDetectionHandler.setLevel(Level.SEVERE);
+		// Restored afterwards, in case of nested calls:
+		LogDetectionHandler previousErrorDetectionHandler = ERROR_DETECTION_HANDLER.get();
+		ERROR_DETECTION_HANDLER.set(errorDetectionHandler);
+		installErrorDetectionFilter();
 		try {
-			// Disable logging:
-			for (Handler handler : handlers) {
-				configSerializationLogger.removeHandler(handler);
-			}
-			configSerializationLogger.setUseParentHandlers(false);
-
-			// Register our own error detection handler:
-			configSerializationLogger.addHandler(ERROR_DETECTION_HANDLER);
-
 			// Load the config:
 			config.loadFromString(contents);
 
 			// Check if we detected an error:
-			LogRecord error = ERROR_DETECTION_HANDLER.getLastLogRecord();
+			LogRecord error = errorDetectionHandler.getLastLogRecord();
 			if (error != null) {
 				throw new InvalidConfigurationException(error.getMessage(), error.getThrown());
 			}
 		} finally {
-			// Reset the error detection handler:
-			ERROR_DETECTION_HANDLER.reset();
-
-			// Restore the previous logger state:
-			configSerializationLogger.removeHandler(ERROR_DETECTION_HANDLER);
-			for (Handler handler : handlers) {
-				configSerializationLogger.addHandler(handler);
+			uninstallErrorDetectionFilter();
+			if (previousErrorDetectionHandler != null) {
+				ERROR_DETECTION_HANDLER.set(previousErrorDetectionHandler);
+			} else {
+				ERROR_DETECTION_HANDLER.remove();
 			}
-			configSerializationLogger.setUseParentHandlers(useParent);
+		}
+	}
+
+	private static void installErrorDetectionFilter() {
+		synchronized (CONFIG_SERIALIZATION_LOGGER) {
+			activeSafeLoads++;
+			if (activeSafeLoads > 1) {
+				// Already installed:
+				return;
+			}
+
+			Filter previousFilter = unwrapOwnFilters(CONFIG_SERIALIZATION_LOGGER.getFilter());
+			CONFIG_SERIALIZATION_LOGGER.setFilter(new ErrorDetectionFilter(previousFilter));
+		}
+	}
+
+	private static void uninstallErrorDetectionFilter() {
+		synchronized (CONFIG_SERIALIZATION_LOGGER) {
+			activeSafeLoads--;
+			removeIdleErrorDetectionFilters();
+		}
+	}
+
+	/**
+	 * Removes the logger filters that {@link #loadConfigSafely(FileConfiguration, String)}
+	 * temporarily installs, if they are no longer in use.
+	 * <p>
+	 * This is supposed to be called when the plugin is disabled, so that these filters do not
+	 * outlive the plugin.
+	 */
+	public static void removeIdleErrorDetectionFilters() {
+		synchronized (CONFIG_SERIALIZATION_LOGGER) {
+			if (activeSafeLoads > 0) {
+				// Still in use:
+				return;
+			}
+
+			// If another filter has been set in the meantime (e.g. by another plugin that shades
+			// this library), we cannot remove our filter without also removing the other filter.
+			// Our filter then remains in place, but only delegates to its previous filter. It is
+			// removed once it becomes the logger's filter again during a later install or removal.
+			Filter currentFilter = CONFIG_SERIALIZATION_LOGGER.getFilter();
+			if (currentFilter instanceof ErrorDetectionFilter) {
+				CONFIG_SERIALIZATION_LOGGER.setFilter(unwrapOwnFilters(currentFilter));
+			}
+		}
+	}
+
+	// Only called while any of our filters that are still installed are idle.
+	private static @Nullable Filter unwrapOwnFilters(@Nullable Filter filter) {
+		Filter current = filter;
+		while (current instanceof ErrorDetectionFilter ownFilter) {
+			current = ownFilter.previousFilter;
+		}
+		return current;
+	}
+
+	private static final class ErrorDetectionFilter implements Filter {
+
+		private final @Nullable Filter previousFilter;
+
+		ErrorDetectionFilter(@Nullable Filter previousFilter) {
+			this.previousFilter = previousFilter;
+		}
+
+		@Override
+		public boolean isLoggable(@Nullable LogRecord record) {
+			assert record != null;
+			LogDetectionHandler errorDetectionHandler = ERROR_DETECTION_HANDLER.get();
+			if (errorDetectionHandler == null) {
+				// Not loading a config on this thread:
+				return (previousFilter == null) || previousFilter.isLoggable(record);
+			}
+
+			// Capture errors and suppress all log records of this thread:
+			if (errorDetectionHandler.isLoggable(record)) {
+				errorDetectionHandler.publish(record);
+			}
+			return false;
 		}
 	}
 
