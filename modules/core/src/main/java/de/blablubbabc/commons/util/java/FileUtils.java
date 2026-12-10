@@ -38,7 +38,7 @@ public final class FileUtils {
 	 * A {@link DateTimeFormatter} that formats date and time information (to the second) in a
 	 * format that is compatible with the naming restrictions of typical file systems.
 	 */
-	public static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("uuuu-MM-DD_HH-mm-ss");
+	public static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss");
 
 	/**
 	 * Checks if the specified file is {@link Files#isWritable(Path) writable} and throws an

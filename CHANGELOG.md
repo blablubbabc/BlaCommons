@@ -10,6 +10,7 @@ Date format: (YYYY-MM-DD)
   * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
+  * Fix: `FileUtils.DATE_TIME_FORMATTER` used the day of the year instead of the day of the month.
   * API break: `Validate.error` and `Validate.State.error` consistently return the exception now instead of throwing it. Callers need to throw it themselves: `throw Validate.error(..)`.
 * Bukkit:
   * Add `TransformationUtils`, `ImmutableTransformation`, `VectorUtils`, `DisplayUtils` and `PluginJarUtils`.

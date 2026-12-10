@@ -3,6 +3,7 @@ package de.blablubbabc.commons.util.java;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 
 import org.junit.Assert;
 import org.junit.Rule;
@@ -80,5 +81,11 @@ public class FileUtilsTests {
 
 		// Does not exist:
 		Assert.assertFalse(FileUtils.tryDeleteEmptyDirectory(directory));
+	}
+
+	@Test
+	public void testDateTimeFormatter() {
+		var dateTime = LocalDateTime.of(2026, 12, 9, 13, 5, 7);
+		Assert.assertEquals("2026-12-09_13-05-07", dateTime.format(FileUtils.DATE_TIME_FORMATTER));
 	}
 }
