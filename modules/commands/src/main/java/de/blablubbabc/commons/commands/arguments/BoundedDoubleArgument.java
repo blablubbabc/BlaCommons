@@ -28,7 +28,8 @@ public class BoundedDoubleArgument extends DoubleArgument {
 	) throws ArgumentParseException {
 		Double value = super.parseValue(input, context, argsReader);
 		assert value != null;
-		if (value < min || value > max) {
+		// Also rejects NaN:
+		if (!(value >= min && value <= max)) {
 			throw this.invalidArgumentError(argsReader.current());
 		}
 		return value;
