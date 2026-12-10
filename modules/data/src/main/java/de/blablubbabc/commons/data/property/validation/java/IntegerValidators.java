@@ -51,7 +51,7 @@ public final class IntegerValidators {
 		 */
 		protected String getOutOfBoundsMessage(int value) {
 			return "Value is out of bounds: min=" + minValue + ", max=" + maxValue
-					+ ", value" + value + ".";
+					+ ", value=" + value + ".";
 		}
 	}
 
