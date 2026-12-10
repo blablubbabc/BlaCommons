@@ -373,11 +373,11 @@ public final class SoundEffect {
 		if (this == obj) return true;
 		if (!(obj instanceof SoundEffect)) return false;
 		SoundEffect other = (SoundEffect) obj;
-		if (Objects.equals(sound, other.sound)) return false;
-		if (Objects.equals(soundName, other.soundName)) return false;
-		if (Objects.equals(category, other.category)) return false;
-		if (Objects.equals(pitch, other.pitch)) return false;
-		if (Objects.equals(volume, other.volume)) return false;
+		if (!Objects.equals(sound, other.sound)) return false;
+		if (!Objects.equals(soundName, other.soundName)) return false;
+		if (!Objects.equals(category, other.category)) return false;
+		if (!Objects.equals(pitch, other.pitch)) return false;
+		if (!Objects.equals(volume, other.volume)) return false;
 		return true;
 	}
 }

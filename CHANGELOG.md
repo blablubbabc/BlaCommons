@@ -17,6 +17,7 @@ Date format: (YYYY-MM-DD)
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
+  * Fix: `SoundEffect.equals` returned inverted results.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 
 ## v1.0.0 (2026-12-02)
