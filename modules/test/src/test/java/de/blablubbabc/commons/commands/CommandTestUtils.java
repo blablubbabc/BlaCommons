@@ -4,6 +4,7 @@ import java.lang.reflect.Proxy;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
+import org.eclipse.jdt.annotation.NonNull;
 import org.junit.Assert;
 
 import de.blablubbabc.commons.commands.argument.ArgumentParseException;
@@ -38,6 +39,21 @@ public final class CommandTestUtils {
 					};
 				}
 		));
+	}
+
+	/**
+	 * Gets the tab completion suggestions of the given command for the last of the given
+	 * arguments.
+	 * 
+	 * @param command
+	 *            the command, not <code>null</code>
+	 * @param arguments
+	 *            the arguments, not <code>null</code>
+	 * @return the suggestions, not <code>null</code>
+	 */
+	public static List<? extends String> complete(Command command, @NonNull String... arguments) {
+		var input = new CommandInput(createSender(), command, command.getName(), arguments);
+		return command.handleTabCompletion(input);
 	}
 
 	/**

@@ -22,6 +22,7 @@ Date format: (YYYY-MM-DD)
 * Data:
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.
 * Commands:
+  * Child command suggestions use the original spelling of the command names and aliases now, instead of their lower case variants.
   * Fix: `BoundedDoubleArgument` accepted NaN.
 
 ## v1.0.0 (2026-12-02)

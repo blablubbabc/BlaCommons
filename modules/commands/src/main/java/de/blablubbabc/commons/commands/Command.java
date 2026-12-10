@@ -1260,8 +1260,7 @@ public abstract class Command {
 					}
 
 					// Add this alias to the suggestions:
-					// TODO Maybe use the original alias here, and not the normalized one?
-					suggestions.add(alias);
+					suggestions.add(aliasCommand.getOriginalAlias(alias));
 				}
 			}
 		}
@@ -1328,6 +1327,29 @@ public abstract class Command {
 		}
 
 		return Collections.unmodifiableList(suggestions);
+	}
+
+	/**
+	 * Gets the name or alias of this command that matches the given normalized alias, in its
+	 * original spelling.
+	 * 
+	 * @param normalizedAlias
+	 *            the normalized alias
+	 * @return the original command name or alias, or the given normalized alias if the original is
+	 *         not found
+	 */
+	private String getOriginalAlias(String normalizedAlias) {
+		if (CommandUtils.normalize(this.getName()).equals(normalizedAlias)) {
+			return this.getName();
+		}
+
+		for (String alias : this.getAliases()) {
+			if (CommandUtils.normalize(alias).equals(normalizedAlias)) {
+				return alias;
+			}
+		}
+
+		return normalizedAlias;
 	}
 
 	// Help page related:
