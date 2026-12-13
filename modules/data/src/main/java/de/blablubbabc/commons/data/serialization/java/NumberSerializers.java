@@ -87,6 +87,26 @@ public final class NumberSerializers {
 	};
 
 	/**
+	 * A {@link DataSerializer} for finite {@link Float} values.
+	 * <p>
+	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
+	 * {@link DataSerializer} behaves like {@link #FLOAT}, but NaN and infinite values are
+	 * considered invalid.
+	 */
+	public static final DataSerializer<Float> FINITE_FLOAT = new NumberSerializer<Float>(
+			Float.class
+	) {
+		@Override
+		public @Nullable Float deserializeNumber(Object data) throws InvalidDataException {
+			Float value = FLOAT.deserialize(data);
+			if (!Float.isFinite(value)) {
+				throw new InvalidDataException("Float is not finite: " + value + "!");
+			}
+			return value;
+		}
+	};
+
+	/**
 	 * A {@link DataSerializer} for {@link Double} values.
 	 * <p>
 	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
@@ -96,6 +116,26 @@ public final class NumberSerializers {
 		@Override
 		public @Nullable Double deserializeNumber(Object data) throws InvalidDataException {
 			return ConversionUtils.toDouble(data);
+		}
+	};
+
+	/**
+	 * A {@link DataSerializer} for finite {@link Double} values.
+	 * <p>
+	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
+	 * {@link DataSerializer} behaves like {@link #DOUBLE}, but NaN and infinite values are
+	 * considered invalid.
+	 */
+	public static final DataSerializer<Double> FINITE_DOUBLE = new NumberSerializer<Double>(
+			Double.class
+	) {
+		@Override
+		public @Nullable Double deserializeNumber(Object data) throws InvalidDataException {
+			Double value = DOUBLE.deserialize(data);
+			if (!Double.isFinite(value)) {
+				throw new InvalidDataException("Double is not finite: " + value + "!");
+			}
+			return value;
 		}
 	};
 
