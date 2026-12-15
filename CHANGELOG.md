@@ -21,6 +21,7 @@ Date format: (YYYY-MM-DD)
   * Fix: `ConfigUtils.loadConfigSafely` was not thread-safe, also across plugins that shade this library. Concurrent calls are supported now, and log messages of other threads are no longer suppressed while a config is loaded.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 * Data:
+  * Add `OptionalSerializers.orEmptyString`: Represents empty `Optional`s as empty Strings, e.g. to differentiate between missing data and an explicitly empty value.
   * Add `ListSerializers`.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
