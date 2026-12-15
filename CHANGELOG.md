@@ -22,6 +22,7 @@ Date format: (YYYY-MM-DD)
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 * Data:
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
+  * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.
 * Commands:
   * Child command suggestions use the original spelling of the command names and aliases now, instead of their lower case variants.
