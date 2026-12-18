@@ -22,6 +22,7 @@ Date format: (YYYY-MM-DD)
   * `ColorUtils`: Add `TRANSPARENT`.
   * `Ticks`: Add `toRatePerSecond`. `toSeconds` and `toMinutes` accept fractional ticks now. The results of these conversions are rounded to 6 decimals, so that they can be stored or displayed without any floating point imprecision.
   * Fix: `SoundEffect.equals` returned inverted results.
+  * API break: `SoundEffect` only stores the key of its sound now. A sound effect created from a `Sound` is equal to one created from its key. `getSound` and `getSoundName` are replaced by `getSoundKey` (`null` for `EMPTY`), and the String constructor by a `NamespacedKey` constructor.
   * Fix: `ConfigUtils.loadConfigSafely` was not thread-safe, also across plugins that shade this library. Concurrent calls are supported now, and log messages of other threads are no longer suppressed while a config is loaded.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 * Data:
@@ -30,6 +31,7 @@ Date format: (YYYY-MM-DD)
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
   * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
+  * `SoundEffectSerializers`: Sound keys are loaded as is now, without normalization or a lookup in the sound registry. Invalid sound keys and a missing sound are reported as invalid data.
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.
 * Config:
   * `IntegerValue` and `LongValue`: Fractions and numbers outside the value range are considered invalid now, instead of being silently truncated.

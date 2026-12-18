@@ -38,7 +38,7 @@ public class SoundEffectValue extends ValueType<SoundEffect> {
 		Validate.notNull(input, "input is null");
 		try {
 			// Note: This only supports the parsing from the compact representation currently (sound
-			// name only).
+			// key only).
 			// TODO Print a warning if it does not match a known Sound?
 			return SoundEffectSerializers.DEFAULT.deserialize(input);
 		} catch (InvalidDataException e) {
