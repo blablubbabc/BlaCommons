@@ -18,6 +18,7 @@ This is a multi-module Gradle project (Java). It is a library that is meant to b
 - `repo/`: Checkout target for publishing the Maven repository.
 - `modules/`: Sub-module projects. The Java root package is `de.blablubbabc.commons`.
 - `modules/core`: Basic Java helpers, logging and debug state. Must not depend on Bukkit.
+- `modules/paper`: Paper specific code, compiled against the Paper API. Must not depend on modules other than `core`. Only invoked on Paper servers, e.g. via the `DefaultCompatProvider`.
 - `modules/bukkit`: General Bukkit/Spigot helpers, plain message sending, and the `BlaCommons` bootstrap.
 - `modules/text`: The custom `Text` model and related code.
 - `modules/data`: Data and serialization abstractions.

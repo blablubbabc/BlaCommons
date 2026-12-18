@@ -8,12 +8,13 @@ This project is **not a Bukkit plugin**. Instead, the libraries are meant to be 
 
 ## Modules
 
-All artifacts use the group id `de.blablubbabc` and share the root package `de.blablubbabc.commons`. Modules depend on each other as shown below, and the dependencies are transitive (`api` scope).
+All artifacts use the group id `de.blablubbabc` and share the root package `de.blablubbabc.commons`. Modules depend on each other as shown below, and the dependencies are transitive (`api` scope), except for the `paper` module, which is only used at runtime.
 
 | Module | Artifact id | Depends on | Content |
 | --- | --- | --- | --- |
 | `core` | `blacommons-core` | external-annotations | General Java helpers (`util.java`). Does not depend on Bukkit. |
-| `bukkit` | `blacommons-bukkit` | core | General Bukkit/Spigot helpers (`util.bukkit`) and the `BlaCommons` bootstrap. |
+| `paper` | `blacommons-paper` | core | Paper specific code, compiled against the Paper API. Only used on Paper servers. |
+| `bukkit` | `blacommons-bukkit` | core, paper (runtime only) | General Bukkit/Spigot helpers (`util.bukkit`) and the `BlaCommons` bootstrap. |
 | `text` | `blacommons-text` | core, bukkit | A `Text` model that converts to Spigot components. |
 | `data` | `blacommons-data` | core, bukkit | Data and serialization abstractions. |
 | `config` | `blacommons-config` | core, bukkit, text, data | Annotation based configuration framework. |
@@ -65,7 +66,7 @@ public class MyPlugin extends JavaPlugin {
   @Override
   public void onLoad() {
     // At the start of onLoad:
-    BlaCommons.onLoad(this, new MyCompatProvider(), TextModule.INSTANCE, UIModule.INSTANCE);
+    BlaCommons.onLoad(this, TextModule.INSTANCE, UIModule.INSTANCE);
 
     // Optional, at any time, e.g. after loading the plugin's config:
     Debug.setDebugging(true);
@@ -85,8 +86,8 @@ public class MyPlugin extends JavaPlugin {
 }
 ```
 
-* `MyCompatProvider`: The plugin's own implementation of the `CompatProvider` interface (module `bukkit`), for functionality that might differ between server versions or server implementations.
-* The modules: The `BlaCommonsModule` instances of all used library modules, in dependency order. Every module except `core` and `bukkit` provides one in its `bootstrap` sub-package (e.g. `de.blablubbabc.commons.text.bootstrap.TextModule`).
+* Compat provider (module `bukkit`): The `CompatProvider` provides functionality that differs between server versions or server implementations. By default, `onLoad` uses the `DefaultCompatProvider`, which supports both Spigot and Paper. Plugins can pass their own provider as second argument instead, e.g. a subclass of the `DefaultCompatProvider` that overrides certain aspects.
+* The modules: The `BlaCommonsModule` instances of all used library modules, in dependency order. Every module except `core`, `paper` and `bukkit` provides one in its `bootstrap` sub-package (e.g. `de.blablubbabc.commons.text.bootstrap.TextModule`).
 * `Debug` (module `core`): The library's debug output is disabled by default. Plugins can enable it at any time via `Debug.setDebugging`, and enable individual debug options via `Debug.setDebugOptions` or `Debug.setDebugOption`, e.g. when loading their config or via a command. The modules define their debug options in their `*DebugOptions` classes (e.g. `TextDebugOptions`), and register them in `DebugOptions` when they are loaded.
 * Library messages: The modules define their messages as static fields of their `*Messages` classes (e.g. `CommandMessages`). Plugins can assign these fields, or include them into their own language config via `@ConfigSection(type = CommandMessages.class)` (module `config`).
 * `UISessionManager` (module `ui`): Plugins can optionally set a custom `SessionHandler` via `UISessionManager.getInstance().setSessionHandler` (e.g. in `onLoad`) to hook into the UI sessions, for example to call their own events when a UI is opened.

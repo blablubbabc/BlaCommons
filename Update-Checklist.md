@@ -30,7 +30,8 @@
 	* Check the MerchantRecipe constructions in MerchantUtils.
 
 * New registries or changes to existing registries:
-	* Check if the CompatProvider of the 'sample' module needs to special-case additional registries that are not supported by Bukkit#getRegistry(Class).
+	* Check if the DefaultCompatProvider of the 'bukkit' module needs to special-case additional registries that are not supported by Bukkit#getRegistry(Class) on Spigot.
+	* Check if PaperRegistries of the 'paper' module still finds all registry keys.
 
 * Changes to the Bukkit API:
 	* Check if the external annotations in 'modules/external-annotations' need to be updated for changed method signatures.

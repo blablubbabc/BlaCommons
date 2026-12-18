@@ -12,6 +12,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.compat.Compat;
 import de.blablubbabc.commons.compat.CompatProvider;
+import de.blablubbabc.commons.compat.DefaultCompatProvider;
 import de.blablubbabc.commons.debug.BukkitDebugOptions;
 import de.blablubbabc.commons.debug.DebugOptions;
 import de.blablubbabc.commons.logging.Log;
@@ -40,6 +41,20 @@ public final class BlaCommons {
 	private static @Nullable Plugin plugin = null;
 	private static boolean enabled = false;
 	private static List<? extends BlaCommonsModule> modules = Collections.emptyList();
+
+	/**
+	 * Sets up the library for the given host plugin, using the {@link DefaultCompatProvider}.
+	 * <p>
+	 * See {@link #onLoad(Plugin, CompatProvider, BlaCommonsModule...)} for details.
+	 * 
+	 * @param plugin
+	 *            the host plugin, not <code>null</code>
+	 * @param modules
+	 *            the used library modules, not <code>null</code>
+	 */
+	public static void onLoad(Plugin plugin, @NonNull BlaCommonsModule... modules) {
+		onLoad(plugin, new DefaultCompatProvider(), modules);
+	}
 
 	/**
 	 * Sets up the library for the given host plugin.

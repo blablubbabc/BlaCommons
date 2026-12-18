@@ -1,0 +1,37 @@
+plugins {
+	id 'java-library'
+	id 'org.checkerframework'
+	id 'maven-publish'
+	id 'eclipse'
+}
+
+dependencies {
+	// compileOnly: Omits the dependency from the transitively inherited apiElements and
+	// runtimeElements. The code of this module is only invoked on Paper servers.
+	compileOnly libs.paper.api
+	implementation project(':blacommons-core')
+}
+
+check {
+	// Check the Javadoc, but don't publish it to keep the published package size low:
+	dependsOn javadoc
+}
+
+// Copies the project's jars into the build folder of the root project.
+task copyResults(type: Copy) {
+	from jar
+	into rootProject.buildDir
+}
+
+assemble {
+	dependsOn copyResults
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) { publication ->
+			configureMavenPublication(project, publication)
+			from project.components.java
+		}
+	}
+}

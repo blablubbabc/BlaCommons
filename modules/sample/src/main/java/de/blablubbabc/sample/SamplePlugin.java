@@ -23,7 +23,6 @@ public class SamplePlugin extends JavaPlugin {
 	public void onLoad() {
 		BlaCommons.onLoad(
 				this,
-				new SampleCompatProvider(),
 				TextModule.INSTANCE,
 				DataModule.INSTANCE,
 				ConfigModule.INSTANCE,

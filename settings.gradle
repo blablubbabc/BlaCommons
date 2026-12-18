@@ -3,6 +3,7 @@ rootProject.name = 'blacommons'
 def subprojects = [
 	'external-annotations',
 	'core',
+	'paper',
 	'bukkit',
 	'text',
 	'data',

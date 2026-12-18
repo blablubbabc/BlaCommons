@@ -15,7 +15,8 @@ import de.blablubbabc.commons.util.java.Unsafe;
  * Server version and implementation specific functionality (e.g. Spigot vs Paper), as well as other
  * optional hooks that the host plugin can override to adapt certain aspects.
  * <p>
- * Implemented by the host plugin and passed to {@link BlaCommons#onLoad BlaCommons.onLoad}.
+ * Set by {@link BlaCommons#onLoad BlaCommons.onLoad}: Either the {@link DefaultCompatProvider}, or
+ * a provider of the host plugin, e.g. a subclass of the {@link DefaultCompatProvider}.
  */
 public interface CompatProvider {
 

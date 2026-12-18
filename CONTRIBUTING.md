@@ -14,7 +14,7 @@ Code is split into modules (see the README). Please do not introduce dependencie
 
 Avoid code that relies on CraftBukkit, NMS, or reflection of these packages.
 
-Any code that is specific to Bukkit versions or server variants (Spigot vs Paper) must stay behind the `CompatProvider` abstraction in the `bukkit` module. Keep such code minimal, because this interface must be implemented by every consuming project.
+Any code that is specific to Bukkit versions or server variants (Spigot vs Paper) must stay behind the `CompatProvider` abstraction in the `bukkit` module. Implement it in the `DefaultCompatProvider`, and put code that requires the Paper API into the `paper` module. Keep such code minimal.
 
 ### Coding Style
 

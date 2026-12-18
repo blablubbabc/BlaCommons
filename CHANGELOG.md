@@ -5,6 +5,8 @@ Date format: (YYYY-MM-DD)
 ### Lowest supported MC version: 1.21.5
 
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
+* Add the `paper` module (`blacommons-paper`) for Paper specific code, which the `DefaultCompatProvider` uses on Paper servers.
+  * Add `PaperRegistries`: Gets registries via Paper's registry keys instead of the deprecated lookup by type.
 * Core:
   * Add `SequentialExecutor`, `CompletableFutureTask`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
   * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
@@ -18,6 +20,8 @@ Date format: (YYYY-MM-DD)
   * Add `TransformationUtils`, `ImmutableTransformation`, `VectorUtils`, `DisplayUtils` and `PluginJarUtils`.
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
   * Add `VectorRange`.
+  * Add `DefaultCompatProvider`: A `CompatProvider` that supports both Spigot and Paper. Plugins can use it instead of implementing their own `CompatProvider`, or extend it.
+  * `BlaCommons`: Add an `onLoad` variant without a `CompatProvider` parameter, which uses the `DefaultCompatProvider`.
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
   * `Ticks`: Add `toRatePerSecond`. `toSeconds` and `toMinutes` accept fractional ticks now. The results of these conversions are rounded to 6 decimals, so that they can be stored or displayed without any floating point imprecision.

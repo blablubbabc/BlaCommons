@@ -10,6 +10,9 @@ dependencies {
 	// runtimeElements. Consumers are expected to declare the Bukkit dependency themselves.
 	compileOnly libs.spigot.api // Includes the Bukkit API
 	api project(':blacommons-core')
+	// implementation: Consumers only receive it at runtime, without its Paper API dependency.
+	// Only used on Paper servers.
+	implementation project(':blacommons-paper')
 
 	testImplementation libs.spigot.api
 	testImplementation libs.junit

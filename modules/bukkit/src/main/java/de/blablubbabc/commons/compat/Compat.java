@@ -9,7 +9,8 @@ import de.blablubbabc.commons.util.java.Validate;
  * Provides access to the {@link CompatProvider} that implements the server version and server
  * implementation specific functionality.
  * <p>
- * The host plugin passes its provider to {@link BlaCommons#onLoad BlaCommons.onLoad}.
+ * The provider is set by {@link BlaCommons#onLoad BlaCommons.onLoad}: Either the provider of the
+ * host plugin, or the {@link DefaultCompatProvider}.
  */
 public final class Compat {
 
