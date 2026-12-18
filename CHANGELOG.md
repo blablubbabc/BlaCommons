@@ -17,6 +17,7 @@ Date format: (YYYY-MM-DD)
 * Bukkit:
   * Add `TransformationUtils`, `ImmutableTransformation`, `VectorUtils`, `DisplayUtils` and `PluginJarUtils`.
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
+  * Add `VectorRange`.
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
   * `Ticks`: Add `toRatePerSecond`. `toSeconds` and `toMinutes` accept fractional ticks now. The results of these conversions are rounded to 6 decimals, so that they can be stored or displayed without any floating point imprecision.
@@ -25,7 +26,7 @@ Date format: (YYYY-MM-DD)
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
 * Data:
   * Add `OptionalSerializers.orEmptyString`: Represents empty `Optional`s as empty Strings, e.g. to differentiate between missing data and an explicitly empty value.
-  * Add `ListSerializers`, `DoubleRangeSerializers`, `IntRangeSerializers`, `TicksSerializers`, `Vector3dSerializers` and `DoubleValidators`.
+  * Add `ListSerializers`, `DoubleRangeSerializers`, `IntRangeSerializers`, `TicksSerializers`, `Vector3dSerializers`, `VectorRangeSerializers` and `DoubleValidators`.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
   * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
