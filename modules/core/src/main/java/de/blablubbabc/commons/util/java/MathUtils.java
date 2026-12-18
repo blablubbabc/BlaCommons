@@ -231,6 +231,22 @@ public final class MathUtils {
 	}
 
 	/**
+	 * Rounds the given value to the specified number of decimals.
+	 * 
+	 * @param value
+	 *            the value
+	 * @param decimals
+	 *            the number of decimals, not negative
+	 * @return the rounded value
+	 */
+	public static double roundToDecimals(double value, int decimals) {
+		Validate.isTrue(decimals >= 0, "decimals is negative");
+		double scale = Math.pow(10.0D, decimals);
+		// Adding 0.0 normalizes -0.0 to 0.0:
+		return Math.rint(value * scale) / scale + 0.0D;
+	}
+
+	/**
 	 * Calculates the value in the middle of the specified range, rounded to the nearest integer
 	 * towards zero.
 	 * 

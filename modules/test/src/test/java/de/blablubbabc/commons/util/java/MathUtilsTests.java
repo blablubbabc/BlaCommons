@@ -42,4 +42,19 @@ public class MathUtilsTests {
 		Assert.assertEquals(0, MathUtils.lerpIndex(0, 0.5D));
 		Assert.assertEquals(0, MathUtils.lerpIndex(-1, 0.5D));
 	}
+
+	@Test
+	public void testRoundToDecimals() {
+		Assert.assertEquals(0.15D, MathUtils.roundToDecimals(3 * 0.05D, 6), 0.0D);
+		Assert.assertEquals(-1.235D, MathUtils.roundToDecimals(-1.2346D, 3), 0.0D);
+		Assert.assertEquals(1235.0D, MathUtils.roundToDecimals(1234.6D, 0), 0.0D);
+		Assert.assertEquals(
+				Double.doubleToLongBits(0.0D),
+				Double.doubleToLongBits(MathUtils.roundToDecimals(-0.0000001D, 6))
+		);
+		Assert.assertThrows(
+				IllegalArgumentException.class,
+				() -> MathUtils.roundToDecimals(1.0D, -1)
+		);
+	}
 }

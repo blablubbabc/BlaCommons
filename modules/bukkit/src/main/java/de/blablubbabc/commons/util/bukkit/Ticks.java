@@ -4,6 +4,8 @@ import java.util.concurrent.TimeUnit;
 
 import org.bukkit.util.NumberConversions;
 
+import de.blablubbabc.commons.util.java.MathUtils;
+
 /**
  * Utilities related to Minecraft ticks.
  */
@@ -30,15 +32,20 @@ public final class Ticks {
 	 */
 	public static final long DURATION_NANOS = TimeUnit.SECONDS.toNanos(1L) / PER_SECOND;
 
+	private static final int CONVERSION_DECIMALS = 6;
+
 	/**
 	 * Converts the given duration in ticks into seconds.
+	 * <p>
+	 * The result is rounded to 6 decimals, so that it can be stored or displayed without any
+	 * floating point imprecision.
 	 * 
 	 * @param ticks
 	 *            the duration in ticks
 	 * @return the duration in seconds
 	 */
-	public static double toSeconds(long ticks) {
-		return ticks * DURATION_SECONDS;
+	public static double toSeconds(double ticks) {
+		return round(ticks * DURATION_SECONDS);
 	}
 
 	/**
@@ -54,13 +61,16 @@ public final class Ticks {
 
 	/**
 	 * Converts the given duration in ticks into minutes.
+	 * <p>
+	 * The result is rounded to 6 decimals, so that it can be stored or displayed without any
+	 * floating point imprecision.
 	 * 
 	 * @param ticks
 	 *            the duration in ticks
 	 * @return the duration in minutes
 	 */
-	public static double toMinutes(long ticks) {
-		return ticks * DURATION_MINUTES;
+	public static double toMinutes(double ticks) {
+		return round(ticks * DURATION_MINUTES);
 	}
 
 	/**
@@ -116,6 +126,27 @@ public final class Ticks {
 	 */
 	public static long fromNanos(long nanos) {
 		return NumberConversions.round((double) nanos / DURATION_NANOS);
+	}
+
+	/**
+	 * Converts the given rate per tick, e.g. a speed, into a rate per second.
+	 * <p>
+	 * This has to be applied twice for accelerations. Since the value is rounded in between,
+	 * accelerations are only exact up to 4 decimals.
+	 * <p>
+	 * The result is rounded to 6 decimals, so that it can be stored or displayed without any
+	 * floating point imprecision.
+	 * 
+	 * @param perTick
+	 *            the rate per tick
+	 * @return the rate per second
+	 */
+	public static double toRatePerSecond(double perTick) {
+		return round(perTick * PER_SECOND);
+	}
+
+	private static double round(double value) {
+		return MathUtils.roundToDecimals(value, CONVERSION_DECIMALS);
 	}
 
 	private Ticks() {

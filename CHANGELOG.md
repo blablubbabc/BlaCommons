@@ -9,7 +9,7 @@ Date format: (YYYY-MM-DD)
   * Add `SequentialExecutor`, `CompletableFutureTask`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
   * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * Add `DoubleRange` and `IntRange`.
-  * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
+  * `MathUtils`: Add `clamp`, `lerp`, `lerpIndex` and `roundToDecimals`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
   * Fix: `FileUtils.DATE_TIME_FORMATTER` used the day of the year instead of the day of the month.
@@ -19,6 +19,7 @@ Date format: (YYYY-MM-DD)
   * Add `TextRendering` with font pixel sizes and conversions for text displays and signs.
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
+  * `Ticks`: Add `toRatePerSecond`. `toSeconds` and `toMinutes` accept fractional ticks now. The results of these conversions are rounded to 6 decimals, so that they can be stored or displayed without any floating point imprecision.
   * Fix: `SoundEffect.equals` returned inverted results.
   * Fix: `ConfigUtils.loadConfigSafely` was not thread-safe, also across plugins that shade this library. Concurrent calls are supported now, and log messages of other threads are no longer suppressed while a config is loaded.
   * API break: `SchedulerUtils`: The executors created by `createSyncExecutor` and `createAsyncExecutor` reject tasks with a `RejectedExecutionException` now if the plugin is not enabled, instead of silently omitting them. `isRejectedDueToDisabledPlugin` can be used to detect such rejections, e.g. to ignore them if needed.
