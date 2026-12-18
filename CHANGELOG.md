@@ -7,6 +7,7 @@ Date format: (YYYY-MM-DD)
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
 * Core:
   * Add `SequentialExecutor`, `CompletableFutureTask`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
+  * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * `MathUtils`: Add `clamp`, `lerp` and `lerpIndex`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
@@ -24,8 +25,11 @@ Date format: (YYYY-MM-DD)
   * Add `OptionalSerializers.orEmptyString`: Represents empty `Optional`s as empty Strings, e.g. to differentiate between missing data and an explicitly empty value.
   * Add `ListSerializers`.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
+  * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
   * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.
+* Config:
+  * `IntegerValue` and `LongValue`: Fractions and numbers outside the value range are considered invalid now, instead of being silently truncated.
 * Commands:
   * Child command suggestions use the original spelling of the command names and aliases now, instead of their lower case variants.
   * Fix: `BoundedDoubleArgument` accepted NaN.

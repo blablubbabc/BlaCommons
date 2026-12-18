@@ -62,14 +62,16 @@ public final class NumberSerializers {
 	 * A {@link DataSerializer} for {@link Integer} values.
 	 * <p>
 	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
-	 * {@link DataSerializer} tries to convert the given data to an {@link Integer}.
+	 * {@link DataSerializer} tries to convert the given data to an {@link Integer}. Numbers that
+	 * cannot be exactly represented as an {@link Integer}, such as fractions and numbers outside
+	 * the integer range, are considered invalid.
 	 */
 	public static final DataSerializer<Integer> INTEGER = new NumberSerializer<Integer>(
 			Integer.class
 	) {
 		@Override
 		public @Nullable Integer deserializeNumber(Object data) throws InvalidDataException {
-			return ConversionUtils.toInteger(data);
+			return ConversionUtils.toIntegerExact(data);
 		}
 	};
 

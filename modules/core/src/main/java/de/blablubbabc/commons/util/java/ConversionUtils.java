@@ -255,6 +255,25 @@ public final class ConversionUtils {
 		return null;
 	}
 
+	/**
+	 * Converts the given object to an {@link Integer} like {@link #toInteger(Object)}, but does not
+	 * truncate numbers.
+	 * 
+	 * @param object
+	 *            the object to convert, can be <code>null</code>
+	 * @return the converted value, or <code>null</code> if the object cannot be converted, or if it
+	 *         is a number that is not exactly representable as an {@link Integer}, such as a
+	 *         fraction or a number that is too large
+	 */
+	public static @Nullable Integer toIntegerExact(@Nullable Object object) {
+		@Nullable Integer value = toInteger(object);
+		if (value != null && object instanceof Number number && number.doubleValue() != value) {
+			return null;
+		}
+
+		return value;
+	}
+
 	public static @Nullable Long toLong(@Nullable Object object) {
 		if (object instanceof Long) {
 			return (Long) object;
@@ -264,6 +283,25 @@ public final class ConversionUtils {
 			return parseLong((String) object);
 		}
 		return null;
+	}
+
+	/**
+	 * Converts the given object to a {@link Long} like {@link #toLong(Object)}, but does not
+	 * truncate numbers.
+	 * 
+	 * @param object
+	 *            the object to convert, can be <code>null</code>
+	 * @return the converted value, or <code>null</code> if the object cannot be converted, or if it
+	 *         is a number that is not exactly representable as a {@link Long}, such as a fraction
+	 *         or a number that is too large
+	 */
+	public static @Nullable Long toLongExact(@Nullable Object object) {
+		@Nullable Long value = toLong(object);
+		if (value != null && object instanceof Number number && number.doubleValue() != value) {
+			return null;
+		}
+
+		return value;
 	}
 
 	public static @Nullable Double toDouble(@Nullable Object object) {

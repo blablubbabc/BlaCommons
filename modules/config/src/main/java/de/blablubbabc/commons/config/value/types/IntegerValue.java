@@ -17,7 +17,7 @@ public class IntegerValue extends ValueType<Integer> {
 	@Override
 	public @Nullable Integer load(@Nullable Object configValue) throws ValueLoadException {
 		if (configValue == null) return null;
-		Integer value = ConversionUtils.toInteger(configValue);
+		Integer value = ConversionUtils.toIntegerExact(configValue);
 		if (value == null) {
 			throw new ValueLoadException("Invalid integer value: " + configValue);
 		}

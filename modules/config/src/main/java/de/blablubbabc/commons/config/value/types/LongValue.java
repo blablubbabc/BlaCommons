@@ -17,7 +17,7 @@ public class LongValue extends ValueType<Long> {
 	@Override
 	public @Nullable Long load(@Nullable Object configValue) throws ValueLoadException {
 		if (configValue == null) return null;
-		Long value = ConversionUtils.toLong(configValue);
+		Long value = ConversionUtils.toLongExact(configValue);
 		if (value == null) {
 			throw new ValueLoadException("Invalid long value: " + configValue);
 		}
