@@ -27,6 +27,7 @@ import de.blablubbabc.commons.commands.context.CommandContextView;
 import de.blablubbabc.commons.commands.context.SimpleCommandContext;
 import de.blablubbabc.commons.commands.debug.CommandsDebugOptions;
 import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.ClickEventText;
 import de.blablubbabc.commons.text.Text;
 import de.blablubbabc.commons.text.util.TextHelpers;
 import de.blablubbabc.commons.util.bukkit.PermissionUtils;
@@ -94,6 +95,8 @@ public abstract class Command {
 	private @Nullable Text helpDescFormat = null;
 	private @Nullable Text helpChildUsageFormat = null;
 	private @Nullable Text helpChildDescFormat = null;
+	// Null to use the parent's setting:
+	private @Nullable Boolean helpEntriesClickable = null;
 
 	public Command(String name) {
 		this(name, Collections.emptyList());
@@ -1649,6 +1652,86 @@ public abstract class Command {
 	}
 
 	/**
+	 * Sets whether the usages of the help entries that this command sends via
+	 * {@link #sendHelp(CommandSender)} are clickable.
+	 * <p>
+	 * Clicking the usage of a help entry inserts the corresponding command into the chat.
+	 * 
+	 * @param helpEntriesClickable
+	 *            <code>true</code> to make the help entries clickable, <code>false</code> to not
+	 *            make them clickable, or <code>null</code> to use the setting of the parent command
+	 * @see #isHelpEntriesClickable()
+	 */
+	protected final void setHelpEntriesClickable(
+			@UnknownInitialization Command this,
+			@Nullable Boolean helpEntriesClickable
+	) {
+		this.helpEntriesClickable = helpEntriesClickable;
+	}
+
+	/**
+	 * Checks whether the usages of the help entries that this command sends via
+	 * {@link #sendHelp(CommandSender)} are clickable.
+	 * <p>
+	 * If not set, this uses the setting of the parent command, and is <code>true</code> by default.
+	 * 
+	 * @return <code>true</code> if the help entries are clickable
+	 * @see #setHelpEntriesClickable(Boolean)
+	 */
+	public final boolean isHelpEntriesClickable() {
+		Boolean helpEntriesClickable = this.helpEntriesClickable;
+		if (helpEntriesClickable != null) {
+			return helpEntriesClickable;
+		}
+
+		if (parent != null) {
+			return parent.isHelpEntriesClickable();
+		}
+
+		return true;
+	}
+
+	/**
+	 * Gets the usage of the help entry of the given command.
+	 * <p>
+	 * If the help entries of this command are {@link #isHelpEntriesClickable() clickable}, this
+	 * wraps the given usage format into a click event that inserts the given command into the chat.
+	 * 
+	 * @param command
+	 *            the command of the help entry, not <code>null</code>
+	 * @param usageFormat
+	 *            the usage format, with its placeholder arguments already set, not
+	 *            <code>null</code>
+	 * @return the usage of the help entry, not <code>null</code>
+	 */
+	protected Text getHelpEntryUsage(Command command, Text usageFormat) {
+		Validate.notNull(command, "command is null");
+		Validate.notNull(usageFormat, "usageFormat is null");
+		if (!this.isHelpEntriesClickable()) {
+			return usageFormat;
+		}
+
+		String commandToInsert = command.getCommandFormat();
+		if (!command.getArguments().isEmpty()
+				|| !command.getChildCommands().getCommands().isEmpty()) {
+			// Ready to type the arguments or child command:
+			commandToInsert += ARGUMENTS_SEPARATOR;
+		}
+
+		Text hoverText = CommandMessages.commandHelpClickHover;
+		hoverText.setPlaceholderArguments(command.getCommonMessageArgs());
+
+		// The usage format is inserted via a placeholder, because it is reused across help entries:
+		Text helpEntryUsage = Text
+				.clickEvent(ClickEventText.Action.SUGGEST_COMMAND, commandToInsert)
+				.childHoverEvent(hoverText)
+				.childPlaceholder("usage")
+				.buildRoot();
+		helpEntryUsage.setPlaceholderArguments(MapUtils.createMap("usage", usageFormat));
+		return helpEntryUsage;
+	}
+
+	/**
 	 * Checks if the recipient has the permission to view the help of this command.
 	 * <p>
 	 * This checks if the recipient has the permission to execute this command or any of the child
@@ -1713,7 +1796,7 @@ public abstract class Command {
 
 			Text helpEntryFormat = HELP_ENTRY_FORMAT;
 			helpEntryFormat.setPlaceholderArguments(MapUtils.createMap(
-					"usage", usageFormat,
+					"usage", this.getHelpEntryUsage(this, usageFormat),
 					"description", descriptionFormat
 			));
 
@@ -1765,7 +1848,7 @@ public abstract class Command {
 				Text helpEntryFormat = HELP_ENTRY_FORMAT;
 				assert childUsageFormat != null;
 				helpEntryFormat.setPlaceholderArguments(MapUtils.<String, Object>createMap(
-						"usage", childUsageFormat,
+						"usage", this.getHelpEntryUsage(childCommand, childUsageFormat),
 						"description", childDescriptionFormat
 				));
 

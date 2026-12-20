@@ -21,6 +21,7 @@ public final class CommandMessages extends MessagesBase {
 	public static Text commandArgumentInvalid = Text.parse("&cInvalid argument '&e{argument}&c'.");
 	public static Text commandPlayerArgumentMissing = Text.parse("&cNo player specified for '&e{argumentFormat}&c'.");
 	public static Text commandPlayerArgumentInvalid = Text.parse("&cNo player found for '&e{argument}&c'.");
+	public static Text commandHelpClickHover = Text.parse("&7Click to insert '{command}' into the chat.");
 
 	public static Text ambiguousPlayerName = Text.parse("&cThere are multiple players for the name '&e{name}&c'!");
 	public static Text ambiguousPlayerNameEntry = Text.parse("&c  - '&e{name}&r&c' (&6{uuid}&c)");

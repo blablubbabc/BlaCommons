@@ -41,6 +41,7 @@ Date format: (YYYY-MM-DD)
   * `IntegerValue` and `LongValue`: Fractions and numbers outside the value range are considered invalid now, instead of being silently truncated.
 * Commands:
   * Child command suggestions use the original spelling of the command names and aliases now, instead of their lower case variants.
+  * Clicking the usage of a help entry inserts its command into the chat now. `Command.setHelpEntriesClickable` disables this for a command and its child commands.
   * Fix: `BoundedDoubleArgument` accepted NaN.
 
 ## v1.0.0 (2026-12-02)
