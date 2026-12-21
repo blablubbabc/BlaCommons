@@ -20,6 +20,9 @@ import de.blablubbabc.commons.util.java.Validate;
  * <p>
  * If no value can be parsed, no {@link ArgumentParseException} is thrown, but <code>null</code> is
  * returned instead.
+ * <p>
+ * {@link #getMaxSuggestions()} and {@link #withMaxSuggestions(int)} get and set the limit of the
+ * wrapped argument.
  * 
  * @param <T>
  *            the type of the parsed argument
@@ -105,6 +108,16 @@ public class OptionalArgument<T> extends FallbackArgument<@Nullable T> {
 			ArgumentsReader argsReader
 	) throws ArgumentParseException {
 		return this.parseOrNull(() -> argument.parseValue(input, context, argsReader), argsReader);
+	}
+
+	@Override
+	public int getMaxSuggestions() {
+		return argument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		argument.withMaxSuggestions(maxSuggestions);
 	}
 
 	@Override

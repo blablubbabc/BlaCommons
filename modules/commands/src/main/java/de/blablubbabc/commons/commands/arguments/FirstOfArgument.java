@@ -71,6 +71,9 @@ public class FirstOfArgument
 		}
 		assert !this.arguments.isEmpty();
 
+		// The wrapped arguments limit their own suggestions:
+		this.setMaxSuggestions(MAX_SUGGESTIONS_LIMIT);
+
 		// Format:
 		if (joinFormats) {
 			String delimiter = FORMAT_DELIMITER;
@@ -253,8 +256,9 @@ public class FirstOfArgument
 	) {
 		List<String> suggestions = new ArrayList<>();
 		ArgumentsReader argsReaderState = argsReader.createSnapshot();
+		int maxSuggestions = this.getMaxSuggestions();
 		for (CommandArgument<?> argument : arguments) {
-			int limit = (MAX_SUGGESTIONS - suggestions.size());
+			int limit = (maxSuggestions - suggestions.size());
 			if (limit <= 0) break;
 
 			// Reset args so that every argument has a chance to provide completions:

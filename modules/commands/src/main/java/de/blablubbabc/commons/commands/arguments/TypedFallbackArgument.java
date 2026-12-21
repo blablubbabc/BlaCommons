@@ -103,6 +103,16 @@ public class TypedFallbackArgument<T> extends FallbackArgument<T> {
 	}
 
 	@Override
+	public int getMaxSuggestions() {
+		return anyFallbackArgument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		anyFallbackArgument.withMaxSuggestions(maxSuggestions);
+	}
+
+	@Override
 	public List<? extends String> complete(
 			CommandInput input,
 			CommandContextView context,

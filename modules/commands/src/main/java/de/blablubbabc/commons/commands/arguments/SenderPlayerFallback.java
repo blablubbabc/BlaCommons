@@ -20,6 +20,9 @@ import de.blablubbabc.commons.util.java.Validate;
  * arguments.
  * <p>
  * If the sender is not a player, a {@link RequiresPlayerArgumentException} is thrown.
+ * <p>
+ * {@link #getMaxSuggestions()} and {@link #withMaxSuggestions(int)} get and set the limit of the
+ * original argument.
  */
 public class SenderPlayerFallback extends TypedFallbackArgument<Player> {
 
@@ -63,5 +66,15 @@ public class SenderPlayerFallback extends TypedFallbackArgument<Player> {
 				Validate.notNull(argument, "argument is null"),
 				new SenderPlayerArgument(argument.getName())
 		);
+	}
+
+	@Override
+	public int getMaxSuggestions() {
+		return this.getOriginalArgument().getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		this.getOriginalArgument().withMaxSuggestions(maxSuggestions);
 	}
 }

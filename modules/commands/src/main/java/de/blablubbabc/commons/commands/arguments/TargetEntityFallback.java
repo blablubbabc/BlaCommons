@@ -12,6 +12,9 @@ import de.blablubbabc.commons.util.java.Validate;
  * <p>
  * If the sender is not a player, the parsing exception of the original argument is thrown (the
  * original argument might get reevaluated is some parsing context has changed).
+ * <p>
+ * {@link #getMaxSuggestions()} and {@link #withMaxSuggestions(int)} get and set the limit of the
+ * original argument.
  */
 public class TargetEntityFallback extends TypedFallbackArgument<Entity> {
 
@@ -27,5 +30,15 @@ public class TargetEntityFallback extends TypedFallbackArgument<Entity> {
 				Validate.notNull(argument, "argument is null"),
 				new TargetEntityArgument(argument.getName(), filter)
 		);
+	}
+
+	@Override
+	public int getMaxSuggestions() {
+		return this.getOriginalArgument().getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		this.getOriginalArgument().withMaxSuggestions(maxSuggestions);
 	}
 }

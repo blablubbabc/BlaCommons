@@ -49,6 +49,9 @@ public class AnyFallbackArgument extends FallbackArgument<@Nullable Object> {
 
 		argument.setParent(this);
 		fallbackArgument.setParent(this);
+
+		// The wrapped arguments limit their own suggestions:
+		this.setMaxSuggestions(MAX_SUGGESTIONS_LIMIT);
 	}
 
 	// May itself by a FallbackArgument.
@@ -217,10 +220,13 @@ public class AnyFallbackArgument extends FallbackArgument<@Nullable Object> {
 				context,
 				argsReader
 		);
-		if (argumentSuggestions.size() >= MAX_SUGGESTIONS) return argumentSuggestions;
+		int maxSuggestions = this.getMaxSuggestions();
+		if (argumentSuggestions.size() >= maxSuggestions) {
+			return this.limitSuggestions(argumentSuggestions);
+		}
 
 		List<String> suggestions = new ArrayList<>(argumentSuggestions);
-		int limit = (MAX_SUGGESTIONS - suggestions.size());
+		int limit = (maxSuggestions - suggestions.size());
 		assert limit > 0;
 
 		// Reset args so that the fallback argument has a chance to provide different completions:

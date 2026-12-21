@@ -101,6 +101,16 @@ public class TypedFirstOfArgument<T> extends FallbackArgument<T> {
 	}
 
 	@Override
+	public int getMaxSuggestions() {
+		return firstOfArgument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		firstOfArgument.withMaxSuggestions(maxSuggestions);
+	}
+
+	@Override
 	public List<? extends String> complete(
 			CommandInput input,
 			CommandContextView context,

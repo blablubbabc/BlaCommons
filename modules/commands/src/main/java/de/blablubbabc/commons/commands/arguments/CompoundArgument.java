@@ -68,6 +68,9 @@ public abstract class CompoundArgument<T> extends CommandArgument<T> {
 		}
 		assert !this.arguments.isEmpty();
 
+		// The wrapped arguments limit their own suggestions:
+		this.setMaxSuggestions(MAX_SUGGESTIONS_LIMIT);
+
 		// Format:
 		// The reduced format can only be used in conjunction with joinFormats:
 		this.useReducedFormat = joinFormats ? useReducedFormat : false;
@@ -207,6 +210,6 @@ public abstract class CompoundArgument<T> extends CommandArgument<T> {
 				}
 			}
 		}
-		return Collections.unmodifiableList(suggestions);
+		return this.limitSuggestions(Collections.unmodifiableList(suggestions));
 	}
 }

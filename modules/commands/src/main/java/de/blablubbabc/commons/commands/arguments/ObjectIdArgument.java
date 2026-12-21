@@ -146,7 +146,7 @@ public abstract class ObjectIdArgument<@NonNull I> extends CommandArgument<@NonN
 		// its suggestions.
 		List<String> suggestions = new ArrayList<>();
 		for (I id : this.getCompletionSuggestions(input, context, idPrefix)) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			if (!filter.test(input, context, id)) continue; // Skip rejected ids
 
 			String idString = this.toString(id);

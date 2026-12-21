@@ -67,7 +67,7 @@ public class FixedValuesArgument extends CommandArgument<Object> {
 		List<String> suggestions = new ArrayList<>();
 		String partialArg = argsReader.next().toLowerCase(Locale.ROOT);
 		for (String valueKey : values.keySet()) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			if (valueKey.toLowerCase(Locale.ROOT).startsWith(partialArg)) {
 				suggestions.add(valueKey);
 			}

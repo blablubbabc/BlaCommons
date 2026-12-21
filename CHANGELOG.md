@@ -41,6 +41,10 @@ Date format: (YYYY-MM-DD)
   * `IntegerValue` and `LongValue`: Fractions and numbers outside the value range are considered invalid now, instead of being silently truncated.
 * Commands:
   * Child command suggestions use the original spelling of the command names and aliases now, instead of their lower case variants.
+  * The limit on the number of completion suggestions of arguments is configurable now via `CommandArgument.withMaxSuggestions`, up to `CommandArgument.MAX_SUGGESTIONS_LIMIT` (200).
+    * API break: Rename `CommandArgument.MAX_SUGGESTIONS` to `DEFAULT_MAX_SUGGESTIONS`.
+    * Arguments that delegate the completion to a single argument, either a wrapped or an internally created one (e.g. `OptionalArgument`, `NamedArgument`, `DefaultValueFallback` and `PlayerArgument`), apply their limit to this argument.
+    * Arguments that combine the suggestions of several given arguments (e.g. `FirstOfArgument`, `AnyFallbackArgument` and `TypedFallbackArgument`) only limit their own suggestions, and use `MAX_SUGGESTIONS_LIMIT` as their default limit: They no longer cut the suggestions of their wrapped arguments at 20.
   * Clicking the usage of a help entry inserts its command into the chat now. `Command.setHelpEntriesClickable` disables this for a command and its child commands.
   * Fix: `BoundedDoubleArgument` accepted NaN.
 

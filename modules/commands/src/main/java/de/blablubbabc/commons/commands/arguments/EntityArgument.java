@@ -83,12 +83,19 @@ public class EntityArgument extends CommandArgument<Entity> {
 	}
 
 	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		super.setMaxSuggestions(maxSuggestions);
+		// Applied to the internal arguments:
+		entityUUIDArgument.withMaxSuggestions(maxSuggestions);
+	}
+
+	@Override
 	public List<? extends String> complete(
 			CommandInput input,
 			CommandContextView context,
 			ArgumentsReader argsReader
 	) {
-		return firstOfArgument.complete(input, context, argsReader);
+		return this.limitSuggestions(firstOfArgument.complete(input, context, argsReader));
 	}
 
 	/**

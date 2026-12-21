@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+import org.checkerframework.checker.initialization.qual.UnknownInitialization;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.commands.Command;
@@ -13,6 +14,7 @@ import de.blablubbabc.commons.commands.CommandInput;
 import de.blablubbabc.commons.commands.CommandMessages;
 import de.blablubbabc.commons.commands.arguments.DefaultValueFallback;
 import de.blablubbabc.commons.commands.arguments.OptionalArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerArgument;
 import de.blablubbabc.commons.commands.arguments.TransformedArgument;
 import de.blablubbabc.commons.commands.context.CommandContext;
 import de.blablubbabc.commons.commands.context.CommandContextView;
@@ -32,9 +34,16 @@ import de.blablubbabc.commons.util.text.MessageArguments;
 public abstract class CommandArgument<T> {
 
 	/**
-	 * The recommended default limit on the number of command suggestions.
+	 * The default limit on the number of completion suggestions of an argument.
 	 */
-	public static final int MAX_SUGGESTIONS = 20;
+	public static final int DEFAULT_MAX_SUGGESTIONS = 20;
+	/**
+	 * The highest supported limit on the number of completion suggestions of an argument.
+	 * <p>
+	 * This guards against an excessive number of completion suggestions that would need to be sent
+	 * to clients.
+	 */
+	public static final int MAX_SUGGESTIONS_LIMIT = 200;
 
 	public static final String REQUIRED_FORMAT_PREFIX = "<";
 	public static final String REQUIRED_FORMAT_SUFFIX = ">";
@@ -47,6 +56,7 @@ public abstract class CommandArgument<T> {
 	// Null if not yet set, empty if it has no parent:
 	@SuppressWarnings("annotations.on.use")
 	private @Nullable Optional<CommandArgument<?>> parent = null;
+	private int maxSuggestions = DEFAULT_MAX_SUGGESTIONS;
 
 	/**
 	 * Create a new {@link CommandArgument}.
@@ -421,6 +431,103 @@ public abstract class CommandArgument<T> {
 			CommandContextView context,
 			ArgumentsReader argsReader
 	) throws ArgumentParseException;
+
+	// COMPLETION
+
+	/**
+	 * Gets the limit on the number of completion suggestions of this argument.
+	 * 
+	 * @return the limit on the number of completion suggestions
+	 * @see #withMaxSuggestions(int)
+	 */
+	public int getMaxSuggestions() {
+		return maxSuggestions;
+	}
+
+	/**
+	 * Sets the limit on the number of completion suggestions of this argument.
+	 * <p>
+	 * Unlike {@link #withMaxSuggestions(int)}, this is also supported by arguments that do not
+	 * allow users to change their limit, e.g. to apply their own default limit.
+	 * <p>
+	 * Arguments that use the limit of a wrapped argument override this method and
+	 * {@link #getMaxSuggestions()} to set and get the limit of the wrapped argument.
+	 * 
+	 * @param maxSuggestions
+	 *            the limit, between <code>0</code> and {@link #MAX_SUGGESTIONS_LIMIT}
+	 */
+	protected void setMaxSuggestions(
+			@UnknownInitialization CommandArgument<T> this,
+			int maxSuggestions
+	) {
+		Validate.isTrue(maxSuggestions >= 0 && maxSuggestions <= MAX_SUGGESTIONS_LIMIT,
+				() -> "maxSuggestions must be between 0 and " + MAX_SUGGESTIONS_LIMIT + ", but is "
+						+ maxSuggestions);
+		this.maxSuggestions = maxSuggestions;
+	}
+
+	/**
+	 * Sets the limit on the number of completion suggestions of this argument.
+	 * <p>
+	 * By default, arguments limit their suggestions to {@link #DEFAULT_MAX_SUGGESTIONS}, but some
+	 * arguments use a different default limit. Arguments that only delegate the completion to a
+	 * single argument, either a wrapped or an internally created one (e.g.
+	 * {@link OptionalArgument}), use the limit of this argument, and set the given limit on this
+	 * argument. Arguments that combine the suggestions of several given arguments only limit their
+	 * own suggestions, and use {@link #MAX_SUGGESTIONS_LIMIT} as their default limit: The limits of
+	 * the wrapped arguments must be set on these arguments themselves. Arguments that combine the
+	 * suggestions of several internally created arguments (e.g. {@link PlayerArgument}) apply the
+	 * given limit to their own combined suggestions, as well as to the individual internal
+	 * arguments.
+	 * <p>
+	 * Implementation notes:
+	 * <ul>
+	 * <li>Arguments that provide their own suggestions limit them to {@link #getMaxSuggestions()},
+	 * e.g. via {@link #limitSuggestions(List)}.
+	 * <li>Arguments that only delegate the completion to a single wrapped argument, either a given
+	 * or an internal argument, override {@link #getMaxSuggestions()} and
+	 * {@link #setMaxSuggestions(int)} to get and set the limit of the wrapped argument. If the
+	 * wrapped argument is a given argument, they document this.
+	 * <li>Arguments that combine the suggestions of several given arguments use
+	 * {@link #MAX_SUGGESTIONS_LIMIT} as their default limit (via {@link #setMaxSuggestions(int)} in
+	 * their constructor), only limit their own combined suggestions, and do not change the limits
+	 * of the given arguments.
+	 * <li>Arguments that combine the suggestions of several internal arguments limit their own
+	 * combined suggestions, and override {@link #setMaxSuggestions(int)} to also apply the limit to
+	 * these internal arguments.
+	 * <li>Arguments that do not support changing their limit document this behavior and override
+	 * this method to throw an {@link UnsupportedOperationException}. They can still define their
+	 * own default limit via {@link #setMaxSuggestions(int)}.
+	 * </ul>
+	 * 
+	 * @param maxSuggestions
+	 *            the limit, between <code>0</code> and {@link #MAX_SUGGESTIONS_LIMIT}
+	 * @return this
+	 * @throws UnsupportedOperationException
+	 *             if this argument does not support changing its limit
+	 */
+	public CommandArgument<T> withMaxSuggestions(int maxSuggestions) {
+		this.setMaxSuggestions(maxSuggestions);
+		return this;
+	}
+
+	/**
+	 * Limits the given completion suggestions to the {@link #getMaxSuggestions() limit} of this
+	 * argument.
+	 * 
+	 * @param suggestions
+	 *            the suggestions, not <code>null</code>
+	 * @return the limited suggestions, not <code>null</code>
+	 */
+	protected final List<? extends String> limitSuggestions(List<? extends String> suggestions) {
+		Validate.notNull(suggestions, "suggestions is null");
+		int maxSuggestions = this.getMaxSuggestions();
+		if (suggestions.size() > maxSuggestions) {
+			return suggestions.subList(0, maxSuggestions);
+		}
+
+		return suggestions;
+	}
 
 	/**
 	 * This provides completion suggestions for the last (possibly partial or empty) argument, IF

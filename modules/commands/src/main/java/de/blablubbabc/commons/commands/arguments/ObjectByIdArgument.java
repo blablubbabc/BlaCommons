@@ -147,6 +147,16 @@ public abstract class ObjectByIdArgument<@NonNull I, @NonNull O>
 	);
 
 	@Override
+	public int getMaxSuggestions() {
+		return idArgument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		idArgument.withMaxSuggestions(maxSuggestions);
+	}
+
+	@Override
 	public List<? extends String> complete(
 			CommandInput input,
 			CommandContextView context,

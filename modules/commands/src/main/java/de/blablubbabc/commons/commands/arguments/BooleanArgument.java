@@ -50,7 +50,7 @@ public class BooleanArgument extends CommandArgument<Boolean> {
 		List<String> suggestions = new ArrayList<>();
 		String partialArg = argsReader.next().toLowerCase(Locale.ROOT);
 		for (String value : ConversionUtils.BOOLEAN_VALUES.keySet()) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			// The keys are already lowercase:
 			if (value.startsWith(partialArg)) {
 				suggestions.add(value);

@@ -37,6 +37,9 @@ import de.blablubbabc.commons.util.java.Validate;
  * value. Instead of using using fallbacks, the inner command argument can be a
  * {@link FirstOfArgument} that immediately either resolves to one of the nested command arguments
  * or aborts with an argument parsing error.
+ * <p>
+ * {@link #getMaxSuggestions()} and {@link #withMaxSuggestions(int)} get and set the limit of the
+ * wrapped argument.
  * 
  * @param <T>
  *            the type of the parsed argument
@@ -171,6 +174,16 @@ public class NamedArgument<T> extends CommandArgument<T> {
 		return this.parseNamedArgument(input, argsReader, (adjustedInput, adjustedArgsReader) -> {
 			return argument.parseValue(adjustedInput, context, adjustedArgsReader);
 		});
+	}
+
+	@Override
+	public int getMaxSuggestions() {
+		return argument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		argument.withMaxSuggestions(maxSuggestions);
 	}
 
 	@Override

@@ -57,7 +57,7 @@ public class EnumArgument<T extends Enum<T>> extends CommandArgument<@NonNull T>
 		String partialArg = argsReader.next().toUpperCase();
 		@NonNull T[] enumValues = Unsafe.assertNonNull(clazz.getEnumConstants());
 		for (T value : enumValues) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			if (value.name().toUpperCase().startsWith(partialArg)) {
 				suggestions.add(value.name());
 			}

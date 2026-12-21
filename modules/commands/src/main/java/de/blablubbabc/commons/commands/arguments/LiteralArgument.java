@@ -95,7 +95,7 @@ public class LiteralArgument extends CommandArgument<String> {
 		// Hiding the argument name if a different display name is used:
 		boolean skipName = (!this.getName().equals(this.getDisplayName()));
 		for (String literal : literals) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			if (skipName && literal.equals(this.getName())) continue;
 			if (literal.toLowerCase(Locale.ROOT).startsWith(partialArg)) {
 				suggestions.add(literal);

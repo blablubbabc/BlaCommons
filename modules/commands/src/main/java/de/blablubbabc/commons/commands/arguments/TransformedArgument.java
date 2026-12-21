@@ -14,6 +14,9 @@ import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Wraps another {@link CommandArgument} and transforms its result value.
+ * <p>
+ * {@link #getMaxSuggestions()} and {@link #withMaxSuggestions(int)} get and set the limit of the
+ * wrapped argument.
  * 
  * @param <T>
  *            the original value type
@@ -65,6 +68,16 @@ public class TransformedArgument<T, R> extends FallbackArgument<R> {
 			throw new FallbackArgumentException(this, e);
 		}
 		return transformer.apply(fromValue);
+	}
+
+	@Override
+	public int getMaxSuggestions() {
+		return fromArgument.getMaxSuggestions();
+	}
+
+	@Override
+	protected void setMaxSuggestions(int maxSuggestions) {
+		fromArgument.withMaxSuggestions(maxSuggestions);
 	}
 
 	@Override
