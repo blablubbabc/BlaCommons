@@ -58,8 +58,8 @@ public final class OptionalSerializers {
 	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
 	 * {@link DataSerializer} returns an empty {@link Optional} for an empty String, and otherwise
 	 * delegates to the given {@link DataSerializer}. Consequently, values that the given
-	 * {@link DataSerializer} represents as an empty String are always deserialized as an
-	 * empty {@link Optional}.
+	 * {@link DataSerializer} represents as an empty String are always deserialized as an empty
+	 * {@link Optional}.
 	 * 
 	 * @param <T>
 	 *            the value type

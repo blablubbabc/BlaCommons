@@ -9,8 +9,8 @@ Date format: (YYYY-MM-DD)
   * Add `PaperRegistries`: Gets registries via Paper's registry keys instead of the deprecated lookup by type.
 * Core:
   * Add `SequentialExecutor`, `CompletableFutureTask`, `WorkerPool`, `ImageUtils` and `HashUtils` (SHA-1 hash helpers).
-  * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * Add `DoubleRange` and `IntRange`.
+  * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * `MathUtils`: Add `clamp`, `lerp`, `lerpIndex` and `roundToDecimals`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.

@@ -18,8 +18,8 @@ public final class TicksSerializers {
 	/**
 	 * A {@link DataSerializer} for non-negative durations in ticks that are stored in seconds.
 	 * <p>
-	 * During {@link DataSerializer#deserialize(Object) deserialization}, the duration is rounded
-	 * to the nearest tick.
+	 * During {@link DataSerializer#deserialize(Object) deserialization}, the duration is rounded to
+	 * the nearest tick.
 	 */
 	public static final DataSerializer<Integer> SECONDS = new DataSerializer<Integer>() {
 		@Override

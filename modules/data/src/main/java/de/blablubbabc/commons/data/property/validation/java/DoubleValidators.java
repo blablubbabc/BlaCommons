@@ -11,8 +11,7 @@ import de.blablubbabc.commons.util.java.Validate;
 public final class DoubleValidators {
 
 	/**
-	 * A {@link PropertyValidator} that ensures that the validated number is within specific
-	 * bounds.
+	 * A {@link PropertyValidator} that ensures that the validated number is within specific bounds.
 	 */
 	private static class BoundedDoubleValidator implements PropertyValidator<Number> {
 
