@@ -74,6 +74,15 @@ public final class NamespacedKeySerializers {
 			= new DefaultNamespaceSerializer(null);
 
 	/**
+	 * A {@link DataSerializer} for {@link NamespacedKey} values that uses the Minecraft namespace
+	 * if the data does not specify a namespace.
+	 * <p>
+	 * Unlike {@link #DEFAULT}, this does not normalize the data, so only valid keys are accepted.
+	 */
+	public static final DataSerializer<NamespacedKey> STRICT
+			= new DefaultNamespaceSerializer(NamespacedKey.MINECRAFT);
+
+	/**
 	 * Gets a {@link DataSerializer} for {@link NamespacedKey} values that uses the given namespace
 	 * if the data does not specify a namespace.
 	 * 

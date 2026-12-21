@@ -44,7 +44,7 @@ Date format: (YYYY-MM-DD)
   * `DataContainerSerializers`: Add `shortForm`: Allows a single value to stand for a data container that only contains this value under a specific key.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
-  * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
+  * `NamespacedKeySerializers`: Add `STRICT`, `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
   * `SoundEffectSerializers`: Sound keys are loaded as is now, without normalization or a lookup in the sound registry. Invalid sound keys and a missing sound are reported as invalid data.
   * Fix: The error message of `IntegerValidators` lacked a `=` after `value`.
 * Config:
