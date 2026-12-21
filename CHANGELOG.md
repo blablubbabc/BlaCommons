@@ -13,6 +13,7 @@ Date format: (YYYY-MM-DD)
   * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * `MathUtils`: Add `clamp`, `lerp`, `lerpIndex` and `roundToDecimals`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
+  * `TimeUtils`: Add `getDurationSince`. `getDurationString` supports milliseconds as minimum unit now, and a new overload uses them by default.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
   * Fix: `FileUtils.DATE_TIME_FORMATTER` used the day of the year instead of the day of the month.
   * API break: `Validate.error` and `Validate.State.error` consistently return the exception now instead of throwing it. Callers need to throw it themselves: `throw Validate.error(..)`.

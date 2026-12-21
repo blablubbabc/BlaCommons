@@ -37,11 +37,37 @@ public final class TimeUtils {
 	}
 
 	/**
+	 * Gets the {@link Duration} that elapsed since the given {@link System#nanoTime()} value.
+	 * 
+	 * @param startNanos
+	 *            the start time, as returned by {@link System#nanoTime()}
+	 * @return the elapsed duration
+	 */
+	public static Duration getDurationSince(long startNanos) {
+		return Duration.ofNanos(System.nanoTime() - startNanos);
+	}
+
+	/**
+	 * Gets a display string representing the given duration, with milliseconds as the smallest
+	 * displayed unit.
+	 * <p>
+	 * This is a shortcut for {@link #getDurationString(Duration, ChronoUnit)} with the minimum unit
+	 * {@link ChronoUnit#MILLIS}.
+	 * 
+	 * @param duration
+	 *            the duration
+	 * @return the duration display string
+	 */
+	public static String getDurationString(Duration duration) {
+		return getDurationString(duration, ChronoUnit.MILLIS);
+	}
+
+	/**
 	 * Gets a display string representing the given duration, omitting all components that are zero
 	 * or smaller than the given minimum unit.
 	 * <p>
-	 * Example: "2d 3h 4m", or "5s" if the minimum unit is {@link ChronoUnit#SECONDS}. Negative
-	 * durations are prefixed with a '-'.
+	 * Example: "2d 3h 4m", or "5s" if the minimum unit is {@link ChronoUnit#SECONDS}, or "5s 300ms"
+	 * if the minimum unit is {@link ChronoUnit#MILLIS}. Negative durations are prefixed with a '-'.
 	 * <p>
 	 * A duration whose magnitude is smaller than the minimum unit is represented as "&lt;1"
 	 * followed by the minimum unit's suffix (for example "&lt;1m"), or as "0" followed by that
@@ -51,8 +77,8 @@ public final class TimeUtils {
 	 *            the duration
 	 * @param minimumUnit
 	 *            the smallest unit to display: One of {@link ChronoUnit#DAYS},
-	 *            {@link ChronoUnit#HOURS}, {@link ChronoUnit#MINUTES}, or
-	 *            {@link ChronoUnit#SECONDS}
+	 *            {@link ChronoUnit#HOURS}, {@link ChronoUnit#MINUTES}, {@link ChronoUnit#SECONDS},
+	 *            or {@link ChronoUnit#MILLIS}
 	 * @return the duration display string
 	 */
 	public static String getDurationString(Duration duration, ChronoUnit minimumUnit) {
@@ -63,19 +89,11 @@ public final class TimeUtils {
 		var absDuration = duration.abs();
 
 		var durationString = new StringBuilder();
-		appendDurationComponent(durationString, absDuration.toDays(), "d");
-
-		if (minimumUnit.compareTo(ChronoUnit.HOURS) <= 0) {
-			appendDurationComponent(durationString, absDuration.toHoursPart(), "h");
-		}
-
-		if (minimumUnit.compareTo(ChronoUnit.MINUTES) <= 0) {
-			appendDurationComponent(durationString, absDuration.toMinutesPart(), "m");
-		}
-
-		if (minimumUnit.compareTo(ChronoUnit.SECONDS) <= 0) {
-			appendDurationComponent(durationString, absDuration.toSecondsPart(), "s");
-		}
+		appendDurationComponent(durationString, absDuration, ChronoUnit.DAYS, minimumUnit);
+		appendDurationComponent(durationString, absDuration, ChronoUnit.HOURS, minimumUnit);
+		appendDurationComponent(durationString, absDuration, ChronoUnit.MINUTES, minimumUnit);
+		appendDurationComponent(durationString, absDuration, ChronoUnit.SECONDS, minimumUnit);
+		appendDurationComponent(durationString, absDuration, ChronoUnit.MILLIS, minimumUnit);
 
 		if (durationString.length() == 0) {
 			// The duration is smaller than the minimum unit. We omit its sign in this case:
@@ -91,16 +109,41 @@ public final class TimeUtils {
 
 	private static void appendDurationComponent(
 			StringBuilder durationString,
-			long value,
-			String suffix
+			Duration duration,
+			ChronoUnit unit,
+			ChronoUnit minimumUnit
 	) {
-		if (value <= 0L) return;
+		if (unit.compareTo(minimumUnit) < 0) {
+			return;
+		}
+
+		long value = getDurationPart(duration, unit);
+		if (value <= 0L) {
+			return;
+		}
 
 		if (durationString.length() > 0) {
 			durationString.append(' ');
 		}
 
-		durationString.append(value).append(suffix);
+		durationString.append(value).append(getDurationUnitSuffix(unit));
+	}
+
+	private static long getDurationPart(Duration duration, ChronoUnit unit) {
+		switch (unit) {
+		case DAYS:
+			return duration.toDays();
+		case HOURS:
+			return duration.toHoursPart();
+		case MINUTES:
+			return duration.toMinutesPart();
+		case SECONDS:
+			return duration.toSecondsPart();
+		case MILLIS:
+			return duration.toMillisPart();
+		default:
+			throw new IllegalArgumentException("Unsupported duration unit: " + unit);
+		}
 	}
 
 	private static String getDurationUnitSuffix(ChronoUnit unit) {
@@ -113,6 +156,8 @@ public final class TimeUtils {
 			return "m";
 		case SECONDS:
 			return "s";
+		case MILLIS:
+			return "ms";
 		default:
 			throw new IllegalArgumentException("Unsupported duration unit: " + unit);
 		}
