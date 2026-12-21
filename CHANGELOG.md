@@ -34,6 +34,7 @@ Date format: (YYYY-MM-DD)
   * Add `OptionalSerializers.orEmptyString`: Represents empty `Optional`s as empty Strings, e.g. to differentiate between missing data and an explicitly empty value.
   * Add `ListSerializers`, `DoubleRangeSerializers`, `IntRangeSerializers`, `TicksSerializers`, `Vector3dSerializers`, `VectorRangeSerializers` and `DoubleValidators`.
   * Add `ColorSerializers`: Stores colors as hex strings (`#RRGGBB` or `#AARRGGBB`), and also reads ARGB numbers.
+  * Add lower case enum serializer variants to `EnumSerializers` and `MinecraftEnumSerializers`.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
   * `NamespacedKeySerializers`: Add `NAMESPACE_REQUIRED` and `withDefaultNamespace`.

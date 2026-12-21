@@ -84,6 +84,43 @@ public final class MinecraftEnumSerializers {
 	}
 
 	/**
+	 * Gets a {@link DataSerializer} for values of the specified enum that serializes enum values as
+	 * the lower case variant of their names.
+	 * <p>
+	 * The returned serializer behaves like {@link EnumSerializers#strictLowerCase(Class)}.
+	 * 
+	 * @param <E>
+	 *            the enum type
+	 * @param enumType
+	 *            the enum class, not <code>null</code>
+	 * @return the data serializer, not <code>null</code>
+	 */
+	public static <E extends Enum<E>> DataSerializer<@NonNull E> strictLowerCase(
+			Class<@NonNull E> enumType
+	) {
+		return EnumSerializers.strictLowerCase(enumType);
+	}
+
+	/**
+	 * Gets a {@link DataSerializer} for values of the specified enum that serializes enum values as
+	 * the lower case variant of their names.
+	 * <p>
+	 * During {@link DataSerializer#deserialize(Object) deserialization}, this
+	 * {@link DataSerializer} behaves like the {@link #lenient(Class) lenient} data serializer.
+	 * 
+	 * @param <E>
+	 *            the enum type
+	 * @param enumType
+	 *            the enum class, not <code>null</code>
+	 * @return the data serializer, not <code>null</code>
+	 */
+	public static <E extends Enum<E>> DataSerializer<@NonNull E> lenientLowerCase(
+			Class<@NonNull E> enumType
+	) {
+		return EnumSerializers.lowerCase(lenient(enumType));
+	}
+
+	/**
 	 * Default {@link DataSerializer}s for {@link Material} {@link Enum} values.
 	 */
 	public static final class Materials {
@@ -110,6 +147,14 @@ public final class MinecraftEnumSerializers {
 			}
 		};
 
+		/**
+		 * A {@link DataSerializer} for {@link Material} values that behaves like {@link #LENIENT},
+		 * but serializes the material names in lower case.
+		 */
+		public static final DataSerializer<Material> LENIENT_LOWER_CASE = EnumSerializers.lowerCase(
+				LENIENT
+		);
+
 		private Materials() {
 		}
 	}
@@ -123,6 +168,14 @@ public final class MinecraftEnumSerializers {
 		 * {@link EquipmentSlot} values.
 		 */
 		public static final DataSerializer<EquipmentSlot> LENIENT = lenient(EquipmentSlot.class);
+
+		/**
+		 * A {@link DataSerializer} for {@link EquipmentSlot} values that behaves like
+		 * {@link #LENIENT}, but serializes the equipment slot names in lower case.
+		 */
+		public static final DataSerializer<EquipmentSlot> LENIENT_LOWER_CASE = lenientLowerCase(
+				EquipmentSlot.class
+		);
 
 		private EquipmentSlots() {
 		}
