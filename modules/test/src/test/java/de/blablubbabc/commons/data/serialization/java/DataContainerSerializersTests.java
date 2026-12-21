@@ -2,10 +2,14 @@ package de.blablubbabc.commons.data.serialization.java;
 
 import java.util.Map;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Assert;
 import org.junit.Test;
 
 import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.serialization.DataAccessor;
 import de.blablubbabc.commons.data.serialization.DataSerializer;
 import de.blablubbabc.commons.data.serialization.InvalidDataException;
 
@@ -46,5 +50,36 @@ public class DataContainerSerializersTests {
 		DataContainer data = DataContainer.create();
 		data.set("volume", 2);
 		Assert.assertEquals(Map.of("volume", 2), SHORT_FORM.serialize(data));
+	}
+
+	@Test
+	public void testShortFormProperty() throws InvalidDataException {
+		Property<String> property = new BasicProperty<String>()
+				.name("sound-effect")
+				.dataKeyAccessor("sound", StringSerializers.STRICT)
+				.build();
+		DataSerializer<DataContainer> shortForm = DataContainerSerializers.shortForm(property);
+		Assert.assertEquals(Map.of("sound", SOUND), shortForm.deserialize(SOUND).getValues());
+	}
+
+	@Test
+	public void testShortFormPropertyWithoutDataKey() {
+		Property<String> property = new BasicProperty<String>()
+				.name("sound")
+				.dataAccessor(new DataAccessor<String>() {
+					@Override
+					public String load(DataContainer dataContainer) {
+						return SOUND;
+					}
+
+					@Override
+					public void save(DataContainer dataContainer, @Nullable String value) {
+					}
+				})
+				.build();
+		Assert.assertThrows(
+				IllegalArgumentException.class,
+				() -> DataContainerSerializers.shortForm(property)
+		);
 	}
 }

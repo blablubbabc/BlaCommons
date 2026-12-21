@@ -3,6 +3,8 @@ package de.blablubbabc.commons.data.serialization.java;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.DataKeyAccessor;
+import de.blablubbabc.commons.data.property.Property;
 import de.blablubbabc.commons.data.serialization.DataSerializer;
 import de.blablubbabc.commons.data.serialization.InvalidDataException;
 import de.blablubbabc.commons.util.java.Validate;
@@ -111,6 +113,31 @@ public final class DataContainerSerializers {
 				return shortFormValue;
 			}
 		};
+	}
+
+	/**
+	 * Gets a {@link DataSerializer} like {@link #shortForm(String)} for the data key of the given
+	 * property.
+	 * <p>
+	 * Unlike passing the {@link Property#getName() name} of the property, this also works for
+	 * properties whose name differs from their data key.
+	 * 
+	 * @param property
+	 *            the property, not <code>null</code>, stored under a single data key via a
+	 *            {@link DataKeyAccessor}
+	 * @return the data serializer, not <code>null</code>
+	 * @throws IllegalArgumentException
+	 *             if the given property is not stored under a single data key
+	 */
+	public static DataSerializer<DataContainer> shortForm(Property<?> property) {
+		Validate.notNull(property, "property is null");
+		if (!(property.getLoader() instanceof DataKeyAccessor<?> dataKeyAccessor)
+				|| property.getSaver() != dataKeyAccessor) {
+			throw new IllegalArgumentException("Property '" + property.getName()
+					+ "' is not stored under a single data key!");
+		}
+
+		return shortForm(dataKeyAccessor.getDataKey());
 	}
 
 	private DataContainerSerializers() {

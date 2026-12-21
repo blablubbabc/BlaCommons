@@ -41,7 +41,7 @@ Date format: (YYYY-MM-DD)
   * Add `Vector3fSerializers` and `QuaternionfSerializers`.
   * Add `TransformationSerializers` for the transformations of display entities. Components of the identity transformation are omitted, and missing components default to them.
   * Add lower case enum serializer variants to `EnumSerializers` and `MinecraftEnumSerializers`.
-  * `DataContainerSerializers`: Add `shortForm`: Allows a single value to stand for a data container that only contains this value under a specific key.
+  * `DataContainerSerializers`: Add `shortForm`: Allows a single value to stand for a data container that only contains this value under a specific key. The key can also be taken from a property.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
   * `NumberSerializers.INTEGER`: Fractions and numbers outside the integer range are considered invalid now, instead of being silently truncated.
   * `NamespacedKeySerializers`: Add `STRICT`, `NAMESPACE_REQUIRED` and `withDefaultNamespace`.
