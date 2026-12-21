@@ -60,6 +60,59 @@ public final class DataContainerSerializers {
 		}
 	};
 
+	/**
+	 * Gets a {@link DataSerializer} for {@link DataContainer} values that supports a short form:
+	 * Instead of a data container, the data can also be a single value that stands for a data
+	 * container that only contains this value under the specified data key.
+	 * <p>
+	 * For example, with the data key {@code sound}, the data
+	 * {@code "minecraft:block.note_block.pling"} is short for a data container
+	 * {@code {sound: "minecraft:block.note_block.pling"}}, which could otherwise also specify
+	 * further settings, such as {@code volume} and {@code pitch}.
+	 * <p>
+	 * During {@link DataSerializer#deserialize(Object) deserialization}, data that is a data
+	 * container is reconstructed like {@link #DEFAULT}. Any other data is put into a new data
+	 * container under the specified data key. During serialization, a data container that only
+	 * contains a value for the specified data key is serialized as this value, unless the value is
+	 * itself a data container. Values that are data containers can therefore not be represented in
+	 * the short form.
+	 * 
+	 * @param dataKey
+	 *            the data key of the value that the short form represents, not <code>null</code> or
+	 *            empty
+	 * @return the data serializer, not <code>null</code>
+	 */
+	public static DataSerializer<DataContainer> shortForm(String dataKey) {
+		Validate.notEmpty(dataKey, "dataKey is null or empty");
+		return new DataSerializer<DataContainer>() {
+			@Override
+			public @Nullable Object serialize(DataContainer value) {
+				Validate.notNull(value, "value is null");
+				if (value.size() == 1) {
+					@Nullable Object shortFormValue = value.get(dataKey);
+					if (shortFormValue != null && !DataContainer.isDataContainer(shortFormValue)) {
+						return shortFormValue;
+					}
+				}
+
+				return value.serialize();
+			}
+
+			@Override
+			public DataContainer deserialize(Object data) throws InvalidDataException {
+				Validate.notNull(data, "data is null");
+				@Nullable DataContainer value = DataContainer.of(data);
+				if (value != null) {
+					return value;
+				}
+
+				DataContainer shortFormValue = DataContainer.create();
+				shortFormValue.set(dataKey, data);
+				return shortFormValue;
+			}
+		};
+	}
+
 	private DataContainerSerializers() {
 	}
 }
