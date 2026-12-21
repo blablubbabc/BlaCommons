@@ -472,8 +472,8 @@ public final class FileUtils {
 	 * Gets the path string of the given path relative to the given base path, with forward slashes,
 	 * e.g. {@code data/backups/config.yml}.
 	 * <p>
-	 * The path does not need to be located inside the base path: Paths outside the base path
-	 * result in leading {@code ..} segments.
+	 * The path does not need to be located inside the base path: Paths outside the base path result
+	 * in leading {@code ..} segments.
 	 * 
 	 * @param basePath
 	 *            the base path
@@ -481,11 +481,36 @@ public final class FileUtils {
 	 *            the path
 	 * @return the relative path string, or an empty string if both paths are equal
 	 * @throws IllegalArgumentException
-	 *             if the path cannot be relativized against the base path, e.g. if only one of
-	 *             them is absolute
+	 *             if the path cannot be relativized against the base path, e.g. if only one of them
+	 *             is absolute, or if they have different roots, such as different drives on Windows
 	 */
 	public static String getRelativePath(Path basePath, Path path) {
 		return basePath.relativize(path).toString().replace(File.separatorChar, '/');
+	}
+
+	/**
+	 * Gets the path string of the given path relative to the current working directory (on a server
+	 * usually the server folder), with forward slashes, e.g. {@code plugins/MyPlugin/config.yml}.
+	 * <p>
+	 * Unlike {@link #getRelativePath(Path, Path)}, paths outside the working directory are
+	 * represented as absolute paths, instead of with leading {@code ..} segments. This includes
+	 * paths with a different root, e.g. on a different drive on Windows, for which
+	 * {@link #getRelativePath(Path, Path)} fails.
+	 * 
+	 * @param path
+	 *            the path, not <code>null</code>
+	 * @return the relative path string, the absolute path string if the path is located outside the
+	 *         working directory, or an empty string if the path is the working directory itself
+	 */
+	public static String getRelativePath(Path path) {
+		Validate.notNull(path, "path is null");
+		Path workingDirectory = Path.of("").toAbsolutePath().normalize();
+		Path absolutePath = path.toAbsolutePath().normalize();
+		if (!absolutePath.startsWith(workingDirectory)) {
+			return absolutePath.toString().replace(File.separatorChar, '/');
+		}
+
+		return getRelativePath(workingDirectory, absolutePath);
 	}
 
 	/**

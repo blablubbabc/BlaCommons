@@ -13,6 +13,7 @@ Date format: (YYYY-MM-DD)
   * `ConversionUtils`: Add `toIntegerExact` and `toLongExact`, which do not truncate numbers.
   * `MathUtils`: Add `clamp`, `lerp`, `lerpIndex` and `roundToDecimals`.
   * `FileUtils`: Add `getFileNameWithoutExtension`, `getRelativePath`, `getRelativeDirectoryPath`, `tryDeleteIfExists` and `tryDeleteEmptyDirectory`.
+  * `FileUtils`: Add a `getRelativePath` variant that is relative to the working directory (e.g. the server folder).
   * `TimeUtils`: Add `getDurationSince`. `getDurationString` supports milliseconds as minimum unit now, and a new overload uses them by default.
   * Add `PrefixedLog`: Logs messages via `Log` with a `[name]` prefix, e.g. to differentiate the log output of different sub-components of a plugin.
   * Fix: `ClassUtils.loadAllClassesFromJar` skips module descriptors now.
