@@ -1,7 +1,10 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.1.0 (TBA)
+## v2.1.1 (TBA)
+### Lowest supported MC version: 1.21.5
+
+## v2.1.0 (2026-12-21)
 ### Lowest supported MC version: 1.21.5
 
 * Bukkit: Add `ServerUtils.getMinecraftVersion`, which gets the Minecraft version from Paper's `ServerBuildInfo` on Paper, and otherwise derives it from the Bukkit version.
