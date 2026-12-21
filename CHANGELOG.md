@@ -38,6 +38,8 @@ Date format: (YYYY-MM-DD)
   * Add `ListSerializers`, `DoubleRangeSerializers`, `IntRangeSerializers`, `TicksSerializers`, `Vector3dSerializers`, `VectorRangeSerializers` and `DoubleValidators`.
   * Add `ColorSerializers`: Stores colors as hex strings (`#RRGGBB` or `#AARRGGBB`), and also reads ARGB numbers.
   * Add `BrightnessSerializers` for the brightness of display entities.
+  * Add `Vector3fSerializers` and `QuaternionfSerializers`.
+  * Add `TransformationSerializers` for the transformations of display entities. Components of the identity transformation are omitted, and missing components default to them.
   * Add lower case enum serializer variants to `EnumSerializers` and `MinecraftEnumSerializers`.
   * `DataContainerSerializers`: Add `shortForm`: Allows a single value to stand for a data container that only contains this value under a specific key.
   * `NumberSerializers`: Add `FINITE_FLOAT` and `FINITE_DOUBLE`.
