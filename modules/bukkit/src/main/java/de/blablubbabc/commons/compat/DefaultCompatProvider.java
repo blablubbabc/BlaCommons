@@ -21,8 +21,6 @@ import de.blablubbabc.commons.util.java.Validate;
  */
 public class DefaultCompatProvider implements CompatProvider {
 
-	private final boolean paper = ServerUtils.isPaper();
-
 	/**
 	 * Creates a new {@link DefaultCompatProvider}.
 	 */
@@ -32,7 +30,7 @@ public class DefaultCompatProvider implements CompatProvider {
 	@Override
 	public <T extends Keyed> Registry<@NonNull T> getRegistry(Class<T> type) {
 		Validate.notNull(type, "type is null");
-		if (paper) {
+		if (ServerUtils.isPaper()) {
 			// Paper deprecated the lookup of registries by their type:
 			return PaperRegistries.getRegistry(type);
 		}

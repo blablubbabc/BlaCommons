@@ -2,17 +2,33 @@ package de.blablubbabc.commons.util.bukkit;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.regex.Pattern;
 
 import org.bukkit.Bukkit;
 import org.bukkit.UnsafeValues;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.paper.PaperServerUtils;
 import de.blablubbabc.commons.util.java.Unsafe;
 
 public final class ServerUtils {
 
+	// Initialized on first access, usually after the library has been loaded and Log is available.
+	// Failures to determine these versions only affect their getters.
+	private static final class VersionHolder {
+
+		// Has to be initialized before the mappings version, which uses it on Paper:
+		private static final String MINECRAFT_VERSION = findMinecraftVersion();
+		private static final String MAPPINGS_VERSION = findMappingsVersion();
+	}
+
+	// Both Spigot (e.g. "26.4-R0.1-SNAPSHOT") and Paper (e.g. "26.4.build.53-alpha", previously
+	// "1.21.5-R0.1-SNAPSHOT") start their Bukkit version with the Minecraft version.
+	private static final Pattern MINECRAFT_VERSION_PATTERN = Pattern.compile("^(\\d+(?:\\.\\d+)*)");
+
 	private static final boolean IS_SPIGOT_AVAILABLE;
 	private static final boolean IS_PAPER;
-	private static final String MAPPINGS_VERSION;
 
 	static {
 		boolean isSpigotAvailable;
@@ -32,24 +48,57 @@ public final class ServerUtils {
 			isPaper = false;
 		}
 		IS_PAPER = isPaper;
+	}
 
-		String mappingsVersion;
+	private static String findMinecraftVersion() {
+		if (isPaper()) {
+			return PaperServerUtils.getMinecraftVersion();
+		}
+
+		var bukkitVersion = Bukkit.getBukkitVersion();
+		var minecraftVersion = parseMinecraftVersion(bukkitVersion);
+		// Falling back to the Bukkit version if we fail to parse the Minecraft version, which is
+		// handled like any other "unknown" MC version where the version is checked:
+		if (minecraftVersion == null) {
+			Log.warning("Failed to parse Minecraft version! Bukkit version: " + bukkitVersion);
+			return bukkitVersion;
+		}
+
+		return minecraftVersion;
+	}
+
+	/**
+	 * Parses the Minecraft version from the given Bukkit version.
+	 * 
+	 * @param bukkitVersion
+	 *            the Bukkit version, not <code>null</code>
+	 * @return the Minecraft version, or <code>null</code> if the Bukkit version does not start with
+	 *         a Minecraft version
+	 */
+	static @Nullable String parseMinecraftVersion(String bukkitVersion) {
+		var mcVersionMatcher = MINECRAFT_VERSION_PATTERN.matcher(bukkitVersion);
+		if (!mcVersionMatcher.find()) {
+			return null;
+		}
+
+		return mcVersionMatcher.group();
+	}
+
+	private static String findMappingsVersion() {
 		try {
-			mappingsVersion = findMappingsVersion();
+			return findUnsafeMappingsVersion();
 		} catch (Exception e) {
 			// Since Paper 1.21.6, the server no longer supports the mappings version. We use the
 			// Minecraft version instead.
-			if (isPaper) {
-				mappingsVersion = findPaperMinecraftVersion();
+			if (isPaper()) {
+				return getMinecraftVersion();
 			} else {
 				throw e;
 			}
 		}
-
-		MAPPINGS_VERSION = mappingsVersion;
 	}
 
-	private static String findMappingsVersion() {
+	private static String findUnsafeMappingsVersion() {
 		UnsafeValues unsafeValues = Bukkit.getUnsafe();
 		Method getMappingsVersionMethod;
 		try {
@@ -64,18 +113,6 @@ public final class ServerUtils {
 			return Unsafe.cast(getMappingsVersionMethod.invoke(unsafeValues));
 		} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
 			throw new RuntimeException("Could not retrieve the server's mappings version!", e);
-		}
-	}
-
-	private static String findPaperMinecraftVersion() {
-		try {
-			var serverBuildInfoClass = Class.forName("io.papermc.paper.ServerBuildInfo");
-			var serverBuildInfo = serverBuildInfoClass.getMethod("buildInfo").invoke(null);
-			var serverVersion = serverBuildInfoClass.getMethod("minecraftVersionId").invoke(serverBuildInfo);
-			assert serverVersion != null;
-			return Unsafe.assertNonNull(serverVersion.toString());
-		} catch (Exception e) {
-			throw new RuntimeException("Could not retrieve the server's Minecraft version!", e);
 		}
 	}
 
@@ -98,6 +135,21 @@ public final class ServerUtils {
 	}
 
 	/**
+	 * Gets the server's Minecraft version, e.g. "26.4" or "1.21.5".
+	 * <p>
+	 * On Paper, this uses Paper's build info. Otherwise, this is derived from the
+	 * {@link Bukkit#getBukkitVersion() Bukkit version}. If the Bukkit version does not start with a
+	 * Minecraft version, this returns the Bukkit version instead.
+	 * <p>
+	 * Only call this after the library has been loaded.
+	 * 
+	 * @return the server's Minecraft version
+	 */
+	public static String getMinecraftVersion() {
+		return VersionHolder.MINECRAFT_VERSION;
+	}
+
+	/**
 	 * Gets the server's mappings version.
 	 * <p>
 	 * On Paper, since 1.21.6, the server no longer supports the mappings version, so this returns
@@ -106,7 +158,7 @@ public final class ServerUtils {
 	 * @return the server's mappings version
 	 */
 	public static String getMappingsVersion() {
-		return MAPPINGS_VERSION;
+		return VersionHolder.MAPPINGS_VERSION;
 	}
 
 	public static String getCraftBukkitPackage() {
