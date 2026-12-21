@@ -3,6 +3,7 @@ package de.blablubbabc.commons.data.serialization.bukkit;
 import java.util.Map;
 
 import org.bukkit.entity.Display.Brightness;
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -30,7 +31,7 @@ public class BrightnessSerializersTests {
 
 	@Test
 	public void testDeserializeInvalid() {
-		Object[] invalidData = {
+		@NonNull Object[] invalidData = {
 				Map.of("block", 15),
 				Map.of("sky", 15),
 				Map.of("block", 16, "sky", 0),

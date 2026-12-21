@@ -1,5 +1,6 @@
 package de.blablubbabc.commons.data.serialization.java;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -19,7 +20,13 @@ public class EnumSerializersTests {
 		Assert.assertEquals("first_value", serializer.serialize(TestEnum.FIRST_VALUE));
 		Assert.assertEquals(TestEnum.SECOND_VALUE, serializer.deserialize("second_value"));
 
-		Object[] invalidData = { "SECOND_VALUE", "Second_Value", "second-value", "third", 1 };
+		@NonNull Object[] invalidData = {
+				"SECOND_VALUE",
+				"Second_Value",
+				"second-value",
+				"third",
+				1
+		};
 		for (Object data : invalidData) {
 			Assert.assertThrows(
 					String.valueOf(data),

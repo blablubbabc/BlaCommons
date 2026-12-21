@@ -3,10 +3,12 @@ package de.blablubbabc.commons.data.serialization.bukkit;
 import org.bukkit.Color;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.Assert;
 import org.junit.Test;
 
 import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class ColorSerializersTests {
 
@@ -51,7 +53,7 @@ public class ColorSerializersTests {
 		// YAML reads hex numbers that exceed the int range as Long:
 		YamlConfiguration config = new YamlConfiguration();
 		config.loadFromString("color: 0xFF000000");
-		Object data = config.get("color");
+		Object data = Unsafe.assertNonNull(config.get("color"));
 		Assert.assertEquals(4278190080L, data);
 		Assert.assertEquals(black, ColorSerializers.DEFAULT.deserialize(data));
 	}
@@ -73,7 +75,7 @@ public class ColorSerializersTests {
 
 	@Test
 	public void testDeserializeInvalid() {
-		Object[] invalidData = {
+		@NonNull Object[] invalidData = {
 				"FF8800",
 				"#FF88",
 				"#FF88000",

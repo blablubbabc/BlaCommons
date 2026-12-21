@@ -3,6 +3,7 @@ package de.blablubbabc.commons.data.serialization.bukkit;
 import java.util.List;
 import java.util.Map;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.junit.Assert;
@@ -62,18 +63,16 @@ public class TransformationSerializersTests {
 				new Vector3f(2.0F, 2.0F, 2.0F),
 				new Quaternionf()
 		);
-		Assert.assertEquals(
-				expected,
-				TransformationSerializers.DEFAULT.deserialize(Map.of("scale", List.of(2, 2, 2)))
-		);
+		Map<String, Object> data = Map.of("scale", List.of(2, 2, 2));
+		Assert.assertEquals(expected, TransformationSerializers.DEFAULT.deserialize(data));
 	}
 
 	@Test
 	public void testDeserializeInvalid() {
-		Object[] invalidData = {
+		@NonNull Object[] invalidData = {
 				List.of(1, 2, 3),
-				Map.of("translation", List.of(1, 2)),
-				Map.of("right-rotation", List.of(0, 0, 0, 0))
+				Map.<String, Object>of("translation", List.of(1, 2)),
+				Map.<String, Object>of("right-rotation", List.of(0, 0, 0, 0))
 		};
 		for (Object data : invalidData) {
 			Assert.assertThrows(

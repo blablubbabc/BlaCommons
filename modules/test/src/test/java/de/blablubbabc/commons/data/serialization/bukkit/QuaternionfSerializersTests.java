@@ -2,6 +2,7 @@ package de.blablubbabc.commons.data.serialization.bukkit;
 
 import java.util.List;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.joml.Quaternionf;
 import org.junit.Assert;
 import org.junit.Test;
@@ -29,7 +30,7 @@ public class QuaternionfSerializersTests {
 
 	@Test
 	public void testInvalidData() {
-		Object[] invalidData = {
+		@NonNull Object[] invalidData = {
 				List.of(0, 0, 1),
 				List.of(0, 0, 0, 0),
 				List.of(0, 0, 0, Double.NaN)

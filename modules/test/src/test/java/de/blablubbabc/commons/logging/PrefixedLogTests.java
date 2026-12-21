@@ -21,7 +21,8 @@ public class PrefixedLogTests {
 		private final List<@Nullable String> messages = new ArrayList<>();
 
 		@Override
-		public void publish(LogRecord record) {
+		public void publish(@Nullable LogRecord record) {
+			assert record != null;
 			messages.add(record.getMessage());
 		}
 
