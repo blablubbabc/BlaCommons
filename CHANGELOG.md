@@ -25,6 +25,7 @@ Date format: (YYYY-MM-DD)
   * `NamespacedKeyUtils`: Add `of`, `fromString`, `toValidKey` and `format`.
   * `ColorUtils`: Add `TRANSPARENT`.
   * `Ticks`: Add `toRatePerSecond`. `toSeconds` and `toMinutes` accept fractional ticks now. The results of these conversions are rounded to 6 decimals, so that they can be stored or displayed without any floating point imprecision.
+  * `EquipmentUtils`: Add support for the frostbite (MC 26.4).
   * Fix: `SoundEffect.equals` returned inverted results.
   * API break: `SoundEffect` only stores the key of its sound now. A sound effect created from a `Sound` is equal to one created from its key. `getSound` and `getSoundName` are replaced by `getSoundKey` (`null` for `EMPTY`), and the String constructor by a `NamespacedKey` constructor.
   * Fix: `ConfigUtils.loadConfigSafely` was not thread-safe, also across plugins that shade this library. Concurrent calls are supported now, and log messages of other threads are no longer suppressed while a config is loaded.

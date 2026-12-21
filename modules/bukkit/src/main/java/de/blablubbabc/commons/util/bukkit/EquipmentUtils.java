@@ -151,6 +151,7 @@ public class EquipmentUtils {
 		case "ZOMBIE_VILLAGER":
 		case "DROWNED":
 		case "HUSK":
+		case "FROSTBITE": // MC 26.4
 		case "GIANT":
 		case "SKELETON":
 		case "WITHER_SKELETON":
