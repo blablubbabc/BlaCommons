@@ -1,7 +1,10 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.0.0 (TBA)
+## v2.0.1 (TBA)
+### Lowest supported MC version: 1.21.5
+
+## v2.0.0 (2026-12-21)
 ### Lowest supported MC version: 1.21.5
 
 * External annotations: Add the external annotations of the Sprites project (e.g. for Netty, JOML and creative).
