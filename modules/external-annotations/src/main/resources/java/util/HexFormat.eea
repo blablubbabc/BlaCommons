@@ -11,3 +11,6 @@ of
 ofDelimiter
  (Ljava/lang/String;)Ljava/util/HexFormat;
  (Ljava/lang/String;)L1java/util/HexFormat;
+withUpperCase
+ ()Ljava/util/HexFormat;
+ ()L1java/util/HexFormat;
