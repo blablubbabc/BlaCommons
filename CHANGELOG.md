@@ -1,7 +1,10 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.1.1 (TBA)
+## v2.1.2 (TBA)
+### Lowest supported MC version: 1.21.5
+
+## v2.1.1 (2026-12-22)
 ### Lowest supported MC version: 1.21.5
 
 * Bukkit: `TextUtils.colorize` also translates hex colors in the format `&#aabbcc`.
