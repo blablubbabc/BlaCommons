@@ -4,6 +4,9 @@ Date format: (YYYY-MM-DD)
 ## v2.1.1 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Bukkit: `TextUtils.colorize` also translates hex colors in the format `&#aabbcc`.
+* Bukkit: Fix `TextUtils.wrap` not preserving hex colors on wrapped lines.
+
 ## v2.1.0 (2026-12-21)
 ### Lowest supported MC version: 1.21.5
 

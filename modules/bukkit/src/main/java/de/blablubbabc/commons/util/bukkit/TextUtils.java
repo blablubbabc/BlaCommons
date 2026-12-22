@@ -250,7 +250,8 @@ public final class TextUtils {
 	}
 
 	/**
-	 * Translates {@code &}-based color codes to Minecraft's {@code §}-based color codes.
+	 * Translates {@code &}-based color codes, including hex colors in the format {@code &#aabbcc},
+	 * to Minecraft's {@code §}-based color codes.
 	 * 
 	 * @param text
 	 *            the text with {@code &}-based color codes, not <code>null</code>
@@ -259,7 +260,8 @@ public final class TextUtils {
 	public static String colorize(String text) {
 		Validate.notNull(text, "text is null");
 		if (text.isEmpty()) return text;
-		return ChatColor.translateAlternateColorCodes(COLOR_CHAR_ALTERNATIVE, text);
+		String bukkitHexText = convertHexColorsToBukkit(text);
+		return ChatColor.translateAlternateColorCodes(COLOR_CHAR_ALTERNATIVE, bukkitHexText);
 	}
 
 	/**
@@ -405,6 +407,17 @@ public final class TextUtils {
 
 				// Formatting code:
 				if (c == ChatColor.COLOR_CHAR) {
+					// Hex color:
+					if (i + 14 <= line.length() && isBukkitHexCode(line.substring(i, i + 14))) {
+						String hexColor = line.substring(i, i + 14);
+						currentLine.append(hexColor);
+						// Reset the active format at colors:
+						activeFormat.setLength(0);
+						activeFormat.append(hexColor);
+						i += 13;
+						continue;
+					}
+
 					currentLine.append(c);
 					activeFormat.append(c);
 

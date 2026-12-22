@@ -2,6 +2,9 @@ package de.blablubbabc.commons.util;
 
 import static org.junit.Assert.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.bukkit.ChatColor;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.Test;
@@ -68,6 +71,20 @@ public class TextTest {
 				"&x&a&a&b&b&c&c", TextUtils.toBukkitHexCode("#aabbcc", TextUtils.COLOR_CHAR_ALTERNATIVE));
 		assertEquals("toBukkitHexCode with § failed",
 				"§x§a§a§b§b§c§c", TextUtils.toBukkitHexCode("#aabbcc", ChatColor.COLOR_CHAR));
+	}
+
+	@Test
+	public void testColorizeHexColors() {
+		assertEquals("§x§7§6§d§a§c§fText §aand §x§a§a§b§b§c§cmore",
+				TextUtils.colorize("&#76DACFText &aand &#aabbccmore"));
+	}
+
+	@Test
+	public void testWrapPreservesHexColors() {
+		List<String> lines = new ArrayList<>();
+		lines.add("§x§7§6§d§a§c§fFirst second");
+		TextUtils.wrap(lines, 7);
+		assertEquals(List.of("§x§7§6§d§a§c§fFirst", "§x§7§6§d§a§c§fsecond"), lines);
 	}
 
 	// Tests the Text parsing and backwards conversion with some sample messages.
