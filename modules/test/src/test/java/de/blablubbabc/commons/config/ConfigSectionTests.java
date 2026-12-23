@@ -1,5 +1,6 @@
 package de.blablubbabc.commons.config;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -35,6 +36,14 @@ public class ConfigSectionTests {
 
 	public static class InstanceSettings {
 		public String value = "default";
+	}
+
+	@ConfigSection(type = StaticSettings.class)
+	private static class OrderedConfig extends Config {
+		public String before = "a";
+		@ConfigSection
+		public final InstanceSettings section = new InstanceSettings();
+		public String after = "b";
 	}
 
 	public static class EmbeddedSettings {
@@ -168,6 +177,18 @@ public class ConfigSectionTests {
 		Assert.assertEquals("x", config.first.value);
 		Assert.assertEquals("y", config.embedded.embeddedValue);
 		Assert.assertEquals("z", config.nested.value);
+	}
+
+	@Test
+	public void testSettingsOrder() {
+		OrderedConfig config = new OrderedConfig();
+		List<String> paths = config.getSettings().stream()
+				.map(setting -> setting.getPath().toDisplayString())
+				.toList();
+		Assert.assertEquals(
+				List.of("before", "section.value", "after", "static-value", "static-number"),
+				paths
+		);
 	}
 
 	@Test

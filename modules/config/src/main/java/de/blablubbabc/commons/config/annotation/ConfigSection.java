@@ -25,6 +25,10 @@ import de.blablubbabc.commons.config.Config;
  * <p>
  * Config sections specified by parent config classes are included as well.
  * <p>
+ * The settings of a config section field are ordered according to the position of the field, like
+ * any other setting. The settings of a config section type are ordered after all other settings of
+ * the annotated class.
+ * <p>
  * Default value types specified by the class that declares a setting, or by its parent classes,
  * take precedence over the default value types specified by the config.
  */

@@ -108,15 +108,39 @@ public abstract class Config {
 			throw new IllegalStateException("Cyclic config section: " + sectionType.getName());
 		}
 
+		// The config class may override its config sections, but nested config sections are
+		// determined by the default rules:
+		var sections = instance == this
+				? this.getConfigSections()
+				: this.getConfigSections(sectionType, instance);
+		// The sections that are not yet included:
+		List<Section> remainingSections = new ArrayList<>(sections);
+
 		// Includes the setting fields of parent classes (allows for composition of config and
 		// config section classes):
 		for (Class<?> settingsClass : walkSettingsClasses(sectionType)) {
 			for (var field : settingsClass.getDeclaredFields()) {
+				if (field.isSynthetic()) {
+					continue;
+				}
+
+				// Config section fields include their settings at the position of the field:
+				if (isConfigSection(field)) {
+					Section section = removeFieldSection(remainingSections, field, instance);
+					if (section != null) {
+						this.setupSectionSettings(
+								settings,
+								section,
+								sectionPath,
+								parentSectionTypes
+						);
+					}
+
+					continue;
+				}
+
 				// Filter fields:
-				if (field.isSynthetic()
-						|| Modifier.isFinal(field.getModifiers())
-						|| isConfigSection(field)
-						|| !this.isSetting(field)) {
+				if (Modifier.isFinal(field.getModifiers()) || !this.isSetting(field)) {
 					continue;
 				}
 
@@ -124,22 +148,47 @@ public abstract class Config {
 			}
 		}
 
-		// The config class may override its config sections, but nested config sections are
-		// determined by the default rules:
-		var sections = instance == this
-				? this.getConfigSections()
-				: this.getConfigSections(sectionType, instance);
-		for (Section section : sections) {
-			this.setupSettings(
-					settings,
-					section.type(),
-					section.instance(),
-					sectionPath.append(section.path()),
-					parentSectionTypes
-			);
+		// Sections without a corresponding field are included after all other settings:
+		for (Section section : remainingSections) {
+			this.setupSectionSettings(settings, section, sectionPath, parentSectionTypes);
 		}
 
 		parentSectionTypes.remove(sectionType);
+	}
+
+	// Removes and returns the first of the given sections whose instance is the value of the given
+	// config section field, or returns null if there is no such section, i.e. if the config
+	// overrides its sections and excludes the field's section.
+	private static @Nullable Section removeFieldSection(
+			List<Section> sections,
+			Field field,
+			@Nullable Object instance
+	) {
+		Object sectionInstance = getConfigSectionFieldValue(field, instance);
+		var iterator = sections.iterator();
+		while (iterator.hasNext()) {
+			Section section = iterator.next();
+			if (section.instance() == sectionInstance) {
+				iterator.remove();
+				return section;
+			}
+		}
+		return null;
+	}
+
+	private void setupSectionSettings(
+			Map<DataPath, FieldSetting<?>> settings,
+			Section section,
+			DataPath parentPath,
+			Set<Class<?>> parentSectionTypes
+	) {
+		this.setupSettings(
+				settings,
+				section.type(),
+				section.instance(),
+				parentPath.append(section.path()),
+				parentSectionTypes
+		);
 	}
 
 	private void setupSetting(
@@ -229,6 +278,10 @@ public abstract class Config {
 	 * on this config class, its parent classes, and their fields.
 	 * <p>
 	 * Config sections nested in the returned sections are always determined by the default rules.
+	 * <p>
+	 * Sections whose instance is the value of a config section field are included at the position
+	 * of that field. All other sections are included after the other settings of the config, in the
+	 * returned order.
 	 * 
 	 * @return the config sections, not <code>null</code>
 	 */
