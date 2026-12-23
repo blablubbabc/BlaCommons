@@ -23,4 +23,13 @@ public class DataContainerTests {
 		Assert.assertNull(dataContainer.getContainer(DataPath.of("a", "b")));
 		Assert.assertSame(dataContainer, dataContainer.getContainer(DataPath.EMPTY));
 	}
+
+	@Test
+	public void testUnmodifiableViewRemove() {
+		DataContainer dataContainer = DataContainer.create();
+		dataContainer.set("a", "x");
+		DataContainer view = dataContainer.asView();
+		Assert.assertThrows(UnsupportedOperationException.class, () -> view.remove("a"));
+		Assert.assertEquals("x", dataContainer.get("a"));
+	}
 }

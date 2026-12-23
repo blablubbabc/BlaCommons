@@ -4,6 +4,7 @@ Date format: (YYYY-MM-DD)
 ## v2.1.2 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Data: Fix `UnmodifiableDataContainer.remove` modifying the underlying data container.
 * Config: The settings of config section fields are ordered according to the position of the field.
 
 ## v2.1.1 (2026-12-22)

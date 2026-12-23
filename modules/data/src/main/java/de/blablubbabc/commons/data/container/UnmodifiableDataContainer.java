@@ -27,6 +27,11 @@ public final class UnmodifiableDataContainer extends DelegateDataContainer {
 	}
 
 	@Override
+	public void remove(String key) {
+		throw unmodifiableException();
+	}
+
+	@Override
 	public void clear() {
 		throw unmodifiableException();
 	}
