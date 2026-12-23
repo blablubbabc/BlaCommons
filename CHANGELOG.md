@@ -1,7 +1,11 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.1.2 (TBA)
+## v2.1.3 (TBA)
+### Lowest supported MC version: 1.21.5
+
+
+## v2.1.2 (2026-12-23)
 ### Lowest supported MC version: 1.21.5
 
 * Data: Fix an `UnsupportedOperationException` when writing to a data container that was created via `createContainer` and then retrieved again via `getContainer`, e.g. when saving a config whose missing section contains multiple settings.
