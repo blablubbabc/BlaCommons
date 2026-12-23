@@ -770,7 +770,8 @@ public interface DataContainer {
 	 * <p>
 	 * If the returned data represents a valid data container, it is not a snapshot of the current
 	 * contents of this data container, but a dynamic view: Further modifications of this data
-	 * container write through to the returned serializable representation.
+	 * container write through to the returned serializable representation, and vice versa if the
+	 * returned data is modifiable.
 	 * <p>
 	 * If this data container is a view around some dynamic data source, this may also return
 	 * <code>null</code> (e.g. if the underlying data source is not present currently), or data that

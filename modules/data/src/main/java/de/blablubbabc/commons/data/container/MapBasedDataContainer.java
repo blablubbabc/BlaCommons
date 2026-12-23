@@ -102,7 +102,7 @@ public class MapBasedDataContainer extends AbstractDataContainer {
 
 	@Override
 	public @Nullable Object serialize() {
-		return this.getValues();
+		return dataMap;
 	}
 
 	@Override

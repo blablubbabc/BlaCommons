@@ -46,6 +46,12 @@ public class ConfigBasedDataContainer extends AbstractDataContainer {
 	}
 
 	@Override
+	public DataContainer createContainer(String key) {
+		Validate.notEmpty(key, "key is empty");
+		return new ConfigBasedDataContainer(config.createSection(key));
+	}
+
+	@Override
 	protected void internalSet(String key, Object value) {
 		config.set(key, value);
 	}

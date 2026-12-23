@@ -4,6 +4,10 @@ Date format: (YYYY-MM-DD)
 ## v2.1.2 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Data: Fix an `UnsupportedOperationException` when writing to a data container that was created via `createContainer` and then retrieved again via `getContainer`, e.g. when saving a config whose missing section contains multiple settings.
+  * `MapBasedDataContainer.serialize` returns the underlying modifiable map instead of an unmodifiable view.
+  * `UnmodifiableDataContainer.serialize` still returns an unmodifiable view of map data.
+  * `ConfigBasedDataContainer.createContainer` creates a config section.
 * Data: Fix `UnmodifiableDataContainer.remove` modifying the underlying data container.
 * Config: The settings of config section fields are ordered according to the position of the field.
 

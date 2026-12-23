@@ -1,5 +1,8 @@
 package de.blablubbabc.commons.data.container;
 
+import java.util.Collections;
+import java.util.Map;
+
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -39,5 +42,14 @@ public final class UnmodifiableDataContainer extends DelegateDataContainer {
 	@Override
 	public DataContainer asView() {
 		return this;
+	}
+
+	@Override
+	public @Nullable Object serialize() {
+		Object data = super.serialize();
+		if (data instanceof Map<?, ?> map) {
+			return Collections.unmodifiableMap(map);
+		}
+		return data;
 	}
 }
