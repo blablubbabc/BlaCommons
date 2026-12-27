@@ -105,6 +105,16 @@ public final class TextUtils {
 		);
 	}
 
+	public static String getLocationString(SoftLocation location) {
+		Validate.notNull(location, "location is null");
+		return getLocationString(
+				location.getWorldName(),
+				location.getX(),
+				location.getY(),
+				location.getZ()
+		);
+	}
+
 	// More performant variant if coordinates are integers:
 	public static String getLocationString(@Nullable String worldName, int x, int y, int z) {
 		return worldName + "," + x + "," + y + "," + z;

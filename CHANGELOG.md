@@ -4,6 +4,7 @@ Date format: (YYYY-MM-DD)
 ## v2.1.3 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Bukkit: Add `SoftLocation` and `MutableSoftLocation`: Like `BlockLocation`, but with precise coordinates, yaw and pitch.
 
 ## v2.1.2 (2026-12-23)
 ### Lowest supported MC version: 1.21.5
