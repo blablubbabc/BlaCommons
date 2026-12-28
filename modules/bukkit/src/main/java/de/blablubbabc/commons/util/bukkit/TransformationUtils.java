@@ -91,11 +91,29 @@ public final class TransformationUtils {
 	 * @return the rotation quaternion
 	 */
 	public static Quaternionf getRotation(float yaw, float pitch) {
+		return getRotation(yaw, pitch, 0.0F);
+	}
+
+	/**
+	 * Gets the rotation quaternion for the given yaw, pitch and roll.
+	 * <p>
+	 * The roll is applied first, i.e. it rotates around the direction given by the yaw and pitch.
+	 * A positive roll is clockwise when looking in that direction.
+	 * 
+	 * @param yaw
+	 *            the yaw, in degrees
+	 * @param pitch
+	 *            the pitch, in degrees
+	 * @param roll
+	 *            the roll, in degrees
+	 * @return the rotation quaternion
+	 */
+	public static Quaternionf getRotation(float yaw, float pitch, float roll) {
 		var rotation = new Quaternionf();
 		rotation.rotationYXZ(
 				(float) Math.toRadians(-yaw),
 				(float) Math.toRadians(pitch),
-				0.0F
+				(float) Math.toRadians(roll)
 		);
 		return rotation;
 	}

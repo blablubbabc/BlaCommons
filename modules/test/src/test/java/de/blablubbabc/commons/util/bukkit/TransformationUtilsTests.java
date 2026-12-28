@@ -77,6 +77,19 @@ public class TransformationUtilsTests {
 	}
 
 	@Test
+	public void testGetRotationAppliesTheRollAroundTheViewDirection() {
+		var rotation = TransformationUtils.getRotation(30.0F, 20.0F, 90.0F);
+		var noRoll = TransformationUtils.getRotation(30.0F, 20.0F);
+		var direction = noRoll.transform(new Vector3f(0.0F, 0.0F, 1.0F));
+		var rolledDirection = rotation.transform(new Vector3f(0.0F, 0.0F, 1.0F));
+		Assert.assertTrue(rolledDirection.equals(direction, EPSILON));
+
+		// Clockwise when looking in the view direction: Left (+X when facing +Z) turns into up.
+		var up = noRoll.transform(new Vector3f(0.0F, 1.0F, 0.0F));
+		Assert.assertTrue(rotation.transform(new Vector3f(1.0F, 0.0F, 0.0F)).equals(up, EPSILON));
+	}
+
+	@Test
 	public void testCopyIsIndependent() {
 		var transformation = createTransformation();
 		var copy = TransformationUtils.copy(transformation);
