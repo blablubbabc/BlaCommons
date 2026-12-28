@@ -4,6 +4,9 @@ Date format: (YYYY-MM-DD)
 ## v2.1.4 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Data: Add `BlockDataSerializers.DEFAULT`, which stores block data in Minecraft's command format, e.g. `minecraft:redstone_lamp[lit=true]`.
+* Data: Add `ItemStackSerializers.COMMAND_FORMAT`, which stores the type and components of an item in Minecraft's command format, e.g. `minecraft:diamond_sword[minecraft:damage=5]`. The amount is not stored.
+  * `ItemStackSerializers.Unmodifiable.COMMAND_FORMAT` does the same for `UnmodifiableItemStack` values.
 * Data: Add `DoubleRangeValidators` and `IntRangeValidators` with `POSITIVE`, `NON_NEGATIVE` and `bounded` validators for `DoubleRange` and `IntRange` values.
 
 ## v2.1.3 (2026-12-28)
