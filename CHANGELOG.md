@@ -4,6 +4,8 @@ Date format: (YYYY-MM-DD)
 ## v2.1.4 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Data: Add `DoubleRangeValidators` and `IntRangeValidators` with `POSITIVE`, `NON_NEGATIVE` and `bounded` validators for `DoubleRange` and `IntRange` values.
+
 ## v2.1.3 (2026-12-28)
 ### Lowest supported MC version: 1.21.5
 
