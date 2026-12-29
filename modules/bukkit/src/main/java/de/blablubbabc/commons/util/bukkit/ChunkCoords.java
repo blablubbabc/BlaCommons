@@ -27,6 +27,17 @@ public class ChunkCoords {
 	}
 
 	/**
+	 * Converts a precise location coordinate to a chunk coordinate.
+	 * 
+	 * @param coordinate
+	 *            the location coordinate
+	 * @return the chunk coordinate
+	 */
+	public static int fromLocation(double coordinate) {
+		return fromBlock(BlockLocation.toBlock(coordinate));
+	}
+
+	/**
 	 * Checks if the given {@link Location locations} are located inside the same chunk.
 	 * <p>
 	 * This returns <code>false</code> if either of the given locations is <code>null</code>.

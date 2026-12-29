@@ -4,6 +4,7 @@ Date format: (YYYY-MM-DD)
 ## v2.1.5 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Bukkit: Add `ChunkCoords.fromLocation(double)`, which converts a precise location coordinate to a chunk coordinate.
 
 ## v2.1.4 (2026-12-29)
 ### Lowest supported MC version: 1.21.5
