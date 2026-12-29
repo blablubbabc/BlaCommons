@@ -8,6 +8,7 @@ import org.junit.Test;
 
 import de.blablubbabc.commons.data.container.value.DataValue;
 import de.blablubbabc.commons.data.path.DataPath;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class DataContainerTests {
 
@@ -71,7 +72,8 @@ public class DataContainerTests {
 	@Test
 	public void testUnmodifiableViewSerialize() {
 		DataContainer dataContainer = DataContainer.create();
-		DataContainer serializedView = DataContainer.ofNonNull(dataContainer.asView().serialize());
+		Object serialized = Unsafe.assertNonNull(dataContainer.asView().serialize());
+		DataContainer serializedView = DataContainer.ofNonNull(serialized);
 		Assert.assertThrows(
 				UnsupportedOperationException.class,
 				() -> serializedView.set("a", "x")
