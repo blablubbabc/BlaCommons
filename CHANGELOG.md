@@ -1,7 +1,11 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.1.4 (TBA)
+## v2.1.5 (TBA)
+### Lowest supported MC version: 1.21.5
+
+
+## v2.1.4 (2026-12-29)
 ### Lowest supported MC version: 1.21.5
 
 * Add the `testing` module (`blacommons-testing`) with reusable helpers for the tests of plugins.
