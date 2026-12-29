@@ -1,17 +1,19 @@
-package de.blablubbabc.commons.commands;
+package de.blablubbabc.commons.testing.commands;
 
-import java.lang.reflect.Proxy;
 import java.util.List;
 
 import org.bukkit.command.CommandSender;
+import org.bukkit.permissions.Permission;
 import org.eclipse.jdt.annotation.NonNull;
 import org.junit.Assert;
 
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandInput;
 import de.blablubbabc.commons.commands.argument.ArgumentParseException;
 import de.blablubbabc.commons.commands.argument.ArgumentsReader;
 import de.blablubbabc.commons.commands.argument.CommandArgument;
 import de.blablubbabc.commons.commands.context.SimpleCommandContext;
-import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.testing.proxy.ProxyHandler;
 
 /**
  * Helpers for testing commands and command arguments.
@@ -21,24 +23,24 @@ public final class CommandTestUtils {
 	/**
 	 * Creates a {@link CommandSender} that has all permissions.
 	 * <p>
-	 * Any other methods return <code>null</code>.
+	 * Any other methods behave like described by {@link ProxyHandler}.
 	 * 
 	 * @return the command sender, not <code>null</code>
 	 */
 	public static CommandSender createSender() {
-		return Unsafe.castNonNull(Proxy.newProxyInstance(
-				CommandSender.class.getClassLoader(),
-				new Class<?>[] { CommandSender.class },
-				(proxy, method, args) -> {
-					return switch (method.getName()) {
-					case "hasPermission" -> true;
-					case "hashCode" -> System.identityHashCode(proxy);
-					case "equals" -> (args != null && proxy == args[0]);
-					case "toString" -> "sender";
-					default -> null;
-					};
-				}
-		));
+		return new ProxyHandler<CommandSender>(CommandSender.class) {
+			@Override
+			protected void setupMethodHandlers() throws Exception {
+				this.addHandler(
+						CommandSender.class.getMethod("hasPermission", String.class),
+						(proxy, args) -> true
+				);
+				this.addHandler(
+						CommandSender.class.getMethod("hasPermission", Permission.class),
+						(proxy, args) -> true
+				);
+			}
+		}.newProxy();
 	}
 
 	/**

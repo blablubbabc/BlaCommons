@@ -1,0 +1,48 @@
+plugins {
+	id 'java-library'
+	id 'org.checkerframework'
+	id 'maven-publish'
+	id 'eclipse'
+}
+
+dependencies {
+	// compileOnly: Omits the dependency from the transitively inherited apiElements and
+	// runtimeElements. Consumers are expected to declare the Bukkit dependency themselves.
+	compileOnly libs.spigot.api // Includes the Bukkit API
+	api libs.junit
+	api libs.hamcrest
+	api project(':blacommons-core')
+	api project(':blacommons-bukkit')
+	api project(':blacommons-text')
+	api project(':blacommons-data')
+	api project(':blacommons-config')
+	api project(':blacommons-commands')
+	api project(':blacommons-ui')
+	api project(':blacommons-input')
+}
+
+check {
+	// Test compilation against Paper API:
+	dependsOn compileWithPaper
+	// Check the Javadoc, but don't publish it to keep the published package size low:
+	dependsOn javadoc
+}
+
+// Copies the project's jars into the build folder of the root project.
+task copyResults(type: Copy) {
+	from jar
+	into rootProject.buildDir
+}
+
+assemble {
+	dependsOn copyResults
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) { publication ->
+			configureMavenPublication(project, publication)
+			from project.components.java
+		}
+	}
+}

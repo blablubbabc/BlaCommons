@@ -26,6 +26,7 @@ This is a multi-module Gradle project (Java). It is a library that is meant to b
 - `modules/commands`: Command framework.
 - `modules/ui`: Inventory UI framework.
 - `modules/input`: Chat and interaction player input handling.
+- `modules/testing`: Reusable test helpers.
 - `modules/external-annotations`: Custom external Eclipse annotations for null checking.
 - `modules/test`: Tests.
 - `modules/sample`: An example plugin.

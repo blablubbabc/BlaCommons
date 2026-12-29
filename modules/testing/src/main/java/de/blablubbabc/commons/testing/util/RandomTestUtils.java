@@ -1,4 +1,4 @@
-package de.blablubbabc.commons.testutil;
+package de.blablubbabc.commons.testing.util;
 
 import java.util.random.RandomGenerator;
 

@@ -13,6 +13,7 @@ dependencies {
 	testImplementation project(':blacommons-commands')
 	testImplementation project(':blacommons-ui')
 	testImplementation project(':blacommons-input')
+	testImplementation project(':blacommons-testing')
 	testImplementation libs.spigot.api
 	testImplementation libs.junit
 	testImplementation libs.hamcrest

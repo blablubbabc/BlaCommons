@@ -14,6 +14,7 @@ import de.blablubbabc.commons.commands.arguments.DefaultValueFallback;
 import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
 import de.blablubbabc.commons.commands.arguments.FixedValuesArgument;
 import de.blablubbabc.commons.commands.arguments.OptionalArgument;
+import de.blablubbabc.commons.testing.commands.CommandTestUtils;
 
 public class CommandTests {
 

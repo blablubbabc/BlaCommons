@@ -11,6 +11,7 @@ def subprojects = [
 	'commands',
 	'ui',
 	'input',
+	'testing',
 	'test',
 	'sample'
 ]

@@ -7,7 +7,7 @@ import org.joml.Vector3d;
 import org.junit.Assert;
 import org.junit.Test;
 
-import de.blablubbabc.commons.testutil.RandomTestUtils;
+import de.blablubbabc.commons.testing.util.RandomTestUtils;
 
 public class VectorRangeTests {
 

@@ -4,6 +4,10 @@ Date format: (YYYY-MM-DD)
 ## v2.1.4 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Add the `testing` module (`blacommons-testing`) with reusable helpers for the tests of plugins.
+  * `ProxyHandler`: Implements an interface via proxies that delegate method calls to registered handlers.
+  * `RandomTestUtils`, `CommandTestUtils` and the `IsDataFuzzyEqual` matcher, moved from the library's own tests.
+  * Depends on all library modules, JUnit and Hamcrest.
 * Bukkit: Add `TransformationUtils.getRotation(yaw, pitch, roll)`.
 * Data: Add `BlockDataSerializers.DEFAULT`, which stores block data in Minecraft's command format, e.g. `minecraft:redstone_lamp[lit=true]`.
 * Data: Add `ItemStackSerializers.COMMAND_FORMAT`, which stores the type and components of an item in Minecraft's command format, e.g. `minecraft:diamond_sword[minecraft:damage=5]`. The amount is not stored.

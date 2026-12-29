@@ -21,6 +21,7 @@ All artifacts use the group id `de.blablubbabc` and share the root package `de.b
 | `commands` | `blacommons-commands` | core, bukkit, text | Command framework. |
 | `ui` | `blacommons-ui` | core, bukkit, text | Inventory based UI framework. |
 | `input` | `blacommons-input` | core, bukkit | Chat and interaction player input handling. |
+| `testing` | `blacommons-testing` | all | Reusable test helpers. |
 | `external-annotations` | `blacommons-external-annotations` | none | External Eclipse null annotations for null analysis during development. |
 | `test` | none | all | Tests. |
 | `sample` | none | all | An example plugin. |
