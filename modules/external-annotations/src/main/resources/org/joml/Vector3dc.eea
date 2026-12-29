@@ -2,6 +2,9 @@ class org/joml/Vector3dc
 cross
  (Lorg/joml/Vector3dc;Lorg/joml/Vector3d;)Lorg/joml/Vector3d;
  (Lorg/joml/Vector3dc;Lorg/joml/Vector3d;)L1org/joml/Vector3d;
+get
+ (Lorg/joml/Vector3f;)Lorg/joml/Vector3f;
+ (Lorg/joml/Vector3f;)L1org/joml/Vector3f;
 max
  (Lorg/joml/Vector3dc;Lorg/joml/Vector3d;)Lorg/joml/Vector3d;
  (Lorg/joml/Vector3dc;Lorg/joml/Vector3d;)L1org/joml/Vector3d;
