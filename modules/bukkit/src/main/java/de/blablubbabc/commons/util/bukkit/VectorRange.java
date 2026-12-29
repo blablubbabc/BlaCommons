@@ -25,7 +25,7 @@ public record VectorRange(Vector3dc min, Vector3dc max) {
 	/**
 	 * The range that only contains the zero vector.
 	 */
-	public static final VectorRange ZERO = of(new Vector3d());
+	public static final VectorRange ZERO = of(VectorUtils.ZERO_D);
 
 	/**
 	 * Creates a range that only contains the given vector.
