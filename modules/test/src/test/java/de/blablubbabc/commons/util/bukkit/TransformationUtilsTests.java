@@ -7,9 +7,9 @@ import org.joml.Vector3f;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class TransformationUtilsTests {
+import de.blablubbabc.commons.util.java.MathUtils;
 
-	private static final float EPSILON = 1.0E-4F;
+public class TransformationUtilsTests {
 
 	private static Transformation createTransformation() {
 		return new Transformation(
@@ -23,7 +23,7 @@ public class TransformationUtilsTests {
 	private static void assertMatrixEquals(Matrix4f expected, Matrix4f actual) {
 		Assert.assertTrue(
 				"Expected:\n" + expected + "\nActual:\n" + actual,
-				expected.equals(actual, EPSILON)
+				expected.equals(actual, MathUtils.FLOAT_EPSILON)
 		);
 	}
 
@@ -82,11 +82,12 @@ public class TransformationUtilsTests {
 		var noRoll = TransformationUtils.getRotation(30.0F, 20.0F);
 		var direction = noRoll.transform(new Vector3f(0.0F, 0.0F, 1.0F));
 		var rolledDirection = rotation.transform(new Vector3f(0.0F, 0.0F, 1.0F));
-		Assert.assertTrue(rolledDirection.equals(direction, EPSILON));
+		Assert.assertTrue(rolledDirection.equals(direction, MathUtils.FLOAT_EPSILON));
 
 		// Clockwise when looking in the view direction: Left (+X when facing +Z) turns into up.
 		var up = noRoll.transform(new Vector3f(0.0F, 1.0F, 0.0F));
-		Assert.assertTrue(rotation.transform(new Vector3f(1.0F, 0.0F, 0.0F)).equals(up, EPSILON));
+		var rolledLeft = rotation.transform(new Vector3f(1.0F, 0.0F, 0.0F));
+		Assert.assertTrue(rolledLeft.equals(up, MathUtils.FLOAT_EPSILON));
 	}
 
 	@Test

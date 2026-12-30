@@ -14,10 +14,22 @@ public final class MathUtils {
 	public static final double EPSILON = 0.00001D;
 
 	/**
+	 * The square of {@link #EPSILON}, e.g. to compare squared lengths without taking the square
+	 * root.
+	 */
+	public static final double EPSILON_SQUARED = EPSILON * EPSILON;
+
+	/**
 	 * The default maximum difference between two float numbers that are still considered equal in a
 	 * fuzzy comparison.
 	 */
 	public static final float FLOAT_EPSILON = (float) EPSILON;
+
+	/**
+	 * The square of {@link #FLOAT_EPSILON}, e.g. to compare squared lengths without taking the
+	 * square root.
+	 */
+	public static final float FLOAT_EPSILON_SQUARED = FLOAT_EPSILON * FLOAT_EPSILON;
 
 	/**
 	 * Checks if the given values are roughly equal, using {@link #EPSILON} as the maximum

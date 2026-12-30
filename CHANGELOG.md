@@ -4,9 +4,11 @@ Date format: (YYYY-MM-DD)
 ## v3.0.0 (TBA)
 ### Lowest supported MC version: 1.21.5
 
+* Core: `MathUtils`: Add `EPSILON_SQUARED` and `FLOAT_EPSILON_SQUARED`.
 * Bukkit: Add `ChunkCoords.fromLocation(double)`, which converts a precise location coordinate to a chunk coordinate.
 * Bukkit: `VectorUtils`: Add `ZERO_D` and `FORWARD_D` with double precision.
   * API break: Rename `ZERO` and `FORWARD` to `ZERO_F` and `FORWARD_F`.
+* Bukkit: `VectorUtils`: Add `getYaw` and `getPitch`, which get the yaw and pitch of a direction.
 
 ## v2.1.4 (2026-12-29)
 ### Lowest supported MC version: 1.21.5
