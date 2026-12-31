@@ -9,6 +9,7 @@ Date format: (YYYY-MM-DD)
 * Bukkit: `VectorUtils`: Add `ZERO_D` and `FORWARD_D` with double precision.
   * API break: Rename `ZERO` and `FORWARD` to `ZERO_F` and `FORWARD_F`.
 * Bukkit: `VectorUtils`: Add `getYaw` and `getPitch`, which get the yaw and pitch of a direction.
+* Data: Add `EntrySerializer` and `ListSerializers.fromEntries`, which (de)serializes list elements as the entries of a data container.
 
 ## v2.1.4 (2026-12-29)
 ### Lowest supported MC version: 1.21.5
